@@ -1,3 +1,36 @@
 User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+Sitemap: https://www.ahmedhamdy09.me/sitemap_index.xml
+
+# AI Search & Answer Engines (AEO / GEO)
+User-agent: OAI-SearchBot
 Allow: /
-Sitemap: https://www.ahmedhamdy09.me/sitemap.xml
+Disallow: /wp-admin/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /wp-admin/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /wp-admin/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /wp-admin/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /wp-admin/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /wp-admin/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /wp-admin/
+
+# LLMs Index: https://www.ahmedhamdy09.me/llms.txt
