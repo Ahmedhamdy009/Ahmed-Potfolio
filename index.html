@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/main.css?v=2">
+  <link rel="stylesheet" href="/assets/css/main.css?v=3">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Ahmed Hamdy", "jobTitle": "WordPress & Frontend Developer", "url": "https://www.ahmedhamdy09.me/", "email": "contact@ahmedhamdy09.me", "telephone": "+201553872075", "image": "https://www.ahmedhamdy09.me/assets/images/about-portrait-1-1.webp", "sameAs": ["https://www.linkedin.com/in/ahmed-hamdy-b1620a392", "https://github.com/Ahmedhamdy009", "https://x.com/AhmedHa16224863", "https://www.facebook.com/61565314121039", "https://www.instagram.com/ahmed_hamdy_09", "https://www.tiktok.com/@ahmed00118834"]}</script>
 </head>
 <body>
@@ -31,7 +31,8 @@
         <span>AHMED HAMDY</span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#about">About</a>
+        <a href="#estimator">Estimator</a>
+<a href="#about">About</a>
 <a href="#services">Services</a>
 <a href="#projects">Work</a>
 <a href="#process">Process</a>
@@ -47,7 +48,8 @@
       </div>
     </div>
     <div class="mobile-drawer">
-      <nav><a href="#about">About</a>
+      <nav><a href="#estimator">Estimator</a>
+<a href="#about">About</a>
 <a href="#services">Services</a>
 <a href="#projects">Work</a>
 <a href="#process">Process</a>
@@ -58,166 +60,123 @@
 
   <main>
 
-    <!-- CRO MODULE 1: OUTCOME-FOCUSED HERO (Same Visual Vibe, Higher Conversion Clarity) -->
+    <!-- V3 CINEMATIC HERO + LIVE INTERACTIVE PROJECT SWITCHER -->
     <section id="hero" class="hero">
       <div class="container hero-grid">
         <div>
           <div class="hero-status">
             <span class="pulse-dot"></span>
-            <span>Available for New Web &amp; WooCommerce Projects · Replies &lt; 2h</span>
+            <span>Available for New Projects · Direct WhatsApp Replies &lt; 2h</span>
           </div>
           <h1>Building Fast, <span class="grad-text">High-Converting WordPress &amp; WooCommerce</span> Websites That Win Clients.</h1>
           <p class="hero-sub">
-            I am <strong>Ahmed Hamdy — WordPress &amp; Frontend Developer</strong>. I craft high-performance, responsive websites, bespoke WooCommerce stores, and pixel-perfect interfaces engineered for sub-second speed, clean code, and measurable business growth.
+            I’m <strong>Ahmed Hamdy — WordPress &amp; Frontend Developer</strong>. I build bespoke websites, high-speed WooCommerce stores, and pixel-perfect interfaces engineered for sub-second load speed, clean code, and effortless admin control.
           </p>
-          <div class="hero-pills">
-            <span>High Performance (95+)</span>
-            <span>Clean Code</span>
-            <span>SEO Optimized</span>
-            <span>Fully Responsive</span>
-            <span>UX &amp; Conversion Focused</span>
-          </div>
           <div class="hero-cta-row">
-            <a href="#contact" class="btn btn--primary btn--lg">Start Your Project — Free Consultation <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <a href="#projects" class="btn btn--secondary btn--lg">View My Work</a>
+            <a href="#estimator" class="btn btn--primary btn--lg">Estimate Your Project Scope <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a href="#projects" class="btn btn--secondary btn--lg">Explore Live Builds</a>
           </div>
-          <div class="hero-stats">
-            <div class="stat-box"><strong>15+</strong><span>Projects Built &amp; Delivered</span></div>
-            <div class="stat-box"><strong>95–99</strong><span>Google PageSpeed Standard</span></div>
-            <div class="stat-box"><strong>100%</strong><span>Responsive &amp; SEO Compliance</span></div>
+          <div class="hero-kpis">
+            <div class="kpi-cell"><strong data-count-to="15" data-suffix="+">15+</strong><span>Projects Delivered</span></div>
+            <div class="kpi-cell"><strong data-count-to="99" data-suffix="/100">99/100</strong><span>PageSpeed Peak</span></div>
+            <div class="kpi-cell"><strong>0.9s</strong><span>Sub-Second Load</span></div>
+            <div class="kpi-cell"><strong data-count-to="100" data-suffix="%">100%</strong><span>SEO &amp; Responsive</span></div>
           </div>
         </div>
 
-        <aside class="hero-card">
-          <div class="hero-card__profile">
-            <img src="/assets/images/about-portrait-1-1.webp" alt="Ahmed Hamdy — WordPress & Frontend Developer">
-            <div>
-              <strong style="display:block;font-size:17px;">Ahmed Hamdy</strong>
-              <span style="font-size:13.5px;color:var(--ah-accent);font-weight:600;">WordPress &amp; Frontend Developer</span>
+        <aside class="hero-showcase" aria-label="Interactive Live Portfolio Showcase">
+          <div class="browser-bar">
+            <div class="browser-dots"><i></i><i></i><i></i></div>
+            <div id="hero-stage-url" class="browser-url">ecommercer-site.wasmer.app</div>
+            <span id="hero-stage-score" class="browser-score">99/100 · 0.9s</span>
+          </div>
+          <div class="hero-stage">
+            <img id="hero-stage-img" src="/assets/images/one-shop-multi-device-cover.webp" alt="One-Shop Flagship WooCommerce Store">
+            <div class="hero-stage__overlay">
+              <div>
+                <strong id="hero-stage-title">One-Shop — Omnichannel WooCommerce</strong>
+                <small id="hero-stage-sub">Instant AJAX Cart · Multi-Level Catalog · Zero Bloat</small>
+              </div>
+              <a id="hero-stage-live" href="https://ecommercer-site.wasmer.app/" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Live ↗</a>
             </div>
           </div>
-          <div class="hero-card__preview">
-            <img src="/assets/images/one-shop-multi-device-cover.webp" alt="One-Shop WooCommerce Store — 99/100 Speed">
-            <div class="hero-card__tag">
-              <span><strong>One-Shop</strong> · WooCommerce Flagship</span>
-              <span class="mono" style="color:#38bdf8;font-weight:700;">99/100 · 0.9s</span>
-            </div>
-          </div>
-          <div class="hero-card__badges">
-            <div class="mini-spec"><strong>Core Web Vitals</strong><span>Sub-Second LCP &amp; Zero Bloat</span></div>
-            <div class="mini-spec"><strong>100% Easy Control</strong><span>Clean Dashboard + Video Guide</span></div>
+          <div class="hero-tabs" role="tablist" aria-label="Switch featured builds">
+            <button type="button" class="hero-tab is-active" data-hero-tab data-img="/assets/images/one-shop-multi-device-cover.webp" data-url-label="ecommercer-site.wasmer.app" data-score="99/100 · 0.9s" data-title="One-Shop — Omnichannel WooCommerce" data-sub="Instant AJAX Cart · Multi-Level Catalog · Zero Bloat" data-live="https://ecommercer-site.wasmer.app/">One-Shop</button>
+            <button type="button" class="hero-tab" data-hero-tab data-img="/assets/images/aurelia-estates-multi-device-showcase.webp" data-url-label="real-estate2.wasmer.app" data-score="34 Residences" data-title="Aurelia Estates — UAE Luxury Portal" data-sub="4-Currency Switcher · Financing Calc · District Search" data-live="https://real-estate2.wasmer.app/">Aurelia</button>
+            <button type="button" class="hero-tab" data-hero-tab data-img="/assets/images/kronos-labs-multi-device-showcase.webp" data-url-label="ahmed-store.duckdns.org" data-score="Flagship Store" data-title="Kronos Labs — Pro Audio Hardware" data-sub="Dark Flagship UX · Technical Spec Hierarchy" data-live="https://ahmed-store.duckdns.org">Kronos Labs</button>
+            <button type="button" class="hero-tab" data-hero-tab data-img="/assets/images/aglow-shop-multi-device-scaled.webp" data-url-label="aglow-shop.wasmer.app" data-score="Mobile-First" data-title="Aglow Shop — Fashion WooCommerce" data-sub="Streamlined Mobile Checkout · Fast Product Cards" data-live="https://aglow-shop.wasmer.app/">Aglow Shop</button>
           </div>
         </aside>
       </div>
     </section>
 
-    <div class="marquee-wrap" aria-hidden="true">
-      <div class="marquee-track"><span class="marquee-item">WordPress Engine</span><span class="marquee-item">WooCommerce</span><span class="marquee-item">Elementor Pro</span><span class="marquee-item">PHP & MySQL</span><span class="marquee-item">JavaScript ES6+</span><span class="marquee-item">React.js</span><span class="marquee-item">HTML5 Semantic</span><span class="marquee-item">Modern CSS3 & Grid</span><span class="marquee-item">Core Web Vitals 95+</span><span class="marquee-item">Technical SEO</span><span class="marquee-item">ACF Pro & CPT</span><span class="marquee-item">Figma to WordPress</span><span class="marquee-item">WordPress Engine</span><span class="marquee-item">WooCommerce</span><span class="marquee-item">Elementor Pro</span><span class="marquee-item">PHP & MySQL</span><span class="marquee-item">JavaScript ES6+</span><span class="marquee-item">React.js</span><span class="marquee-item">HTML5 Semantic</span><span class="marquee-item">Modern CSS3 & Grid</span><span class="marquee-item">Core Web Vitals 95+</span><span class="marquee-item">Technical SEO</span><span class="marquee-item">ACF Pro & CPT</span><span class="marquee-item">Figma to WordPress</span></div>
-    </div>
+    <div class="marquee-wrap" aria-hidden="true"><div class="marquee-track"><span class="marquee-item">WordPress Engine</span><span class="marquee-item">WooCommerce</span><span class="marquee-item">Elementor Pro</span><span class="marquee-item">PHP & MySQL</span><span class="marquee-item">JavaScript ES6+</span><span class="marquee-item">React.js</span><span class="marquee-item">HTML5 Semantic</span><span class="marquee-item">Modern CSS3 & Grid</span><span class="marquee-item">Core Web Vitals 95+</span><span class="marquee-item">Technical SEO</span><span class="marquee-item">ACF Pro & CPT</span><span class="marquee-item">Figma to WordPress</span><span class="marquee-item">WordPress Engine</span><span class="marquee-item">WooCommerce</span><span class="marquee-item">Elementor Pro</span><span class="marquee-item">PHP & MySQL</span><span class="marquee-item">JavaScript ES6+</span><span class="marquee-item">React.js</span><span class="marquee-item">HTML5 Semantic</span><span class="marquee-item">Modern CSS3 & Grid</span><span class="marquee-item">Core Web Vitals 95+</span><span class="marquee-item">Technical SEO</span><span class="marquee-item">ACF Pro & CPT</span><span class="marquee-item">Figma to WordPress</span></div></div>
 
-    <!-- CRO MODULE 2: INTERACTIVE "WHAT ARE YOU LOOKING TO BUILD?" PATH SELECTOR -->
-    <section id="start-path" class="section section--tight">
+    <!-- V3 INTERACTIVE WEBSITE SCOPE & TIMELINE ESTIMATOR -->
+    <section id="estimator" class="section">
       <div class="container">
         <div class="section-head reveal">
-          <span class="ah-badge">QUICK PROJECT GUIDE</span>
-          <h2>What Are You Looking to Build Today?</h2>
-          <p>Choose your project type to see the exact deliverables, timeline, and live example — then send your scope in one click.</p>
+          <span class="ah-badge">INTERACTIVE PROJECT ESTIMATOR</span>
+          <h2>Configure Your Website Scope &amp; See Your Delivery Plan Instantly.</h2>
+          <p>Select your project type, approximate size, and add-ons to preview your recommended architecture, timeline, and exact deliverables.</p>
         </div>
 
-        <div class="path-grid">
-          <button type="button" class="path-card is-active" data-path-card="wordpress" aria-pressed="true">
-            <span class="path-card__num">01 · BUSINESS SITE</span>
-            <h3>Custom WordPress Website</h3>
-            <p>Company site, real estate portal, or personal brand built cleanly with zero bloat.</p>
-          </button>
-          <button type="button" class="path-card" data-path-card="woocommerce" aria-pressed="false">
-            <span class="path-card__num">02 · ONLINE STORE</span>
-            <h3>WooCommerce Store</h3>
-            <p>High-converting e-commerce store with instant AJAX cart, shipping &amp; payment gateways.</p>
-          </button>
-          <button type="button" class="path-card" data-path-card="redesign" aria-pressed="false">
-            <span class="path-card__num">03 · SPEED &amp; REFRESH</span>
-            <h3>Redesign &amp; 95+ Speed Boost</h3>
-            <p>Modernize an outdated or slow website to elevate trust and pass Core Web Vitals.</p>
-          </button>
-          <button type="button" class="path-card" data-path-card="figma" aria-pressed="false">
-            <span class="path-card__num">04 · PIXEL PERFECT</span>
-            <h3>Figma to WordPress / Frontend</h3>
-            <p>Convert your Figma/XD design into a fast, responsive, fully editable live website.</p>
-          </button>
-        </div>
-
-        <div class="path-detail" data-path-panel="wordpress">
+        <div class="estimator-shell reveal">
           <div>
-            <h3>Custom WordPress Website Tailored to Your Brand</h3>
-            <p>Ideal for businesses, real estate portals, and agencies needing a modern, authoritative website they can edit effortlessly without breaking layouts.</p>
-            <ul class="check-list">
-              <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Custom Theme or Lightweight Elementor Pro + ACF Pro dynamic fields</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Technical SEO, Schema.org structured data &amp; EN/AR bilingual support</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>95+ Google PageSpeed optimization &amp; full mobile responsiveness</span></li>
-            </ul>
-          </div>
-          <div class="path-detail__cta">
-            <div class="path-eta">TYPICAL TIMELINE: 5–10 DAYS</div>
-            <p style="font-size:13.8px;color:var(--ah-muted);margin:0 0 14px;">See live proof: <a href="/project/aurelia-estates-luxury-uae-real-estate-curated-residences-portal/" style="color:var(--ah-accent);font-weight:700;">Aurelia Estates Portal →</a></p>
-            <a href="#contact" class="btn btn--primary btn--full" data-pick-service="wordpress">Request WordPress Quote <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
-        </div>
+            <div class="est-block">
+              <div class="est-label"><span>1. Project Type</span></div>
+              <div class="est-pills">
+                <button type="button" class="est-pill is-active" data-est-type="wordpress">Custom WordPress Site</button>
+                <button type="button" class="est-pill" data-est-type="woocommerce">WooCommerce Store</button>
+                <button type="button" class="est-pill" data-est-type="redesign">Redesign &amp; 95+ Speed</button>
+                <button type="button" class="est-pill" data-est-type="figma">Figma to WordPress</button>
+              </div>
+            </div>
 
-        <div class="path-detail" data-path-panel="woocommerce" hidden>
-          <div>
-            <h3>High-Converting WooCommerce Store Built for Sales</h3>
-            <p>Engineered for smooth mobile browsing, rapid product filtering, and frictionless checkout — without heavy plugins slowing down buyers.</p>
-            <ul class="check-list">
-              <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Instant AJAX side-cart, smart product filters &amp; clean checkout UX</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Payment gateways, shipping zones, order tracking &amp; inventory control</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>95–99/100 Speed tuning (zero cart-fragments bottleneck)</span></li>
-            </ul>
-          </div>
-          <div class="path-detail__cta">
-            <div class="path-eta">TYPICAL TIMELINE: 7–14 DAYS</div>
-            <p style="font-size:13.8px;color:var(--ah-muted);margin:0 0 14px;">See live proof: <a href="/project/one-shop-omnichannel-woocommerce-fashion-tech-fragrance-store/" style="color:var(--ah-accent);font-weight:700;">One-Shop (99/100 · 0.9s) →</a></p>
-            <a href="#contact" class="btn btn--primary btn--full" data-pick-service="woocommerce">Request WooCommerce Quote <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
-        </div>
+            <div class="est-block">
+              <div class="est-label">
+                <label for="est-pages">2. Approximate Pages / Templates</label>
+                <span class="mono" style="color:var(--ah-accent);font-size:17px;" id="est-pages-val">7</span>
+              </div>
+              <input type="range" id="est-pages" min="3" max="20" step="1" value="7">
+            </div>
 
-        <div class="path-detail" data-path-panel="redesign" hidden>
-          <div>
-            <h3>Website Redesign &amp; Core Web Vitals 95+ Rescue</h3>
-            <p>Already have a live site that looks dated or loads slowly? I modernize the UI/UX, clean up bloated scripts, and optimize conversion paths.</p>
-            <ul class="check-list">
-              <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Modern mobile-first UI/UX refresh with stronger visual trust &amp; CTAs</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Core Web Vitals optimization (LCP, CLS, caching, WebP compression)</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zero SEO downtime — all existing URLs and rankings preserved</span></li>
-            </ul>
-          </div>
-          <div class="path-detail__cta">
-            <div class="path-eta">TYPICAL TIMELINE: 3–5 DAYS</div>
-            <p style="font-size:13.8px;color:var(--ah-muted);margin:0 0 14px;">Send your current URL for a quick free speed &amp; UX check before we start.</p>
-            <a href="#contact" class="btn btn--primary btn--full" data-pick-service="redesign">Get Free Speed &amp; UX Check <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
-        </div>
+            <div class="est-block">
+              <div class="est-label"><span>3. Language Setup</span></div>
+              <div class="est-pills">
+                <button type="button" class="est-pill is-active" data-est-lang="single">Single Language (EN or AR)</button>
+                <button type="button" class="est-pill" data-est-lang="bilingual">Bilingual (EN + AR RTL)</button>
+              </div>
+            </div>
 
-        <div class="path-detail" data-path-panel="figma" hidden>
-          <div>
-            <h3>Figma / XD to Pixel-Perfect WordPress or Frontend</h3>
-            <p>Have a finished design? I convert every spacing token, animation, and responsive breakpoint cleanly into maintainable code.</p>
-            <ul class="check-list">
-              <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Exact pixel-perfect implementation across desktop, tablet &amp; mobile</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Clean semantic HTML5, modern CSS Grid/Flexbox &amp; modular JS</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Fully editable WordPress dashboard or blazing-fast static Vercel build</span></li>
-            </ul>
+            <div class="est-block">
+              <div class="est-label"><span>4. Optional Capabilities</span></div>
+              <div class="est-addons">
+                <button type="button" class="addon-toggle" data-est-addon="design"><span>Custom UI/UX Figma Design</span><span class="addon-check">✓</span></button>
+                <button type="button" class="addon-toggle" data-est-addon="payments"><span>Payment &amp; Shipping Setup</span><span class="addon-check">✓</span></button>
+                <button type="button" class="addon-toggle is-on" data-est-addon="seo"><span>Technical SEO &amp; Schema</span><span class="addon-check">✓</span></button>
+                <button type="button" class="addon-toggle is-on" data-est-addon="speed"><span>95+ Core Web Vitals</span><span class="addon-check">✓</span></button>
+              </div>
+            </div>
           </div>
-          <div class="path-detail__cta">
-            <div class="path-eta">TYPICAL TIMELINE: 3–7 DAYS</div>
-            <p style="font-size:13.8px;color:var(--ah-muted);margin:0 0 14px;">Share your Figma link on WhatsApp for an exact timeline &amp; fixed quote.</p>
-            <a href="#contact" class="btn btn--primary btn--full" data-pick-service="figma">Share My Figma Link <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+
+          <div class="est-summary">
+            <div>
+              <span class="ah-badge" style="margin-bottom:8px;">ESTIMATED DELIVERY WINDOW</span>
+              <div id="est-out-days" class="est-summary__days grad-text">5–8 Days</div>
+            </div>
+            <div class="est-meta-row">
+              <div class="est-mini"><small>Recommended Stack</small><strong id="est-out-stack">WordPress + ACF Pro + Clean CSS</strong></div>
+              <div class="est-mini"><small>Language Mode</small><strong id="est-out-lang">Single Language</strong></div>
+            </div>
+            <ul id="est-out-checks" class="check-list"></ul>
+            <a href="#contact" id="est-send-cta" class="btn btn--primary btn--full" style="margin-top:auto;">Attach This Scope &amp; Get Quote <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ABOUT SECTION (Preserving Original Philosophy & 3 Pillars) -->
+    <!-- V3 BENTO ABOUT + ANIMATED LIGHTHOUSE 4-RING PROOF -->
     <section id="about" class="section section--band">
       <div class="container">
         <div class="section-head reveal">
@@ -225,43 +184,85 @@
           <h2>Building Digital Experiences with Technical Precision</h2>
           <p>I turn Figma designs and business goals into fast, scalable WordPress and WooCommerce platforms — built cleanly from the ground up with custom code, effortless admin control, and zero plugin bloat.</p>
         </div>
-        <div class="about-grid">
-          <div class="bento-card reveal">
-            <span class="ah-badge">01 · CORE PHILOSOPHY</span>
+
+        <div class="bento-about">
+          <div class="spot-card about-main reveal">
+            <div class="about-id">
+              <img src="/assets/images/about-portrait-1-1.webp" alt="Ahmed Hamdy — WordPress & Frontend Developer">
+              <div>
+                <h3 style="font-size:21px;">Ahmed Hamdy</h3>
+                <span style="font-size:14px;color:var(--ah-accent);font-weight:700;">WordPress &amp; Frontend Developer</span>
+              </div>
+            </div>
             <p class="quote-text">“A successful website isn’t just an attractive façade — it’s a precise balance of sub-second speed, clean code, and effortless control.”</p>
-            <p style="color:var(--ah-muted);margin:0 0 22px;">Every line of code is written for speed, maintainability, and long-term scale — so your website looks prestigious on every device and actually converts visitors into inquiries and sales.</p>
-            <div class="hero-stats" style="margin-bottom:22px;">
-              <div class="stat-box"><strong>95+</strong><span>PageSpeed</span></div>
-              <div class="stat-box"><strong>0</strong><span>Plugin Bloat</span></div>
-              <div class="stat-box"><strong>100%</strong><span>Client Control</span></div>
+            <div class="lh-grid" aria-label="Verified Lighthouse Performance Standards">
+              
+        <div class="lh-item">
+          <div class="lh-ring" style="--dash-to:2">
+            <svg viewBox="0 0 68 68"><circle class="track" cx="34" cy="34" r="28"/><circle class="bar" cx="34" cy="34" r="28"/></svg>
+            <div class="lh-val">99</div>
+          </div>
+          <span>Performance</span>
+        </div>
+
+        <div class="lh-item">
+          <div class="lh-ring" style="--dash-to:0">
+            <svg viewBox="0 0 68 68"><circle class="track" cx="34" cy="34" r="28"/><circle class="bar" cx="34" cy="34" r="28"/></svg>
+            <div class="lh-val">100</div>
+          </div>
+          <span>Accessibility</span>
+        </div>
+
+        <div class="lh-item">
+          <div class="lh-ring" style="--dash-to:0">
+            <svg viewBox="0 0 68 68"><circle class="track" cx="34" cy="34" r="28"/><circle class="bar" cx="34" cy="34" r="28"/></svg>
+            <div class="lh-val">100</div>
+          </div>
+          <span>Best Practices</span>
+        </div>
+
+        <div class="lh-item">
+          <div class="lh-ring" style="--dash-to:0">
+            <svg viewBox="0 0 68 68"><circle class="track" cx="34" cy="34" r="28"/><circle class="bar" cx="34" cy="34" r="28"/></svg>
+            <div class="lh-val">100</div>
+          </div>
+          <span>SEO</span>
+        </div>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;">
-              <a href="#projects" class="btn btn--primary btn--sm">Explore Case Studies <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a href="#projects" class="btn btn--primary btn--sm">Explore Live Case Studies <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               <a href="#contact" class="btn btn--secondary btn--sm">Discuss Your Project</a>
             </div>
           </div>
+
           <div class="pillar-stack">
-            <div class="pillar-card reveal">
-              <span class="service-tag" style="margin-bottom:8px;">02 · PERFORMANCE &amp; CODEBASE</span>
-              <h3>Sub-Second Speed &amp; Modular Structure</h3>
-              <p>Hand-crafted WordPress and Elementor Pro builds with a minimal DOM footprint, disciplined asset loading, and clean CSS/JS architecture.</p>
+            <div class="spot-card pillar-card reveal">
+              <div class="icon-box"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+              <div>
+                <h3>Sub-Second Speed &amp; Modular Structure</h3>
+                <p>Hand-crafted WordPress and Elementor Pro builds with a minimal DOM footprint, disciplined asset loading, and clean CSS/JS architecture.</p>
+              </div>
             </div>
-            <div class="pillar-card reveal">
-              <span class="service-tag" style="margin-bottom:8px;">03 · SEARCH &amp; VISIBILITY</span>
-              <h3>Semantic HTML5 &amp; Schema Markup</h3>
-              <p>Search-ready heading hierarchy, JSON-LD rich snippets, Open Graph metadata, and bilingual hreflang structure built right into the foundation.</p>
+            <div class="spot-card pillar-card reveal">
+              <div class="icon-box"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg></div>
+              <div>
+                <h3>Semantic HTML5 &amp; Schema Markup</h3>
+                <p>Search-ready heading hierarchy, JSON-LD rich snippets, Open Graph metadata, and clean bilingual hreflang architecture from day one.</p>
+              </div>
             </div>
-            <div class="pillar-card reveal">
-              <span class="service-tag" style="margin-bottom:8px;">04 · OWNERSHIP &amp; HANDOVER</span>
-              <h3>Effortless Admin &amp; Content Control</h3>
-              <p>Clean ACF Pro / Elementor editing panels plus a personalized video walkthrough so your team can update pages and products with complete confidence.</p>
+            <div class="spot-card pillar-card reveal">
+              <div class="icon-box"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+              <div>
+                <h3>Effortless Admin &amp; Content Control</h3>
+                <p>Clean ACF Pro / Elementor editing panels plus a personalized recorded walkthrough so your team can update pages and products safely anytime.</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SERVICES (All 8 Authentic Services + 1-Click Request Links) -->
+    <!-- V3 BENTO SERVICES (2 Featured Flagships + 6 Icon Cards) -->
     <section id="services" class="section">
       <div class="container">
         <div class="section-head reveal">
@@ -269,82 +270,106 @@
           <h2>Integrated Digital Solutions For Business Growth</h2>
           <p>End-to-end web solutions spanning concept, design, custom development, performance tuning, and launch.</p>
         </div>
-        <div class="services-grid">
+        <div class="services-bento">
           
-        <article class="service-card reveal">
-          <span class="service-tag">Custom Themes</span>
+        <article class="spot-card service-card service-card--featured reveal">
+          <div class="service-head">
+            <div class="icon-box"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 21V9"/></svg></div>
+            <span class="service-tag">Flagship Service</span>
+          </div>
           <h3>Custom WordPress Development</h3>
-          <p>Developing bespoke, clean-coded WordPress websites and custom themes tailored precisely to your brand.</p>
-          <ul class="service-points"><li>✓ Custom Post Types</li><li>✓ ACF Pro</li><li>✓ Fast PHP</li></ul>
+          <p>Developing bespoke, clean-coded WordPress websites and custom themes tailored precisely to your brand — engineered for 95+ speed and zero bloat.</p>
+          <div class="service-chips"><span>Custom Post Types</span><span>ACF Pro</span><span>Fast PHP</span><span>Easy Admin Control</span></div>
           <a href="#contact" class="service-req" data-pick-service="wordpress" data-pick-label="Custom WordPress Development">Request This Service <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
 
-        <article class="service-card reveal">
-          <span class="service-tag">WooCommerce</span>
+        <article class="spot-card service-card service-card--featured reveal">
+          <div class="service-head">
+            <div class="icon-box"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+            <span class="service-tag">Flagship Service</span>
+          </div>
           <h3>WooCommerce Development</h3>
-          <p>Full-scale e-commerce stores with secure payment gateways, dynamic shipping, and high-converting checkouts.</p>
-          <ul class="service-points"><li>✓ AJAX Cart & Filters</li><li>✓ Payment Gateways</li><li>✓ Conversion Funnel</li></ul>
+          <p>Full-scale e-commerce stores with instant AJAX cart, smart product filters, secure payment gateways, dynamic shipping, and high-converting checkouts.</p>
+          <div class="service-chips"><span>AJAX Cart & Filters</span><span>Payment Gateways</span><span>Conversion Checkout</span><span>Order Tracking</span></div>
           <a href="#contact" class="service-req" data-pick-service="woocommerce" data-pick-label="WooCommerce Development">Request This Service <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
 
-        <article class="service-card reveal">
-          <span class="service-tag">Elementor Pro</span>
+        <article class="spot-card service-card reveal">
+          <div class="service-head">
+            <div class="icon-box"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></div>
+            <span class="service-tag">Elementor Pro</span>
+          </div>
           <h3>Elementor / Elementor Pro</h3>
           <p>Crafting pixel-perfect, responsive layouts with Elementor Pro and custom CSS for sleek looks without bloat.</p>
-          <ul class="service-points"><li>✓ Global Design System</li><li>✓ Custom Widgets</li><li>✓ Visual Control</li></ul>
+          <div class="service-chips"><span>Global Design System</span><span>Custom Widgets</span><span>Visual Control</span></div>
           <a href="#contact" class="service-req" data-pick-service="wordpress" data-pick-label="Elementor / Elementor Pro">Request This Service <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
 
-        <article class="service-card reveal">
-          <span class="service-tag">UI/UX Refresh</span>
+        <article class="spot-card service-card reveal">
+          <div class="service-head">
+            <div class="icon-box"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></div>
+            <span class="service-tag">UI/UX Refresh</span>
+          </div>
           <h3>Website Redesign &amp; Modernization</h3>
           <p>Revitalizing outdated websites into sleek, modern, mobile-friendly platforms that elevate brand prestige.</p>
-          <ul class="service-points"><li>✓ Modern Bento UI</li><li>✓ Speed Boost</li><li>✓ CRO Optimization</li></ul>
+          <div class="service-chips"><span>Modern Bento UI</span><span>Speed Boost</span><span>CRO Upgrade</span></div>
           <a href="#contact" class="service-req" data-pick-service="redesign" data-pick-label="Website Redesign &amp; Modernization">Request This Service <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
 
-        <article class="service-card reveal">
-          <span class="service-tag">Core Web Vitals</span>
+        <article class="spot-card service-card reveal">
+          <div class="service-head">
+            <div class="icon-box"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+            <span class="service-tag">Core Web Vitals</span>
+          </div>
           <h3>Performance Optimization</h3>
           <p>Optimizing Core Web Vitals and load times to score 95+ on Google PageSpeed with advanced caching and minification.</p>
-          <ul class="service-points"><li>✓ Sub-Second Load</li><li>✓ Lighthouse 95+</li><li>✓ Asset Caching</li></ul>
+          <div class="service-chips"><span>Sub-Second Load</span><span>Lighthouse 95+</span><span>Asset Caching</span></div>
           <a href="#contact" class="service-req" data-pick-service="redesign" data-pick-label="Performance Optimization">Request This Service <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
 
-        <article class="service-card reveal">
-          <span class="service-tag">Schema.org</span>
+        <article class="spot-card service-card reveal">
+          <div class="service-head">
+            <div class="icon-box"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg></div>
+            <span class="service-tag">Schema.org</span>
+          </div>
           <h3>Technical &amp; On-Page SEO</h3>
           <p>Writing clean semantic markup, Schema.org structured data, and on-page metadata for superior rankings.</p>
-          <ul class="service-points"><li>✓ Rich Snippets JSON-LD</li><li>✓ Semantic Code</li><li>✓ Search Indexing</li></ul>
+          <div class="service-chips"><span>JSON-LD Rich Snippets</span><span>Semantic Code</span><span>Indexing Ready</span></div>
           <a href="#contact" class="service-req" data-pick-service="wordpress" data-pick-label="Technical &amp; On-Page SEO">Request This Service <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
 
-        <article class="service-card reveal">
-          <span class="service-tag">Figma to Code</span>
+        <article class="spot-card service-card reveal">
+          <div class="service-head">
+            <div class="icon-box"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"/><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"/><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"/><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"/><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"/></svg></div>
+            <span class="service-tag">Figma to Code</span>
+          </div>
           <h3>Figma to WordPress</h3>
           <p>Transforming Figma and Adobe XD prototypes into pixel-perfect, fully editable, responsive WordPress themes.</p>
-          <ul class="service-points"><li>✓ Clean Semantic DOM</li><li>✓ Pixel Perfect</li><li>✓ Fully Responsive</li></ul>
+          <div class="service-chips"><span>Clean Semantic DOM</span><span>Pixel Perfect</span><span>Fully Responsive</span></div>
           <a href="#contact" class="service-req" data-pick-service="figma" data-pick-label="Figma to WordPress">Request This Service <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
 
-        <article class="service-card reveal">
-          <span class="service-tag">Cross-Device</span>
+        <article class="spot-card service-card reveal">
+          <div class="service-head">
+            <div class="icon-box"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+            <span class="service-tag">Cross-Device</span>
+          </div>
           <h3>Responsive Web Design &amp; Frontend</h3>
           <p>Building responsive, accessible web interfaces with modern HTML5, CSS3, and JavaScript across all form factors.</p>
-          <ul class="service-points"><li>✓ Mobile-First Fluid</li><li>✓ Micro-Interactions</li><li>✓ WCAG Standards</li></ul>
+          <div class="service-chips"><span>Mobile-First Fluid</span><span>Micro-Interactions</span><span>WCAG Standards</span></div>
           <a href="#contact" class="service-req" data-pick-service="figma" data-pick-label="Responsive Web Design &amp; Frontend">Request This Service <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
         </div>
       </div>
     </section>
 
-    <!-- PROJECTS (All 7 Real Projects + Exact WP Filters + Conversion CTA Strip) -->
+    <!-- V3 SPOTLIGHT PORTFOLIO + QUICK-PREVIEW MULTI-DEVICE MODAL -->
     <section id="projects" class="section section--band">
       <div class="container">
         <div class="section-head reveal">
           <span class="ah-badge">FEATURED CASE STUDIES</span>
           <h2>Real Projects Delivering Measurable Impact</h2>
-          <p>Explore selected real-world websites featuring detailed challenges, technical solutions, and verified outcomes.</p>
+          <p>Click <strong>Quick Preview</strong> on any project to inspect Desktop, iPad, and Mobile views instantly — or open the live site directly.</p>
         </div>
 
         <div class="filter-bar" role="tablist">
@@ -358,10 +383,11 @@
 
         <div class="cases-grid">
           
-        <article class="case-card is-featured reveal" data-category="frontend woocommerce wordpress">
+        <article class="spot-card case-card is-featured reveal" data-category="frontend woocommerce wordpress">
           <div class="case-media">
             <img src="/assets/images/one-shop-multi-device-cover.webp" alt="One-Shop | Omnichannel WooCommerce Fashion, Tech &amp; Fragrance Store" loading="lazy">
-            <span class="case-badge">👑 Top-Rated Project · ★★★★★ 5.0</span>
+            <span class="case-badge">👑 Top-Rated · 99/100 Speed · 0.9s</span>
+            <button type="button" class="case-quick-btn" data-preview-id="one-shop"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Quick Preview</button>
           </div>
           <div class="case-body">
             <div class="case-cats"><span>Frontend</span><span>WooCommerce</span><span>WordPress</span></div>
@@ -374,104 +400,109 @@
           </div>
         </article>
 
-        <article class="case-card reveal" data-category="real-estate wordpress">
+        <article class="spot-card case-card reveal" data-category="real-estate wordpress">
           <div class="case-media">
             <img src="/assets/images/aurelia-estates-multi-device-showcase.webp" alt="Aurelia Estates | Luxury UAE Real Estate &amp; Curated Residences Portal" loading="lazy">
             <span class="case-badge">⭐ Featured · 34 Curated Residences</span>
+            <button type="button" class="case-quick-btn" data-preview-id="aurelia-estates"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Quick Preview</button>
           </div>
           <div class="case-body">
             <div class="case-cats"><span>Real Estate</span><span>WordPress</span></div>
             <h3>Aurelia Estates | Luxury UAE Real Estate &amp; Curated Residences Portal</h3>
             <p>Built a bespoke luxury UAE real estate portal showcasing 34 curated residences across Dubai, Abu Dhabi, Sharjah, and Al Ain with hierarchical district search, 4-currency live pricing (USD/AED/EUR/GBP), financing telemetry, and sub-second performance.</p>
             <div class="case-actions">
-              <a href="/project/aurelia-estates-luxury-uae-real-estate-curated-residences-portal/" class="btn btn--primary btn--sm">Details <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a href="/project/aurelia-estates-luxury-uae-real-estate-curated-residences-portal/" class="btn btn--primary btn--sm">Case Study <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               <a href="https://real-estate2.wasmer.app/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Live Site ↗</a>
             </div>
           </div>
         </article>
 
-        <article class="case-card reveal" data-category="real-estate wordpress">
+        <article class="spot-card case-card reveal" data-category="real-estate wordpress">
           <div class="case-media">
             <img src="/assets/images/elysium-villas-multi-device-showcase.webp" alt="Elysium Villas | Off-Market Luxury Real Estate &amp; Designer Estates Showcase" loading="lazy">
             <span class="case-badge">Luxury Architectural Showcase</span>
+            <button type="button" class="case-quick-btn" data-preview-id="elysium-villas"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Quick Preview</button>
           </div>
           <div class="case-body">
             <div class="case-cats"><span>Real Estate</span><span>WordPress</span></div>
             <h3>Elysium Villas | Off-Market Luxury Real Estate &amp; Designer Estates Showcase</h3>
             <p>Bespoke luxury real estate showcase built for off-market architectural villas with refined editorial design, instant loading speed, and responsive cross-device craftsmanship.</p>
             <div class="case-actions">
-              <a href="/project/elysium-villas-off-market-luxury-real-estate-architectural-estates-showcase/" class="btn btn--primary btn--sm">Details <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a href="/project/elysium-villas-off-market-luxury-real-estate-architectural-estates-showcase/" class="btn btn--primary btn--sm">Case Study <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               <a href="https://elysium-villas.duckdns.org" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Live Site ↗</a>
             </div>
           </div>
         </article>
 
-        <article class="case-card reveal" data-category="frontend woocommerce">
+        <article class="spot-card case-card reveal" data-category="frontend woocommerce">
           <div class="case-media">
             <img src="/assets/images/aglow-shop-multi-device-scaled.webp" alt="Aglow Shop | High-Converting WooCommerce Fashion &amp; Lifestyle Store" loading="lazy">
             <span class="case-badge">High-Converting WooCommerce</span>
+            <button type="button" class="case-quick-btn" data-preview-id="aglow-shop"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Quick Preview</button>
           </div>
           <div class="case-body">
             <div class="case-cats"><span>Frontend</span><span>WooCommerce</span></div>
             <h3>Aglow Shop | High-Converting WooCommerce Fashion &amp; Lifestyle Store</h3>
             <p>Modern WooCommerce fashion and lifestyle storefront engineered for crisp mobile shopping, clean product presentation, and streamlined checkout flow.</p>
             <div class="case-actions">
-              <a href="/project/aglow-shop/" class="btn btn--primary btn--sm">Details <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a href="/project/aglow-shop/" class="btn btn--primary btn--sm">Case Study <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               <a href="https://aglow-shop.wasmer.app/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Live Site ↗</a>
             </div>
           </div>
         </article>
 
-        <article class="case-card reveal" data-category="real-estate wordpress">
+        <article class="spot-card case-card reveal" data-category="real-estate wordpress">
           <div class="case-media">
             <img src="/assets/images/realtor-portal-multi-device-scaled.webp" alt="Realtor | Luxury Real Estate &amp; Property Discovery Portal" loading="lazy">
             <span class="case-badge">Smart Property Discovery</span>
+            <button type="button" class="case-quick-btn" data-preview-id="realtor-portal"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Quick Preview</button>
           </div>
           <div class="case-body">
             <div class="case-cats"><span>Real Estate</span><span>WordPress</span></div>
             <h3>Realtor | Luxury Real Estate &amp; Property Discovery Portal</h3>
             <p>Smart real estate discovery portal for villas, apartments, and resorts featuring fast multi-criteria filtering, structured property cards, and direct lead inquiry flows.</p>
             <div class="case-actions">
-              <a href="/project/real-estates/" class="btn btn--primary btn--sm">Details <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a href="/project/real-estates/" class="btn btn--primary btn--sm">Case Study <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               <a href="https://real-estates.wasmer.app/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Live Site ↗</a>
             </div>
           </div>
         </article>
 
-        <article class="case-card reveal" data-category="wordpress woocommerce">
+        <article class="spot-card case-card reveal" data-category="wordpress woocommerce">
           <div class="case-media">
             <img src="/assets/images/kronos-labs-multi-device-showcase.webp" alt="Kronos Labs | Precision Studio Audio &amp; Hardware Flagship Store" loading="lazy">
             <span class="case-badge">Flagship Hardware Store</span>
+            <button type="button" class="case-quick-btn" data-preview-id="kronos-labs"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Quick Preview</button>
           </div>
           <div class="case-body">
             <div class="case-cats"><span>WordPress</span><span>WooCommerce</span></div>
             <h3>Kronos Labs | Precision Studio Audio &amp; Hardware Flagship Store</h3>
             <p>Precision dark-mode WooCommerce flagship store crafted for studio audio and pro hardware with clear technical specifications and high-trust product presentation.</p>
             <div class="case-actions">
-              <a href="/project/kronos-labs/" class="btn btn--primary btn--sm">Details <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a href="/project/kronos-labs/" class="btn btn--primary btn--sm">Case Study <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               <a href="https://ahmed-store.duckdns.org" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Live Site ↗</a>
             </div>
           </div>
         </article>
 
-        <article class="case-card reveal" data-category="landing-page wordpress">
+        <article class="spot-card case-card reveal" data-category="landing-page wordpress">
           <div class="case-media">
             <img src="/assets/images/velvet-aurelia-multi-device-showcase.webp" alt="Velvet Aurelia | Luxury Fine Dining &amp; Specialty Roastery Platform" loading="lazy">
             <span class="case-badge">Interactive Menu & Booking</span>
+            <button type="button" class="case-quick-btn" data-preview-id="velvet-aurelia"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Quick Preview</button>
           </div>
           <div class="case-body">
             <div class="case-cats"><span>Landing Page</span><span>WordPress</span></div>
             <h3>Velvet Aurelia | Luxury Fine Dining &amp; Specialty Roastery Platform</h3>
             <p>Refined hospitality platform combining an interactive digital menu, sensory brand storytelling, and seamless online table booking.</p>
             <div class="case-actions">
-              <a href="/project/al-mathaq/" class="btn btn--primary btn--sm">Details <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a href="/project/al-mathaq/" class="btn btn--primary btn--sm">Case Study <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               <a href="https://project-aiahmed001122.wasmer.app" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Live Site ↗</a>
             </div>
           </div>
         </article>
         </div>
 
-        <!-- CRO MODULE 3B: CONTEXTUAL POST-PORTFOLIO CTA -->
         <div class="cta-strip reveal">
           <div>
             <h3>Want a Fast, Custom Website Like These for Your Business?</h3>
@@ -485,7 +516,7 @@
       </div>
     </section>
 
-    <!-- SKILLS (All 5 Authentic Skill Pillars) -->
+    <!-- TECHNICAL ARSENAL -->
     <section id="skills" class="section">
       <div class="container">
         <div class="section-head reveal">
@@ -494,41 +525,39 @@
           <p>Leveraging battle-tested technologies built for security, speed, and effortless scalability.</p>
         </div>
         <div class="skills-grid">
-          
-        <div class="skill-card reveal">
+        <div class="spot-card skill-card reveal">
           <h3>Core Frontend</h3>
           <small>HTML5, CSS3, JS &amp; React</small>
           <div class="tag-cloud"><span>HTML5 Semantic</span><span>Modern CSS3</span><span>JavaScript (ES6+)</span><span>React.js</span></div>
         </div>
 
-        <div class="skill-card reveal">
+        <div class="spot-card skill-card reveal">
           <h3>WordPress &amp; CMS</h3>
           <small>Custom Themes &amp; WooCommerce</small>
           <div class="tag-cloud"><span>WordPress Core</span><span>Elementor / Pro</span><span>WooCommerce</span><span>ACF Pro & CPT</span><span>Custom Themes</span></div>
         </div>
 
-        <div class="skill-card reveal">
+        <div class="spot-card skill-card reveal">
           <h3>Performance &amp; Speed</h3>
           <small>95+ Lighthouse &amp; Core Web Vitals</small>
           <div class="tag-cloud"><span>Core Web Vitals</span><span>PageSpeed 95+</span><span>Image Optimization</span><span>Caching Systems</span></div>
         </div>
 
-        <div class="skill-card reveal">
+        <div class="spot-card skill-card reveal">
           <h3>Tools &amp; Workflow</h3>
           <small>Git, CI/CD &amp; Modern DevOps</small>
           <div class="tag-cloud"><span>Git Versioning</span><span>Git & GitHub</span><span>VS Code</span><span>Figma to WP</span><span>NPM & Node</span><span>Chrome DevTools</span></div>
         </div>
 
-        <div class="skill-card reveal">
+        <div class="spot-card skill-card reveal">
           <h3>UI/UX &amp; Design Systems</h3>
           <small>Figma to Pixel-Perfect Code</small>
           <div class="tag-cloud"><span>Responsive Design</span><span>Flexbox & Grid</span><span>CSS Animations</span><span>Modern Glass UI</span></div>
-        </div>
-        </div>
+        </div></div>
       </div>
     </section>
 
-    <!-- PROCESS + CRO MODULE 4 (Clean Build Comparison Trust Block) -->
+    <!-- PROCESS TIMELINE + COMPARISON -->
     <section id="process" class="section section--band">
       <div class="container">
         <div class="section-head reveal">
@@ -538,37 +567,36 @@
         </div>
 
         <div class="process-grid">
-          <div class="process-card reveal">
-            <span class="process-num">01 · 1–2 Days</span>
+          <div class="spot-card process-card reveal">
+            <div class="process-step-row"><span class="process-num">01</span><span class="process-eta">1–2 Days</span></div>
             <h3>Discovery &amp; Scope</h3>
             <p>In-depth analysis of business goals, user target audience, and precise scope mapping.</p>
             <ul class="process-deliv"><li>✓ SRS Requirements Doc</li><li>✓ Technical Sitemap</li><li>✓ Target KPIs &amp; SLAs</li></ul>
           </div>
-          <div class="process-card reveal">
-            <span class="process-num">02 · 2–3 Days</span>
+          <div class="spot-card process-card reveal">
+            <div class="process-step-row"><span class="process-num">02</span><span class="process-eta">2–3 Days</span></div>
             <h3>UI/UX &amp; Prototyping</h3>
             <p>Crafting intuitive, accessible interfaces and bespoke responsive design systems.</p>
             <ul class="process-deliv"><li>✓ Interactive Figma Prototype</li><li>✓ Color &amp; Typography System</li><li>✓ Full Breakpoint Testing</li></ul>
           </div>
-          <div class="process-card reveal">
-            <span class="process-num">03 · 3–5 Days</span>
+          <div class="spot-card process-card reveal">
+            <div class="process-step-row"><span class="process-num">03</span><span class="process-eta">3–5 Days</span></div>
             <h3>Clean Development</h3>
             <p>Writing clean, semantic code with intuitive WordPress management and integrations.</p>
             <ul class="process-deliv"><li>✓ Custom WordPress Theme</li><li>✓ Dynamic ACF Pro Fields</li><li>✓ Clean &amp; Lightweight Code</li></ul>
           </div>
-          <div class="process-card reveal">
-            <span class="process-num">04 · Launch Ready</span>
+          <div class="spot-card process-card reveal">
+            <div class="process-step-row"><span class="process-num">04</span><span class="process-eta">Launch Ready</span></div>
             <h3>QA, Launch &amp; Handover</h3>
             <p>Comprehensive testing, secure live deployment, and complete personalized admin walkthrough.</p>
             <ul class="process-deliv"><li>✓ Core Web Vitals 95+ Audit</li><li>✓ SSL &amp; Security Hardening</li><li>✓ Video Admin Walkthrough</li></ul>
           </div>
         </div>
 
-        <!-- CRO MODULE 4: WHY CUSTOM CLEAN BUILD VS BLOATED TEMPLATES -->
         <div class="compare-grid reveal">
-          <div class="compare-card">
-            <span class="ah-badge" style="color:var(--ah-danger);background:var(--ah-danger-soft);border-color:rgba(244,63,94,0.28);">✕ TYPICAL HEAVY TEMPLATE</span>
-            <h3>Why Cheap Templates Cost You Clients</h3>
+          <div class="spot-card compare-card">
+            <span class="ah-badge" style="color:var(--ah-danger);background:var(--ah-danger-soft);border-color:rgba(251,113,133,0.3);">✕ TYPICAL HEAVY TEMPLATE</span>
+            <h3>Why Bloated Templates Cost You Clients</h3>
             <ul class="compare-list">
               <li><span style="color:var(--ah-danger);">✕</span><span>30+ heavy plugins pushing mobile load time past 4 seconds</span></li>
               <li><span style="color:var(--ah-danger);">✕</span><span>Generic layouts that look identical to competitors</span></li>
@@ -576,7 +604,7 @@
               <li><span style="color:var(--ah-danger);">✕</span><span>Poor SEO structure and missing Schema markup</span></li>
             </ul>
           </div>
-          <div class="compare-card compare-card--good">
+          <div class="spot-card compare-card compare-card--good">
             <span class="ah-badge">✓ AHMED’S CLEAN ENGINEERING</span>
             <h3>What You Get Working Directly With Me</h3>
             <ul class="compare-list">
@@ -590,7 +618,7 @@
       </div>
     </section>
 
-    <!-- CRO MODULE 5: CLIENT OBJECTION-HANDLING FAQ -->
+    <!-- FAQ -->
     <section id="faq" class="section">
       <div class="container">
         <div class="section-head section-head--center reveal">
@@ -598,7 +626,6 @@
           <h2>Clear Answers Before We Start Your Project</h2>
           <p>Everything you need to know about timelines, editing control, speed standards, and working together.</p>
         </div>
-
         <div class="faq-list">
           <details class="faq-item" open>
             <summary>Will I be able to edit text, images, and products easily myself after launch?</summary>
@@ -618,7 +645,7 @@
           </details>
           <details class="faq-item">
             <summary>How do we get started?</summary>
-            <div class="faq-body">Pick your project type in the section below and click Send on WhatsApp (or Email). I’ll reply quickly with clear questions, a realistic timeline, and a transparent fixed-scope proposal.</div>
+            <div class="faq-body">Use the Scope Estimator above or pick your project type below and click Send on WhatsApp (or Email). I’ll reply quickly with clear questions, a realistic timeline, and a transparent fixed-scope proposal.</div>
           </details>
         </div>
       </div>
@@ -636,28 +663,28 @@
         </div>
         <div class="blog-grid">
           
-          <a href="/blog/high-performance-woocommerce/" class="blog-card reveal">
+          <a href="/blog/high-performance-woocommerce/" class="spot-card blog-card reveal">
             <img src="/assets/images/blog_woo.webp" alt="High-Performance WooCommerce: Building Blazing-Fast Stores with Zero Bloat" loading="lazy">
             <div class="blog-card__body">
-              <span class="service-tag">WooCommerce</span>
+              <span class="service-tag" style="width:fit-content;">WooCommerce</span>
               <h3>High-Performance WooCommerce: Building Blazing-Fast Stores with Zero Bloat</h3>
               <p>How to build blazing-fast WooCommerce stores by trimming script bloat, optimizing checkout AJAX, and caching smartly....</p>
               <span class="blog-card__link">Read Article <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </div>
           </a>
-          <a href="/blog/mastering-core-web-vitals/" class="blog-card reveal">
+          <a href="/blog/mastering-core-web-vitals/" class="spot-card blog-card reveal">
             <img src="/assets/images/blog_ux.webp" alt="Mastering Core Web Vitals in WordPress 7.0: A Frontend Developer’s Playbook" loading="lazy">
             <div class="blog-card__body">
-              <span class="service-tag">Core Web Vitals</span>
+              <span class="service-tag" style="width:fit-content;">Core Web Vitals</span>
               <h3>Mastering Core Web Vitals in WordPress 7.0: A Frontend Developer’s Playbook</h3>
               <p>Proven patterns to eliminate render-blocking CSS, hold CLS at 0.00, and achieve sub-second LCP on production WordPress s...</p>
               <span class="blog-card__link">Read Article <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </div>
           </a>
-          <a href="/blog/pixel-perfect-responsive-systems/" class="blog-card reveal">
+          <a href="/blog/pixel-perfect-responsive-systems/" class="spot-card blog-card reveal">
             <img src="/assets/images/blog_perf.webp" alt="Pixel-Perfect Responsive Systems: Designing for High-Conversion Portfolios" loading="lazy">
             <div class="blog-card__body">
-              <span class="service-tag">Responsive UX</span>
+              <span class="service-tag" style="width:fit-content;">Responsive UX</span>
               <h3>Pixel-Perfect Responsive Systems: Designing for High-Conversion Portfolios</h3>
               <p>Design and CSS strategies for building crisp, high-conversion responsive portfolio websites across mobile, tablet, and d...</p>
               <span class="blog-card__link">Read Article <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -667,7 +694,7 @@
       </div>
     </section>
 
-    <!-- CRO MODULE 6: UPGRADED CONTACT & INSTANT WHATSAPP PROJECT BRIEF -->
+    <!-- CONTACT -->
     <section id="contact" class="section">
       <div class="container">
         <div class="contact-shell reveal">
@@ -723,7 +750,6 @@
         </div>
       </div>
     </section>
-
   </main>
 
   <footer class="site-footer">
@@ -748,7 +774,7 @@
           <h4>Navigation</h4>
           <div class="footer-links">
             <a href="/">Home</a>
-            <a href="/#about">About</a>
+            <a href="/#estimator">Scope Estimator</a>
             <a href="/#services">Services</a>
             <a href="/project/">Work</a>
             <a href="/blog/">Blog</a>
@@ -766,17 +792,43 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 Ahmed Hamdy. All rights reserved.</span>
-        <span>WordPress & Frontend Developer · Built for 95+ Speed</span>
+        <span>WordPress & Frontend Developer · Engineered for 95+ Speed</span>
       </div>
     </div>
   </footer>
 
-  <!-- CRO MODULE 6B: NON-INTRUSIVE STICKY SCROLL CTA -->
   <div class="sticky-cta" role="region" aria-label="Quick Contact">
-    <span class="sticky-cta__txt">Have a website or store in mind?</span>
+    <span class="sticky-cta__txt"><span class="pulse-dot"></span><span>Have a website or store in mind?</span></span>
     <a href="#contact" class="btn btn--primary btn--sm">Start Your Project</a>
   </div>
 
-  <script src="/assets/js/funnel.js?v=2" defer></script>
+  
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div class="modal-dialog">
+      <div class="modal-top">
+        <div>
+          <span id="pm-badge" class="ah-badge" style="margin-bottom:8px;"></span>
+          <h3 id="pm-title" style="font-size:22px;"></h3>
+        </div>
+        <button type="button" id="pm-close" class="modal-close" aria-label="Close">×</button>
+      </div>
+      <div id="pm-tabs" class="modal-device-tabs"></div>
+      <div class="modal-stage"><img id="pm-img" src="/assets/images/one-shop-multi-device-cover.webp" alt=""></div>
+      <div class="modal-grid">
+        <div class="modal-box"><small>01 · CHALLENGE</small><p id="pm-challenge"></p></div>
+        <div class="modal-box"><small>02 · SOLUTION</small><p id="pm-solution"></p></div>
+        <div class="modal-box"><small>03 · RESULT</small><p id="pm-result"></p></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a id="pm-live" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Visit Live Site ↗</a>
+          <a id="pm-case" href="#" class="btn btn--secondary btn--sm">Full Case Study <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <a id="pm-similar" href="#contact" class="btn btn--whatsapp btn--sm">Request Similar Project</a>
+      </div>
+    </div>
+  </div>
+  <script>window.AH_PROJECTS_DATA = {"one-shop": {"title": "One-Shop | Omnichannel WooCommerce Fashion, Tech & Fragrance Store", "badge": "👑 Top-Rated · 99/100 Speed · 0.9s", "challenge": "Multi-category WooCommerce stores often suffer from slow navigation, heavy cart reloads, and cluttered mobile product discovery.", "solution": "Engineered a hierarchical catalog structure with curated collections, instant AJAX side-cart UX, built-in order tracking, and clean lightweight code.", "result": "Achieved 99/100 Google PageSpeed performance with 0.9s load speed and a seamless mobile-to-checkout shopping journey.", "live": "https://ecommercer-site.wasmer.app/", "caseUrl": "/project/one-shop-omnichannel-woocommerce-fashion-tech-fragrance-store/", "cover": "/assets/images/one-shop-multi-device-cover.webp", "gallery": [{"label": "Multi-Device", "src": "/assets/images/one-shop-multi-device-cover.webp"}, {"label": "Hero View", "src": "/assets/images/one-shop-hero-section.webp"}, {"label": "Catalog & Products", "src": "/assets/images/one-shop-products-section.webp"}, {"label": "Full Desktop", "src": "/assets/images/one-shop-desktop-full-showcase.webp"}]}, "aurelia-estates": {"title": "Aurelia Estates | Luxury UAE Real Estate & Curated Residences Portal", "badge": "⭐ Featured · 34 Curated Residences", "challenge": "International luxury property buyers need instant multi-currency clarity, district-level search, and transparent financing estimates before inquiring.", "solution": "Developed a custom WordPress portal with ACF Pro data architecture, 4-currency instant switching, hierarchical emirate/district filtering, and a live mortgage & ROI calculator.", "result": "Sub-second browsing across 34 curated residences with an elevated luxury interface that builds instant buyer trust.", "live": "https://real-estate2.wasmer.app/", "caseUrl": "/project/aurelia-estates-luxury-uae-real-estate-curated-residences-portal/", "cover": "/assets/images/aurelia-estates-multi-device-showcase.webp", "gallery": [{"label": "Multi-Device", "src": "/assets/images/aurelia-estates-multi-device-showcase.webp"}, {"label": "3-Device View", "src": "/assets/images/aurelia-estates-3devices-showcase.webp"}, {"label": "Catalog Search", "src": "/assets/images/aurelia-estates-catalog-archive.webp"}, {"label": "Property Details", "src": "/assets/images/aurelia-estates-property-details.webp"}]}, "elysium-villas": {"title": "Elysium Villas | Off-Market Luxury Real Estate & Designer Estates Showcase", "badge": "Luxury Architectural Showcase", "challenge": "High-end architectural villas require a serene, editorial digital presence rather than crowded standard property directories.", "solution": "Designed a clean luxury visual hierarchy with optimized high-resolution galleries, smooth typography, and direct inquiry actions.", "result": "Instant load times and prestigious visual positioning tailored to high-value property inquiries.", "live": "https://elysium-villas.duckdns.org", "caseUrl": "/project/elysium-villas-off-market-luxury-real-estate-architectural-estates-showcase/", "cover": "/assets/images/elysium-villas-multi-device-showcase.webp", "gallery": [{"label": "Multi-Device", "src": "/assets/images/elysium-villas-multi-device-showcase.webp"}, {"label": "Full Showcase", "src": "/assets/images/346362_6b11595c28977_1796299100.webp"}, {"label": "Estates View", "src": "/assets/images/346362_6b11595eaad47_1796299102.webp"}, {"label": "Mobile Layout", "src": "/assets/images/346362_6b1159609cb78_1796299104.webp"}]}, "aglow-shop": {"title": "Aglow Shop | High-Converting WooCommerce Fashion & Lifestyle Store", "badge": "High-Converting WooCommerce", "challenge": "Fashion shoppers browse primarily on mobile and leave immediately when product cards or checkout screens feel cluttered or slow.", "solution": "Crafted a clean responsive storefront with rapid category browsing, clear visual hierarchy, and frictionless WooCommerce cart UX.", "result": "Fast, trustworthy mobile shopping experience designed to increase add-to-cart and completed orders.", "live": "https://aglow-shop.wasmer.app/", "caseUrl": "/project/aglow-shop/", "cover": "/assets/images/aglow-shop-multi-device-scaled.webp", "gallery": [{"label": "Multi-Device", "src": "/assets/images/aglow-shop-multi-device-scaled.webp"}, {"label": "Desktop HD", "src": "/assets/images/aglow-shop-showcase-hd.webp"}, {"label": "iPad Pro", "src": "/assets/images/aglow-shop-ipad-pro-showcase-scaled.webp"}, {"label": "iPhone Mobile", "src": "/assets/images/aglow-shop-iphone-12-pro-showcase.webp"}]}, "realtor-portal": {"title": "Realtor | Luxury Real Estate & Property Discovery Portal", "badge": "Smart Property Discovery", "challenge": "Property directories lose visitors when filtering by location, type, or price feels sluggish or confusing.", "solution": "Built a responsive WordPress property discovery interface with clean search filters, clear listing cards, and instant contact pathways.", "result": "Smooth browsing experience that helps buyers locate matching properties quickly and reach out immediately.", "live": "https://real-estates.wasmer.app/", "caseUrl": "/project/real-estates/", "cover": "/assets/images/realtor-portal-multi-device-scaled.webp", "gallery": [{"label": "Multi-Device", "src": "/assets/images/realtor-portal-multi-device-scaled.webp"}, {"label": "Desktop HD", "src": "/assets/images/realtor-portal-showcase-hd.webp"}, {"label": "iPad Pro", "src": "/assets/images/realtor-portal-ipad-pro-showcase-scaled.webp"}, {"label": "iPhone Mobile", "src": "/assets/images/realtor-portal-iphone-12-pro-showcase.webp"}]}, "kronos-labs": {"title": "Kronos Labs | Precision Studio Audio & Hardware Flagship Store", "badge": "Flagship Hardware Store", "challenge": "Hardware buyers compare specs closely and expect a flagship-grade visual experience before purchasing premium equipment.", "solution": "Engineered a bold dark-mode WooCommerce storefront with scannable spec blocks, crisp product photography, and fast cart interactions.", "result": "Authoritative flagship brand presentation optimized for high-value technical equipment orders.", "live": "https://ahmed-store.duckdns.org", "caseUrl": "/project/kronos-labs/", "cover": "/assets/images/kronos-labs-multi-device-showcase.webp", "gallery": [{"label": "Multi-Device", "src": "/assets/images/kronos-labs-multi-device-showcase.webp"}, {"label": "Full Desktop", "src": "/assets/images/kronos-labs-full-showcase.webp"}, {"label": "iPad Pro", "src": "/assets/images/kronos-labs-ipad-pro-showcase.webp"}, {"label": "iPhone Mobile", "src": "/assets/images/kronos-labs-iphone-12-pro-showcase.webp"}]}, "velvet-aurelia": {"title": "Velvet Aurelia | Luxury Fine Dining & Specialty Roastery Platform", "badge": "Interactive Menu & Booking", "challenge": "Luxury restaurants lose reservations when visitors face slow static PDF menus instead of an intuitive booking experience.", "solution": "Built a responsive WordPress landing experience with an interactive categorized menu and direct online table reservation flow.", "result": "Elevated hospitality presence that turns online visitors into confirmed table reservations effortlessly.", "live": "https://project-aiahmed001122.wasmer.app", "caseUrl": "/project/al-mathaq/", "cover": "/assets/images/velvet-aurelia-multi-device-showcase.webp", "gallery": [{"label": "Multi-Device", "src": "/assets/images/velvet-aurelia-multi-device-showcase.webp"}, {"label": "Full Desktop", "src": "/assets/images/velvet-aurelia-full-showcase.webp"}, {"label": "iPad Pro", "src": "/assets/images/velvet-aurelia-ipad-pro-showcase.webp"}, {"label": "iPhone Mobile", "src": "/assets/images/velvet-aurelia-iphone-12-pro-showcase.webp"}]}};</script>
+  <script src="/assets/js/funnel.js?v=3" defer></script>
 </body>
 </html>
