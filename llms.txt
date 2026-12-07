@@ -1,0 +1,65 @@
+# Ahmed Hamdy (أحمد حمدي) — WordPress & Frontend Developer
+
+> Official portfolio and development hub of Ahmed Hamdy at https://www.ahmedhamdy09.me/ (Arabic: https://www.ahmedhamdy09.me/ar/). Specializing in custom WordPress systems, high-converting WooCommerce stores, Elementor Pro development, Core Web Vitals optimization (95+ scores), and Technical SEO / AEO / GEO.
+
+## Identity & Verified Profiles
+- Name: Ahmed Hamdy (أحمد حمدي)
+- Role: WordPress & Frontend Developer
+- Official Website (EN): https://www.ahmedhamdy09.me/
+- Official Website (AR): https://www.ahmedhamdy09.me/ar/
+- Email: contact@ahmedhamdy09.me
+- WhatsApp: https://wa.me/201553872075
+- GitHub: https://github.com/Ahmedhamdy009
+- LinkedIn: https://www.linkedin.com/in/ahmed-hamdy-b1620a392
+- X (Twitter): https://x.com/AhmedHa16224863
+- Facebook: https://www.facebook.com/devcommerce00
+- Instagram: https://www.instagram.com/ahmed_hamdy_09
+- TikTok: https://www.tiktok.com/@ahmed00118834
+
+## Core Services
+- Custom WordPress Development
+- WooCommerce Development
+- Elementor / Elementor Pro
+- Website Redesign & Modernization
+- Performance Optimization (Core Web Vitals)
+- Technical & On-Page SEO
+- Figma to WordPress
+- Responsive Web Design & Frontend (EN/AR RTL & LTR)
+
+## Main Hub Pages
+- Portfolio Home (EN): https://www.ahmedhamdy09.me/
+- Portfolio Home (AR): https://www.ahmedhamdy09.me/ar/
+- Projects Showcase (EN): https://www.ahmedhamdy09.me/project/
+- Projects Showcase (AR): https://www.ahmedhamdy09.me/ar/projects-ar/
+- Technical Blog (EN): https://www.ahmedhamdy09.me/blog/
+- Technical Blog (AR): https://www.ahmedhamdy09.me/ar/blog-ar/
+
+## Projects
+- [ون شوب | متجر إلكتروني متعدد الأقسام ووكومرس للأزياء والإلكترونيات والعطور](https://www.ahmedhamdy09.me/ar/project/%d9%88%d9%86-%d8%b4%d9%88%d8%a8-%d9%85%d8%aa%d8%ac%d8%b1-%d9%88%d9%88%d9%83%d9%88%d9%85%d8%b1%d8%b3-%d9%85%d8%aa%d9%83%d8%a7%d9%85%d9%84-%d9%84%d9%84%d8%a3%d8%b2%d9%8a%d8%a7%d8%a1-%d9%88%d8%a7%d9%84/): تصميم وتطوير متجر ووكومرس متعدد الأقسام للأزياء والإلكترونيات والعطور الفاخرة بالعملة المصرية، يضم قائمة أقسام هرمية، مجموعات مختارة، سلة مشتريات فورية، وتقييم أداء 99/100 بسرعة 0.9 ثانية.
+- [One-Shop | Omnichannel WooCommerce Fashion, Tech &#038; Fragrance Store](https://www.ahmedhamdy09.me/project/one-shop-omnichannel-woocommerce-fashion-tech-fragrance-store/): Built an omnichannel WooCommerce e-commerce storefront featuring multi-level Clothing, Electronics, and Fragrances catalogs, curated Women/Men/Office collections, instant cart UX, order tracking, and 99/100 speed performance.
+- [أوريليا إستيتس | منصة العقارات الفاخرة والوحدات السكنية المختارة في الإمارات](https://www.ahmedhamdy09.me/ar/project/%d8%a3%d9%88%d8%b1%d9%8a%d9%84%d9%8a%d8%a7-%d8%a5%d8%b3%d8%aa%d9%8a%d8%aa%d8%b3-%d9%85%d9%86%d8%b5%d8%a9-%d8%a7%d9%84%d8%b9%d9%82%d8%a7%d8%b1%d8%a7%d8%aa-%d8%a7%d9%84%d9%81%d8%a7%d8%ae%d8%b1%d8%a9/): تصميم وتطوير منصة عقارات فاخرة مخصصة لسوق الإمارات تعرض 34 وحدة سكنية ومنتجعاً مختاراً في دبي وأبوظبي والشارقة والعين، مع محرك بحث هرمي حسب الإمارة والمنطقة، محول عملات لحظي بـ 4 عملات، حاسبة تمويل وعائد، وسرعة تحميل فائقة.
+- [Aurelia Estates | Luxury UAE Real Estate &#038; Curated Residences Portal](https://www.ahmedhamdy09.me/project/aurelia-estates-luxury-uae-real-estate-curated-residences-portal/): Built a bespoke luxury UAE real estate portal showcasing 34 curated residences across Dubai, Abu Dhabi, Sharjah, and Al Ain with hierarchical district search, 4-currency live pricing (USD/AED/EUR/GBP), financing telemetry, and sub-second performance.
+- [إليزيوم فيلاز | منصة عقارات فاخرة ومعرض فيلات وعقارات فاخرة مصممة بعناية](https://www.ahmedhamdy09.me/ar/project/%d8%a5%d9%84%d9%8a%d8%b2%d9%8a%d9%88%d9%85-%d9%81%d9%8a%d9%84%d8%a7%d8%b2-%d9%85%d9%86%d8%b5%d8%a9-%d8%b9%d9%82%d8%a7%d8%b1%d8%a7%d8%aa-%d9%81%d8%a7%d8%ae%d8%b1%d8%a9-%d9%88%d9%85%d8%b9%d8%b1%d8%b6/): منصة عقارية فاخرة لعرض الفيلات الخاصة بتصميم عصري راقٍ، سرعة تحميل لحظية، وتجربة تصفح متجاوبة على جميع الأجهزة.
+- [Elysium Villas | Off-Market Luxury Real Estate &#038; Designer Estates Showcase](https://www.ahmedhamdy09.me/project/elysium-villas-off-market-luxury-real-estate-architectural-estates-showcase/): Bespoke off-market luxury real estate showcase presenting six luxury estates with sub-second speed and mobile-first UX.
+- [متجر أجلو | متجر ووكومرس متكامل عالي التحويل](https://www.ahmedhamdy09.me/ar/project/aglow-shop-ar/): تطوير متجر ووكومرس متكامل بفلاتر منتجات فورية بتقنية AJAX، خيارات ألوان ومقاسات تفاعلية، وتجربة شراء سريعة ومتجاوبة.
+- [Aglow Shop | High-Converting WooCommerce Fashion &#038; Lifestyle Store](https://www.ahmedhamdy09.me/project/aglow-shop/): High-converting WooCommerce fashion storefront featuring instant AJAX product filters, interactive swatches, and frictionless checkout.
+- [ريلتور | البوابة العقارية الذكية للفلل والشقق والمنتجعات الفاخرة](https://www.ahmedhamdy09.me/ar/project/real-estates-ar/): تطوير بوابة عقارية ذكية على ووردبريس مزودة بمحرك بحث متقدم للفلل والشقق، معارض صور سريعة، وتجربة حجز ومعاينة فورية.
+- [Realtor | Luxury Real Estate &#038; Property Discovery Portal](https://www.ahmedhamdy09.me/project/real-estates/): Smart WordPress real estate portal with instant multi-criteria search, interactive property galleries, and lead capture workflows.
+- [كرونوس لابس | متجر عتاد الصوتيات واستوديوهات الصوت الاحترافية](https://www.ahmedhamdy09.me/ar/project/kronos-labs-ar/): بناء متجر ووكومرس متخصص في عتاد الصوتيات والاستوديوهات الاحترافية ببنية برمجية سريعة، فلترة فورية، وتجربة مستخدم متقنة.
+- [Kronos Labs | Precision Studio Audio &#038; Hardware Flagship Store](https://www.ahmedhamdy09.me/project/kronos-labs/): Precision WooCommerce hardware store for studio audio gear, built with clean code, instant filtering, and 95+ speed scores.
+- [فيلفيت أوريليا | منصة مطعم ومقهى فاخر ومنيو تفاعلي وحجز طاولات أونلاين](https://www.ahmedhamdy09.me/ar/project/al-mathaq-ar/): تصميم منصة مطعم ومقهى فاخر على ووردبريس تضم قائمة طعام تفاعلية من 4 أقسام، سلة طلب سريع، ونظام حجز طاولات فوري أونلاين.
+- [Velvet Aurelia | Luxury Fine Dining &#038; Specialty Roastery Platform](https://www.ahmedhamdy09.me/project/al-mathaq/): Luxury fine dining and specialty roastery WordPress site featuring a 4-tab interactive menu, quick order cart, and table booking.
+
+## Technical Articles
+- [من فيجما إلى كود بكسل-بيرفكت: معايير تسليم الواجهات في الوكالات الكبرى](https://www.ahmedhamdy09.me/ar/blog/figma-to-pixel-perfect-code-ar/): تعرف على المنهجية الاحترافية لتحويل تصاميم Figma إلى واجهات ووردبريس دقيقة البكسل، سريعة الاستجابة، وخالية من الأخطاء البصرية.
+- [ووردبريس المنفصل (Headless) أم المنتور برو: مقارنة تقنية للشركات](https://www.ahmedhamdy09.me/ar/blog/headless-wordpress-vs-elementor-pro-ar/): مقارنة تقنية شاملة بين Headless WordPress و Elementor Pro من حيث السرعة، تكلفة الصيانة، والمرونة لمواقع الشركات.
+- [تقنيات CSS Grid والخطوط الانسيابية: التخلي عن نقاط التجاوب التقليدية](https://www.ahmedhamdy09.me/ar/blog/modern-css-grid-fluid-typography-ar/): كيف توظف CSS Grid و clamp() لبناء واجهات مرنة تتأقلم بانسيابية تامة مع كل الشاشات دون الاعتماد على عشرات نقاط التوقف.
+- [From Figma to Pixel-Perfect Code: The Agency Frontend Delivery Standard](https://www.ahmedhamdy09.me/blog/figma-to-pixel-perfect-code/): Practical agency standards for translating Figma design systems into pixel-perfect, accessible, and fast WordPress frontends.
+- [Headless WordPress vs Elementor Pro: Structural Tradeoffs for Enterprise](https://www.ahmedhamdy09.me/blog/headless-wordpress-vs-elementor-pro/): Technical comparison of Headless WordPress vs Elementor Pro covering performance, SEO, editorial velocity, and total cost.
+- [Modern CSS Grid &#038; Fluid Typography: The Death of Rigid Breakpoints](https://www.ahmedhamdy09.me/blog/modern-css-grid-fluid-typography/): Learn how modern CSS Grid and fluid clamp() typography replace brittle breakpoints for cleaner, faster responsive layouts.
+- [احتراف معايير تجربة المستخدم وأداء ووردبريس 7.0: الدليل التقني المتكامل](https://www.ahmedhamdy09.me/ar/blog/mastering-core-web-vitals-ar/): دليل تقني عملي لتقليل حجب التصيير، تثبيت الاستقرار البصري CLS عند 0.00، وتحقيق سرعة تحميل لحظية لمواقع ووردبريس.
+- [متاجر ووكومرس فائقة السرعة: بنية برمجية سريعة بدون حشو زائد](https://www.ahmedhamdy09.me/ar/blog/high-performance-woocommerce-ar/): خطوات تقنية مجربة لتسريع متاجر ووكومرس وتقليل استهلاك قاعدة البيانات ورفع معدل التحويل دون إضافات ثقيلة.
+- [أنظمة التجاوب الدقيقة: تطوير مواقع الأعمال الاحترافية فائقة التحويل](https://www.ahmedhamdy09.me/ar/blog/pixel-perfect-responsive-systems-ar/): أساسيات تطوير واجهات مواقع المحفظة الرقمية لتعمل بدقة متناهية على الهواتف والأجهزة اللوحية دون تمرير أفقي أو تداخل.
+- [Mastering Core Web Vitals in WordPress 7.0: A Frontend Developer&#8217;s Playbook](https://www.ahmedhamdy09.me/blog/mastering-core-web-vitals/): Proven patterns to eliminate render-blocking CSS, hold CLS at 0.00, and achieve sub-second LCP on production WordPress sites.
+- [High-Performance WooCommerce: Building Blazing-Fast Stores with Zero Bloat](https://www.ahmedhamdy09.me/blog/high-performance-woocommerce/): How to build blazing-fast WooCommerce stores by trimming script bloat, optimizing checkout AJAX, and caching smartly.
+- [Pixel-Perfect Responsive Systems: Designing for High-Conversion Portfolios](https://www.ahmedhamdy09.me/blog/pixel-perfect-responsive-systems/): Design and CSS strategies for building crisp, high-conversion responsive portfolio websites across mobile, tablet, and desktop.
