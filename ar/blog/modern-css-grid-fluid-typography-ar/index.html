@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/v6.css?v=6">
+  <link rel="stylesheet" href="/assets/css/v7.css?v=7">
 </head>
 <body>
   <div class="bg-canvas" aria-hidden="true"></div>
@@ -25,12 +25,13 @@
   <header class="site-header">
     <div class="nav-pill">
       <a href="/ar/" class="brand"><span class="brand-mark">AH.</span><span>أحمد حمدي</span></a>
-      <nav class="nav-links" aria-label="Main"><a href="/ar/projects-ar/">الأعمال</a>
-<a href="/ar/#packages">الباقات والخدمات</a>
+      <nav class="nav-links" aria-label="Main"><a href="/ar/#comparator">الأداء</a>
+<a href="/ar/projects-ar/">الأعمال</a>
+<a href="/ar/#packages">الباقات</a>
 <a href="/ar/#about">نبذة عني</a>
-<a href="/ar/#faq">الأسئلة</a>
 <a href="/ar/blog-ar/">المدونة</a></nav>
       <div class="nav-actions">
+        <button type="button" id="cmd-trigger" class="cmd-trigger" aria-label="Quick command menu"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>بحث سريع</span><span class="cmd-kbd">Ctrl K</span></button>
         <button type="button" id="theme-toggle" class="icon-pill" title="Toggle theme"></button>
         <a href="/blog/modern-css-grid-fluid-typography/" class="icon-pill" hreflang="en">EN</a>
         <a href="/ar/#contact" class="btn btn--primary btn--sm header-cta-desktop">استشارة مجانية</a>
@@ -40,16 +41,16 @@
       </div>
     </div>
     <div class="mobile-drawer">
-      <nav><a href="/ar/projects-ar/">الأعمال</a>
-<a href="/ar/#packages">الباقات والخدمات</a>
+      <nav><a href="/ar/#comparator">الأداء</a>
+<a href="/ar/projects-ar/">الأعمال</a>
+<a href="/ar/#packages">الباقات</a>
 <a href="/ar/#about">نبذة عني</a>
-<a href="/ar/#faq">الأسئلة</a>
 <a href="/ar/blog-ar/">المدونة</a></nav>
       <a href="/ar/#contact" class="btn btn--primary btn--full">استشارة مجانية</a>
     </div>
   </header>
 
-  <main><section class="subpage-hero"><div class="container" style="max-width:860px;"><div class="breadcrumb"><a href="/ar/">الرئيسية</a> / <a href="/ar/blog-ar/">المدونة</a></div><span class="eyebrow">تقنيات CSS</span><h1 style="font-size:clamp(26px,3.6vw,40px);margin-bottom:12px;">تقنيات CSS Grid والخطوط الانسيابية: التخلي عن نقاط التجاوب التقليدية</h1><p style="color:var(--muted);font-size:16.5px;margin:0;">كيف توظف CSS Grid و clamp() لبناء واجهات مرنة تتأقلم بانسيابية تامة مع كل الشاشات دون الاعتماد على عشرات نقاط التوقف.</p></div></section><section class="section"><div class="container" style="max-width:860px;"><img src="/assets/images/blog_woo.webp" alt="تقنيات CSS Grid والخطوط الانسيابية: التخلي عن نقاط التجاوب التقليدية" style="border-radius:20px;border:1px solid var(--border);margin-bottom:30px;width:100%;"><article class="prose"><p>لم يعد التصميم المتجاوب التقليدي القائم على نقاط الفصل الثابتة (320px، 768px، 1024px) كافياً لتلبية متطلبات الشاشات الحديثة القابلة للطي والشاشات فائقة الاتساع. تتطلب الواجهات الرقمية المعاصرة نظماً انسيابية ذاتية التكيف تضمن تجربة بصرية متسقة دون تضخم في الأكواد.</p>
+  <main><section class="subpage-hero"><div class="container" style="max-width:860px;"><div class="breadcrumb"><a href="/ar/">الرئيسية</a> / <a href="/ar/blog-ar/">المدونة</a></div><span class="eyebrow">تقنيات CSS · قراءة 3 دقائق</span><h1 style="font-size:clamp(26px,3.8vw,42px);margin-bottom:12px;">تقنيات CSS Grid والخطوط الانسيابية: التخلي عن نقاط التجاوب التقليدية</h1><p style="color:var(--muted);font-size:17px;margin:0;">كيف توظف CSS Grid و clamp() لبناء واجهات مرنة تتأقلم بانسيابية تامة مع كل الشاشات دون الاعتماد على عشرات نقاط التوقف.</p></div></section><section class="section"><div class="container" style="max-width:860px;"><img src="/assets/images/blog_woo.webp" alt="تقنيات CSS Grid والخطوط الانسيابية: التخلي عن نقاط التجاوب التقليدية" style="border-radius:22px;border:1px solid var(--border);margin-bottom:32px;width:100%;"><article class="prose"><p>لم يعد التصميم المتجاوب التقليدي القائم على نقاط الفصل الثابتة (320px، 768px، 1024px) كافياً لتلبية متطلبات الشاشات الحديثة القابلة للطي والشاشات فائقة الاتساع. تتطلب الواجهات الرقمية المعاصرة نظماً انسيابية ذاتية التكيف تضمن تجربة بصرية متسقة دون تضخم في الأكواد.</p>
 <h2>1. القوة الرياضية لدالة clamp()</h2>
 <p>بدلاً من تغيير أحجام الخطوط بشكل مفاجئ عند كل نقطة تجاوب، تقوم الخطوط الانسيابية بحساب الحجم ديناميكياً بما يتناسب مع عرض نافذة العرض الفعلية ضمن حد أدنى وحد أقصى دقيقين:</p>
 <blockquote><p>
@@ -58,14 +59,14 @@
 <h3>أهم المزايا التقنية:</h3>
 <ul><li><strong>صفر كود مكرر:</strong> خفض أكثر من 60% من أكواد الاستعلامات المكانية media queries.</li>
 <li><strong>انعدام الانزياح البصري (CLS):</strong> المقاييس الانسيابية تمنع القفزات البصرية أثناء تحميل الصفحة.</li>
-<li><strong>سرعة فائقة في معالجة الأنماط:</strong> تقليل حجم ملفات CSS يسرع من وصول الصفحة لمرحلة LCP في أجزاء من الثانية.</li></ul></article></div></section></main>
+<li><strong>سرعة فائقة في معالجة الأنماط:</strong> تقليل حجم ملفات CSS يسرع من وصول الصفحة لمرحلة LCP في أجزاء من الثانية.</li></ul></article><div class="card-box" style="margin-top:46px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;"><div><h3 style="font-size:20px;margin-bottom:4px;">تريد تطبيق هذه المعايير على موقعك؟</h3><p style="margin:0;color:var(--muted);font-size:14.5px;">احصل على مراجعة مجانية لسرعة وتجربة موقعك الآن.</p></div><a href="/ar/#contact" class="btn btn--primary">ابدأ الآن <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.833 10H4.167m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></section></main>
 
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <a href="/ar/" class="brand" style="margin-bottom:12px;display:inline-flex;"><span class="brand-mark">AH.</span><span>أحمد حمدي</span></a>
-          <p style="color:var(--muted);font-size:14.5px;max-width:380px;margin:0;">مطور ووردبريس وواجهات أمامية — بناء مواقع ويب فائقة السرعة ومتاجر WooCommerce احترافية تحوّل الزوار إلى عملاء.</p>
+          <a href="/ar/" class="brand" style="margin-bottom:12px;display:inline-flex;color:#fff;"><span class="brand-mark">AH.</span><span>أحمد حمدي</span></a>
+          <p style="color:#94a3b8;font-size:14.5px;max-width:390px;margin:0;">مطور ووردبريس وواجهات أمامية — بناء مواقع ويب فائقة السرعة ومتاجر WooCommerce احترافية تحوّل الزوار إلى عملاء.</p>
           <div class="social-row"><a class="social-pill" href="https://www.linkedin.com/in/ahmed-hamdy-b1620a392" target="_blank" rel="noopener noreferrer">LinkedIn</a>
 <a class="social-pill" href="https://github.com/Ahmedhamdy009" target="_blank" rel="noopener noreferrer">GitHub</a>
 <a class="social-pill" href="https://x.com/AhmedHa16224863" target="_blank" rel="noopener noreferrer">X</a>
@@ -77,8 +78,8 @@
           <h4>روابط سريعة</h4>
           <div class="footer-links">
             <a href="/ar/">الرئيسية</a>
-            <a href="/ar/projects-ar/">دراسات الحالة والأعمال</a>
-            <a href="/ar/#packages">الباقات والخدمات</a>
+            <a href="/ar/projects-ar/">الأعمال ودراسات الحالة</a>
+            <a href="/ar/#packages">الباقات ومسارات العمل</a>
             <a href="/ar/blog-ar/">المدونة التقنية</a>
             <a href="/ar/#contact">تواصل معي</a>
           </div>
@@ -108,6 +109,18 @@
   </div>
 
   
-  <script src="/assets/js/v6.js?v=6" defer></script>
+  
+  <div id="cmd-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="modal-dialog cmd-dialog">
+      <div class="cmd-input-row">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="cmd-input" class="cmd-input" type="text" placeholder="ابحث عن مشروع، خدمة، مقال، أو إجراء سريع...">
+        <button type="button" id="cmd-close" class="cmd-kbd" style="cursor:pointer;">ESC</button>
+      </div>
+      <div id="cmd-list" class="cmd-list"></div>
+    </div>
+  </div>
+  <script>window.AH_CMD_ITEMS=[{"label": "تواصل مباشر عبر واتساب (+20 155 387 2075)", "tag": "WhatsApp ↗", "action": "external", "href": "https://wa.me/201553872075"}, {"label": "تبديل الوضع الفاتح / الداكن", "tag": "Theme", "action": "theme"}, {"label": "Switch to English Version", "tag": "Language", "href": "/blog/modern-css-grid-fluid-typography/"}, {"label": "مقارنة السرعة قبل وبعد", "tag": "Section", "href": "/ar/#comparator"}, {"label": "الباقات ومسارات العمل", "tag": "Section", "href": "/ar/#packages"}, {"label": "بدء مشروع جديد / طلب استشارة", "tag": "Contact", "href": "/ar/#contact"}, {"label": "ون شوب", "tag": "Case Study", "href": "/ar/project/one-shop-ar/"}, {"label": "أوريليا إستيتس", "tag": "Case Study", "href": "/ar/project/aurelia-estates-ar/"}, {"label": "إليزيوم فيلاز", "tag": "Case Study", "href": "/ar/project/elysium-villas-ar/"}, {"label": "متجر أجلو", "tag": "Case Study", "href": "/ar/project/aglow-shop-ar/"}, {"label": "ريلتور", "tag": "Case Study", "href": "/ar/project/real-estates-ar/"}, {"label": "كرونوس لابس", "tag": "Case Study", "href": "/ar/project/kronos-labs-ar/"}, {"label": "فيلفيت أوريليا", "tag": "Case Study", "href": "/ar/project/al-mathaq-ar/"}, {"label": "متاجر ووكومرس فائقة السرعة: بنية برمجية سريعة بدون حشو زائ", "tag": "Article", "href": "/ar/blog/high-performance-woocommerce-ar/"}, {"label": "احتراف معايير تجربة المستخدم وأداء ووردبريس 7.0: الدليل ال", "tag": "Article", "href": "/ar/blog/mastering-core-web-vitals-ar/"}, {"label": "أنظمة التجاوب الدقيقة: تطوير مواقع الأعمال الاحترافية فائق", "tag": "Article", "href": "/ar/blog/pixel-perfect-responsive-systems-ar/"}, {"label": "ووردبريس المنفصل (Headless) أم المنتور برو: مقارنة تقنية ل", "tag": "Article", "href": "/ar/blog/headless-wordpress-vs-elementor-pro-ar/"}, {"label": "من فيجما إلى كود بكسل-بيرفكت: معايير تسليم الواجهات في الو", "tag": "Article", "href": "/ar/blog/figma-to-pixel-perfect-code-ar/"}, {"label": "تقنيات CSS Grid والخطوط الانسيابية: التخلي عن نقاط التجاوب", "tag": "Article", "href": "/ar/blog/modern-css-grid-fluid-typography-ar/"}];</script>
+  <script src="/assets/js/v7.js?v=7" defer></script>
 </body>
 </html>

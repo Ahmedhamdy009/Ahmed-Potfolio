@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/v6.css?v=6">
+  <link rel="stylesheet" href="/assets/css/v7.css?v=7">
 </head>
 <body>
   <div class="bg-canvas" aria-hidden="true"></div>
@@ -25,12 +25,13 @@
   <header class="site-header">
     <div class="nav-pill">
       <a href="/" class="brand"><span class="brand-mark">AH.</span><span>AHMED HAMDY</span></a>
-      <nav class="nav-links" aria-label="Main"><a href="/project/">Work</a>
+      <nav class="nav-links" aria-label="Main"><a href="/#comparator">Speed Proof</a>
+<a href="/project/">Work</a>
 <a href="/#packages">Services</a>
 <a href="/#about">About</a>
-<a href="/#faq">FAQ</a>
 <a href="/blog/">Blog</a></nav>
       <div class="nav-actions">
+        <button type="button" id="cmd-trigger" class="cmd-trigger" aria-label="Quick command menu"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Jump</span><span class="cmd-kbd">Ctrl K</span></button>
         <button type="button" id="theme-toggle" class="icon-pill" title="Toggle theme"></button>
         <a href="/ar/" class="icon-pill" hreflang="ar">عربي</a>
         <a href="/#contact" class="btn btn--primary btn--sm header-cta-desktop">Book Free Call</a>
@@ -40,23 +41,23 @@
       </div>
     </div>
     <div class="mobile-drawer">
-      <nav><a href="/project/">Work</a>
+      <nav><a href="/#comparator">Speed Proof</a>
+<a href="/project/">Work</a>
 <a href="/#packages">Services</a>
 <a href="/#about">About</a>
-<a href="/#faq">FAQ</a>
 <a href="/blog/">Blog</a></nav>
       <a href="/#contact" class="btn btn--primary btn--full">Book Free Call</a>
     </div>
   </header>
 
-  <main><section class="section" style="text-align:center;min-height:60vh;display:grid;place-items:center;"><div class="container"><span class="eyebrow">404</span><h1 style="font-size:42px;margin-bottom:12px;">Page Not Found</h1><div class="hero-actions"><a href="/" class="btn btn--primary">English Home</a><a href="/ar/" class="btn btn--secondary">الرئيسية بالعربية</a></div></div></section></main>
+  <main><section class="section" style="text-align:center;min-height:60vh;display:grid;place-items:center;"><div class="container"><span class="eyebrow">404</span><h1 style="font-size:44px;margin-bottom:14px;">Page Not Found</h1><div class="hero-actions"><a href="/" class="btn btn--primary">English Home</a><a href="/ar/" class="btn btn--secondary">الرئيسية بالعربية</a></div></div></section></main>
 
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <a href="/" class="brand" style="margin-bottom:12px;display:inline-flex;"><span class="brand-mark">AH.</span><span>AHMED HAMDY</span></a>
-          <p style="color:var(--muted);font-size:14.5px;max-width:380px;margin:0;">WordPress & Frontend Developer crafting sub-second websites and high-converting WooCommerce stores engineered for real business growth.</p>
+          <a href="/" class="brand" style="margin-bottom:12px;display:inline-flex;color:#fff;"><span class="brand-mark">AH.</span><span>AHMED HAMDY</span></a>
+          <p style="color:#94a3b8;font-size:14.5px;max-width:390px;margin:0;">WordPress & Frontend Developer engineering sub-second websites and high-converting WooCommerce stores built for measurable growth.</p>
           <div class="social-row"><a class="social-pill" href="https://www.linkedin.com/in/ahmed-hamdy-b1620a392" target="_blank" rel="noopener noreferrer">LinkedIn</a>
 <a class="social-pill" href="https://github.com/Ahmedhamdy009" target="_blank" rel="noopener noreferrer">GitHub</a>
 <a class="social-pill" href="https://x.com/AhmedHa16224863" target="_blank" rel="noopener noreferrer">X</a>
@@ -69,7 +70,7 @@
           <div class="footer-links">
             <a href="/">Home</a>
             <a href="/project/">Work & Case Studies</a>
-            <a href="/#packages">Services & Tracks</a>
+            <a href="/#packages">Packages & Process</a>
             <a href="/blog/">Technical Blog</a>
             <a href="/#contact">Contact</a>
           </div>
@@ -85,7 +86,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 Ahmed Hamdy. All rights reserved.</span>
-        <span>WordPress & Frontend Developer · 95–99 PageSpeed Standard</span>
+        <span>WordPress & Frontend Developer · Engineered for 95–99 Speed</span>
       </div>
     </div>
   </footer>
@@ -99,6 +100,18 @@
   </div>
 
   
-  <script src="/assets/js/v6.js?v=6" defer></script>
+  
+  <div id="cmd-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="modal-dialog cmd-dialog">
+      <div class="cmd-input-row">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="cmd-input" class="cmd-input" type="text" placeholder="Jump to a project, package, article, or action...">
+        <button type="button" id="cmd-close" class="cmd-kbd" style="cursor:pointer;">ESC</button>
+      </div>
+      <div id="cmd-list" class="cmd-list"></div>
+    </div>
+  </div>
+  <script>window.AH_CMD_ITEMS=[{"label": "Chat Directly on WhatsApp (+20 155 387 2075)", "tag": "WhatsApp ↗", "action": "external", "href": "https://wa.me/201553872075"}, {"label": "Toggle Light / Dark Theme", "tag": "Theme", "action": "theme"}, {"label": "الانتقال للنسخة العربية (RTL)", "tag": "Language", "href": "/ar/"}, {"label": "Interactive Before/After Speed Comparator", "tag": "Section", "href": "/#comparator"}, {"label": "Engagement Packages & Process", "tag": "Section", "href": "/#packages"}, {"label": "Book a Free Project Consultation", "tag": "Contact", "href": "/#contact"}, {"label": "One-Shop", "tag": "Case Study", "href": "/project/one-shop-omnichannel-woocommerce-fashion-tech-fragrance-store/"}, {"label": "Aurelia Estates", "tag": "Case Study", "href": "/project/aurelia-estates-luxury-uae-real-estate-curated-residences-portal/"}, {"label": "Elysium Villas", "tag": "Case Study", "href": "/project/elysium-villas-off-market-luxury-real-estate-architectural-estates-showcase/"}, {"label": "Aglow Shop", "tag": "Case Study", "href": "/project/aglow-shop/"}, {"label": "Realtor", "tag": "Case Study", "href": "/project/real-estates/"}, {"label": "Kronos Labs", "tag": "Case Study", "href": "/project/kronos-labs/"}, {"label": "Velvet Aurelia", "tag": "Case Study", "href": "/project/al-mathaq/"}, {"label": "High-Performance WooCommerce: Building Blazing-Fast Stores", "tag": "Article", "href": "/blog/high-performance-woocommerce/"}, {"label": "Mastering Core Web Vitals in WordPress 7.0: A Frontend Dev", "tag": "Article", "href": "/blog/mastering-core-web-vitals/"}, {"label": "Pixel-Perfect Responsive Systems: Designing for High-Conve", "tag": "Article", "href": "/blog/pixel-perfect-responsive-systems/"}, {"label": "Headless WordPress vs Elementor Pro: Structural Tradeoffs ", "tag": "Article", "href": "/blog/headless-wordpress-vs-elementor-pro/"}, {"label": "From Figma to Pixel-Perfect Code: The Agency Frontend Deli", "tag": "Article", "href": "/blog/figma-to-pixel-perfect-code/"}, {"label": "Modern CSS Grid & Fluid Typography: The Death of Rigid Bre", "tag": "Article", "href": "/blog/modern-css-grid-fluid-typography/"}];</script>
+  <script src="/assets/js/v7.js?v=7" defer></script>
 </body>
 </html>

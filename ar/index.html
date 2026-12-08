@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/v6.css?v=6">
+  <link rel="stylesheet" href="/assets/css/v7.css?v=7">
 </head>
 <body>
   <div class="bg-canvas" aria-hidden="true"></div>
@@ -25,12 +25,13 @@
   <header class="site-header">
     <div class="nav-pill">
       <a href="/ar/" class="brand"><span class="brand-mark">AH.</span><span>أحمد حمدي</span></a>
-      <nav class="nav-links" aria-label="Main"><a href="#projects">الأعمال</a>
-<a href="#packages">الباقات والخدمات</a>
+      <nav class="nav-links" aria-label="Main"><a href="#comparator">الأداء</a>
+<a href="#projects">الأعمال</a>
+<a href="#packages">الباقات</a>
 <a href="#about">نبذة عني</a>
-<a href="#faq">الأسئلة</a>
 <a href="/ar/blog-ar/">المدونة</a></nav>
       <div class="nav-actions">
+        <button type="button" id="cmd-trigger" class="cmd-trigger" aria-label="Quick command menu"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>بحث سريع</span><span class="cmd-kbd">Ctrl K</span></button>
         <button type="button" id="theme-toggle" class="icon-pill" title="Toggle theme"></button>
         <a href="/" class="icon-pill" hreflang="en">EN</a>
         <a href="#contact" class="btn btn--primary btn--sm header-cta-desktop">استشارة مجانية</a>
@@ -40,73 +41,66 @@
       </div>
     </div>
     <div class="mobile-drawer">
-      <nav><a href="#projects">الأعمال</a>
-<a href="#packages">الباقات والخدمات</a>
+      <nav><a href="#comparator">الأداء</a>
+<a href="#projects">الأعمال</a>
+<a href="#packages">الباقات</a>
 <a href="#about">نبذة عني</a>
-<a href="#faq">الأسئلة</a>
 <a href="/ar/blog-ar/">المدونة</a></nav>
       <a href="#contact" class="btn btn--primary btn--full">استشارة مجانية</a>
     </div>
   </header>
 
   <main>
-    <!-- 1. الهيرو التحريري الواضح + استوديو المعاينة الحية التفاعلي -->
+    <!-- 1. الهيرو التحريري الفاخر + استوديو الأجهزة المتحول التفاعلي -->
     <section id="hero" class="hero">
       <div class="container">
         <div class="hero-top">
-          <div class="hero-avail">
-            <span class="pulse"></span>
-            <span>متاح لاستقبال مشروعين فقط هذا الشهر · رد مباشر على واتساب خلال أقل من ساعتين</span>
-          </div>
-          <h1>مواقع ووردبريس ومتاجر ووكومرس مصممة <span class="grad">لتحويل الزوار إلى عملاء فعليين.</span></h1>
-          <p class="hero-sub">
-            أنا <strong>أحمد حمدي — مطور ووردبريس وواجهات أمامية</strong>. أبني لك موقعاً أو متجراً إلكترونياً يفتح في أقل من ثانية، يبني ثقة عميلك من أول نظرة، ويحقق تقييم 95–99 على Google PageSpeed مع لوحة تحكم سهلة 100%.
-          </p>
+          <div class="hero-avail"><span class="pulse"></span><span>متاح لاستقبال مشروعين فقط هذا الشهر · رد مباشر على واتساب خلال أقل من ساعتين</span></div>
+          <h1>مواقع ووردبريس ومتاجر ووكومرس مصممة <span class="grad">لتحويل الزوار إلى عملاء.</span></h1>
+          <p class="hero-sub">أنا <strong>أحمد حمدي — مطور ووردبريس وواجهات أمامية</strong>. أبني لك موقعاً أو متجراً إلكترونياً يفتح في أقل من ثانية، يفرض الثقة من اللحظة الأولى، يحقق 95–99 على Google PageSpeed، ويمنحك تحكماً كاملاً وسهلاً 100%.</p>
           <div class="hero-actions">
             <a href="#contact" class="btn btn--primary btn--lg">احجز استشارة مجانية لمشروعك <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.833 10H4.167m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             <a href="#projects" class="btn btn--secondary btn--lg">استعرض أعمالي الحية</a>
           </div>
-          <div class="hero-trust-line">
+          <div class="hero-micro">
             <span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> مراجعة مجانية لفكرتك أو موقعك الحالي</span>
-            <span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> معيار سرعة 95–99 على PageSpeed</span>
-            <span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> كود نظيف بدون حشو · عربي RTL وإنجليزي</span>
+            <span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> معيار سرعة مثبت 95–99</span>
+            <span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> اضغط Ctrl+K للتنقل السريع</span>
           </div>
         </div>
 
         <div class="studio-wrap">
-          <div class="studio-tabs" role="tablist" aria-label="التبديل بين الأعمال المختارة">
-            <button type="button" class="studio-tab is-active" data-studio-tab data-pid="one-shop" data-img="/assets/images/one-shop-multi-device-cover.webp" data-addr="ecommercer-site.wasmer.app" data-pill="99/100 · 0.9s" data-title="ون شوب — متجر ووكومرس متعدد الأقسام" data-sub="أقسام هرمية · سلة AJAX فورية · تتبع طلبات · سرعة 0.9 ثانية" data-live="https://ecommercer-site.wasmer.app/">متجر ون شوب</button>
-            <button type="button" class="studio-tab" data-studio-tab data-pid="aurelia-estates" data-img="/assets/images/aurelia-estates-multi-device-showcase.webp" data-addr="real-estate2.wasmer.app" data-pill="34 وحدة فاخرة" data-title="أوريليا إستيتس — بوابة العقارات الفاخرة بالإمارات" data-sub="محول 4 عملات لحظي · حاسبة تمويل وعائد · بحث حسب المنطقة" data-live="https://real-estate2.wasmer.app/">أوريليا إستيتس</button>
-            <button type="button" class="studio-tab" data-studio-tab data-pid="kronos-labs" data-img="/assets/images/kronos-labs-multi-device-showcase.webp" data-addr="ahmed-store.duckdns.org" data-pill="متجر فلاجشيب" data-title="كرونوس لابس — متجر عتاد الاستوديوهات والصوتيات" data-sub="هوية داكنة احترافية · عرض دقيق للمواصفات التقنية" data-live="https://ahmed-store.duckdns.org">كرونوس لابس</button>
-            <button type="button" class="studio-tab" data-studio-tab data-pid="aglow-shop" data-img="/assets/images/aglow-shop-multi-device-scaled.webp" data-addr="aglow-shop.wasmer.app" data-pill="جوال أولاً" data-title="متجر أجلو — متجر أزياء ووكومرس عالي التحويل" data-sub="تجربة تسوق سريعة على الجوال · مسار دفع مبسط" data-live="https://aglow-shop.wasmer.app/">متجر أجلو</button>
+          <div class="studio-controls">
+            <div class="studio-tabs" role="tablist" aria-label="التبديل بين الأعمال">
+              <button type="button" class="studio-tab is-active" data-studio-tab data-pid="one-shop" data-img-desktop="/assets/images/one-shop-multi-device-cover.webp" data-img-tablet="/assets/images/one-shop-products-section.webp" data-img-mobile="/assets/images/one-shop-hero-section.webp" data-addr="ecommercer-site.wasmer.app" data-pill="99/100 · 0.9s" data-title="ون شوب — متجر ووكومرس متعدد الأقسام" data-sub="أقسام هرمية · سلة AJAX فورية · تتبع طلبات · سرعة 0.9 ثانية" data-live="https://ecommercer-site.wasmer.app/">ون شوب</button>
+              <button type="button" class="studio-tab" data-studio-tab data-pid="aurelia-estates" data-img-desktop="/assets/images/aurelia-estates-multi-device-showcase.webp" data-img-tablet="/assets/images/aurelia-estates-catalog-archive.webp" data-img-mobile="/assets/images/aurelia-estates-property-details.webp" data-addr="real-estate2.wasmer.app" data-pill="34 وحدة فاخرة" data-title="أوريليا إستيتس — بوابة العقارات الفاخرة بالإمارات" data-sub="محول 4 عملات لحظي · حاسبة تمويل وعائد · بحث حسب المنطقة" data-live="https://real-estate2.wasmer.app/">أوريليا</button>
+              <button type="button" class="studio-tab" data-studio-tab data-pid="kronos-labs" data-img-desktop="/assets/images/kronos-labs-multi-device-showcase.webp" data-img-tablet="/assets/images/kronos-labs-ipad-pro-showcase.webp" data-img-mobile="/assets/images/kronos-labs-iphone-12-pro-showcase.webp" data-addr="ahmed-store.duckdns.org" data-pill="متجر فلاجشيب" data-title="كرونوس لابس — متجر عتاد الاستوديوهات والصوتيات" data-sub="هوية داكنة احترافية · عرض دقيق للمواصفات التقنية" data-live="https://ahmed-store.duckdns.org">كرونوس</button>
+              <button type="button" class="studio-tab" data-studio-tab data-pid="aglow-shop" data-img-desktop="/assets/images/aglow-shop-multi-device-scaled.webp" data-img-tablet="/assets/images/aglow-shop-ipad-pro-showcase-scaled.webp" data-img-mobile="/assets/images/aglow-shop-iphone-12-pro-showcase.webp" data-addr="aglow-shop.wasmer.app" data-pill="جوال أولاً" data-title="متجر أجلو — متجر أزياء ووكومرس عالي التحويل" data-sub="تجربة تسوق سريعة على الجوال · مسار دفع مبسط" data-live="https://aglow-shop.wasmer.app/">أجلو شوب</button>
+            </div>
+            <div class="device-switch" role="group" aria-label="تبديل حجم الجهاز">
+              <button type="button" class="dev-btn is-active" data-device-btn="desktop">كمبيوتر</button>
+              <button type="button" class="dev-btn" data-device-btn="tablet">آيباد</button>
+              <button type="button" class="dev-btn" data-device-btn="mobile">آيفون</button>
+            </div>
           </div>
 
-          <div class="float-kpi float-kpi--tl">
-            <span class="float-kpi__num float-kpi__num--green">99</span>
-            <div><strong>تقييم السرعة</strong><small>تحميل 0.9 ثانية</small></div>
-          </div>
-          <div class="float-kpi float-kpi--br">
-            <span class="float-kpi__num">+15</span>
-            <div><strong>مشروع حي ومسلّم</strong><small>تجاوب وسيو 100%</small></div>
-          </div>
+          <div class="studio-viewport">
+            <div class="float-badge float-badge--tl"><span class="float-badge__n float-badge__n--g">99</span><div><strong>تقييم السرعة</strong><small>تحميل 0.9 ثانية</small></div></div>
+            <div class="float-badge float-badge--br"><span class="float-badge__n">+15</span><div><strong>مشروع مسلّم</strong><small>تجاوب وسيو 100%</small></div></div>
 
-          <div class="studio-frame">
-            <div class="browser-top">
-              <div class="browser-dots"><i></i><i></i><i></i></div>
-              <div id="studio-addr" class="browser-addr" dir="ltr">ecommercer-site.wasmer.app</div>
-              <span id="studio-pill" class="browser-live-pill" dir="ltr">99/100 · 0.9s</span>
-            </div>
-            <div class="studio-stage">
-              <img id="studio-img" src="/assets/images/one-shop-multi-device-cover.webp" alt="ون شوب متجر ووكومرس">
-            </div>
-            <div class="studio-bar">
-              <div>
-                <strong id="studio-title">ون شوب — متجر ووكومرس متعدد الأقسام</strong>
-                <span id="studio-sub">أقسام هرمية · سلة AJAX فورية · تتبع طلبات · سرعة 0.9 ثانية</span>
+            <div id="studio-frame" class="studio-frame" data-device="desktop">
+              <div class="browser-top">
+                <div class="browser-dots"><i></i><i></i><i></i></div>
+                <div id="studio-addr" class="browser-addr" dir="ltr">ecommercer-site.wasmer.app</div>
+                <span id="studio-pill" class="browser-live-pill" dir="ltr">99/100 · 0.9s</span>
               </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" id="studio-preview-trigger" class="btn btn--secondary btn--sm" data-preview-id="one-shop"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> معاينة الجوال والآيباد</button>
-                <a id="studio-live" href="https://ecommercer-site.wasmer.app/" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">زيارة الموقع ↗</a>
+              <div class="studio-stage"><img id="studio-img" src="/assets/images/one-shop-multi-device-cover.webp" alt="ون شوب متجر ووكومرس"></div>
+              <div class="studio-bar">
+                <div><strong id="studio-title">ون شوب — متجر ووكومرس متعدد الأقسام</strong><span id="studio-sub">أقسام هرمية · سلة AJAX فورية · تتبع طلبات · سرعة 0.9 ثانية</span></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" id="studio-preview-trigger" class="btn btn--secondary btn--sm" data-preview-id="one-shop"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> تحليل المشروع</button>
+                  <a id="studio-live" href="https://ecommercer-site.wasmer.app/" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">زيارة الموقع ↗</a>
+                </div>
               </div>
             </div>
           </div>
@@ -114,39 +108,69 @@
       </div>
     </section>
 
-    <!-- 2. لماذا يختار العملاء العمل مع أحمد (مكثف وبدون حشو) -->
-    <section class="section section--subtle section--compact">
+    <div class="marquee-band" aria-hidden="true"><div class="marquee-track"><span class="marquee-chip"><i></i>WordPress Custom Themes</span><span class="marquee-chip"><i></i>WooCommerce Flagships</span><span class="marquee-chip"><i></i>Elementor Pro</span><span class="marquee-chip"><i></i>Core Web Vitals 99/100</span><span class="marquee-chip"><i></i>ACF Pro & CPT</span><span class="marquee-chip"><i></i>Technical SEO & Schema</span><span class="marquee-chip"><i></i>Figma to Pixel-Perfect</span><span class="marquee-chip"><i></i>HTML5 · CSS3 · JS · React</span><span class="marquee-chip"><i></i>Bilingual EN / AR RTL</span><span class="marquee-chip"><i></i>WordPress Custom Themes</span><span class="marquee-chip"><i></i>WooCommerce Flagships</span><span class="marquee-chip"><i></i>Elementor Pro</span><span class="marquee-chip"><i></i>Core Web Vitals 99/100</span><span class="marquee-chip"><i></i>ACF Pro & CPT</span><span class="marquee-chip"><i></i>Technical SEO & Schema</span><span class="marquee-chip"><i></i>Figma to Pixel-Perfect</span><span class="marquee-chip"><i></i>HTML5 · CSS3 · JS · React</span><span class="marquee-chip"><i></i>Bilingual EN / AR RTL</span></div></div>
+
+    <!-- 2. شريط التباين الليلي — مقارن السرعة التفاعلي القابل للسحب قبل/بعد -->
+    <section id="comparator" class="section section--midnight">
       <div class="container">
-        <div class="impact-grid">
-          <div class="impact-card reveal">
-            <div class="impact-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
-            <h3>إيقاف هروب الزوار في أول 3 ثوانٍ</h3>
-            <p>القوالب الثقيلة تتأخر أكثر من 4 ثوانٍ على الجوال فتخسر نصف زوارك قبل قراءة عرضك. الكود النظيف يفتح فوراً.</p>
-            <div class="impact-stat">تحميل 0.9 ثانية · تقييم 95–99 على PageSpeed</div>
+        <div class="cmp-split-grid">
+          <div class="reveal">
+            <span class="eyebrow">01 / لماذا يصنع البناء النظيف الفارق</span>
+            <h2 style="font-size:clamp(30px,4vw,46px);font-weight:900;margin-bottom:16px;">اسحب المؤشر وشاهد الفارق الحقيقي بين <span class="grad-light">قالب بطيء 4.8 ثانية</span> و<span class="grad-light">بناء نظيف 0.9 ثانية.</span></h2>
+            <p style="color:var(--band-muted);font-size:16.5px;margin:0 0 22px;line-height:1.75;">أغلب المواقع لا تعاني من قلة الزوار — بل تخسر عملاءها في أول 3 ثوانٍ بسبب 30 إضافة ثقيلة وتجربة جوال بطيئة.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;">
+              <a href="#contact" class="btn btn--primary">اطلب مراجعة مجانية لموقعك <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.833 10H4.167m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a href="#projects" class="btn btn--secondary">شاهد الأعمال المثبتة</a>
+            </div>
+            <div class="lh-grid" aria-label="معايير أداء Lighthouse">
+              <div class="lh-card"><div class="lh-ring" style="--to:2"><svg viewBox="0 0 62 62"><circle class="tr" cx="31" cy="31" r="25.5"/><circle class="fg" cx="31" cy="31" r="25.5"/></svg><div class="lh-num">99</div></div><span>الأداء</span></div>
+              <div class="lh-card"><div class="lh-ring" style="--to:0"><svg viewBox="0 0 62 62"><circle class="tr" cx="31" cy="31" r="25.5"/><circle class="fg" cx="31" cy="31" r="25.5"/></svg><div class="lh-num">100</div></div><span>الوصول</span></div>
+              <div class="lh-card"><div class="lh-ring" style="--to:0"><svg viewBox="0 0 62 62"><circle class="tr" cx="31" cy="31" r="25.5"/><circle class="fg" cx="31" cy="31" r="25.5"/></svg><div class="lh-num">100</div></div><span>الممارسات</span></div>
+              <div class="lh-card"><div class="lh-ring" style="--to:0"><svg viewBox="0 0 62 62"><circle class="tr" cx="31" cy="31" r="25.5"/><circle class="fg" cx="31" cy="31" r="25.5"/></svg><div class="lh-num">100</div></div><span>السيو SEO</span></div>
+            </div>
           </div>
-          <div class="impact-card reveal">
-            <div class="impact-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
-            <h3>تصميم يبني الثقة ويقود للشراء</h3>
-            <p>ترتيب بصري واضح، سلة فورية AJAX، وأزرار تواصل في متناول اليد تنقل الزائر بسلاسة من التصفح إلى الطلب.</p>
-            <div class="impact-stat">تجربة مستخدم موجهة للتحويل والوضوح</div>
-          </div>
-          <div class="impact-card reveal">
-            <div class="impact-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
-            <h3>صفر حشو وتحكم كامل 100%</h3>
-            <p>بدون 30 إضافة ثقيلة تكسر الموقع. تستلم لوحة تحكم سهلة ومنظمة مع فيديو شرح مسجّل لتعديل كل شيء بنفسك.</p>
-            <div class="impact-stat">ملكية كاملة + فيديو شرح عند التسليم</div>
+
+          <div class="reveal">
+            <div id="ba-widget" class="ba-widget" style="--pos:48%;">
+              <div class="ba-layer ba-layer--good">
+                <div class="ba-head"><span class="ba-tag ba-tag--good">✓ البناء النظيف مع أحمد</span><span class="mono" style="font-size:12px;color:#6ee7b7;">صفر حشو</span></div>
+                <div class="ba-big-score"><strong>99</strong><span>/100 على PageSpeed · تحميل 0.9 ثانية</span></div>
+                <div class="ba-metrics">
+                  <div class="ba-row"><span>سرعة الفتح على الجوال</span><strong style="color:#34d399;">0.9 ثانية فقط</strong></div>
+                  <div class="ba-row"><span>الإضافات الثقيلة</span><strong style="color:#34d399;">0 إضافات زائدة</strong></div>
+                  <div class="ba-row"><span>تجربة السلة والدفع</span><strong style="color:#34d399;">AJAX فوري · ضغطتان</strong></div>
+                  <div class="ba-row"><span>سهولة التعديل والإدارة</span><strong style="color:#34d399;">لوحة نظيفة + فيديو شرح</strong></div>
+                </div>
+              </div>
+
+              <div class="ba-layer ba-layer--bad">
+                <div class="ba-head"><span class="ba-tag ba-tag--bad">✕ القوالب الجاهزة الثقيلة</span><span class="mono" style="font-size:12px;color:#fda4af;">+30 إضافة</span></div>
+                <div class="ba-big-score"><strong>47</strong><span>/100 على PageSpeed · تحميل 4.8 ثانية</span></div>
+                <div class="ba-metrics">
+                  <div class="ba-row"><span>سرعة الفتح على الجوال</span><strong style="color:#fb7185;">4.8 ثانية (خسارة +50%)</strong></div>
+                  <div class="ba-row"><span>الإضافات الثقيلة</span><strong style="color:#fb7185;">34 سكربت متعارض</strong></div>
+                  <div class="ba-row"><span>تجربة السلة والدفع</span><strong style="color:#fb7185;">إعادة تحميل بطيئة</strong></div>
+                  <div class="ba-row"><span>سهولة التعديل والإدارة</span><strong style="color:#fb7185;">يتعطل التصميم بسهولة</strong></div>
+                </div>
+              </div>
+
+              <div class="ba-divider"></div>
+              <div class="ba-handle" aria-hidden="true">↔</div>
+              <input id="ba-range" class="ba-range-input" type="range" min="8" max="92" value="48" aria-label="اسحب للمقارنة بين القالب الثقيل والبناء النظيف">
+            </div>
+            <div class="ba-hint">→ اسحب المؤشر يميناً أو يساراً للمقارنة ←</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. الإثبات أولاً — معرض الأعمال الحية -->
+    <!-- 3. معرض الأعمال بنظام البينتو -->
     <section id="projects" class="section">
       <div class="container">
         <div class="sec-head reveal">
-          <span class="eyebrow">أعمال حية قابلة للفحص</span>
-          <h2>مواقع ومتاجر حقيقية بنتائج قابلة للقياس.</h2>
-          <p>افحص أي مشروع حياً أو اضغط <strong>معاينة الشاشات</strong> للتبديل بين سطح المكتب والآيباد والجوال مباشرة.</p>
+          <span class="eyebrow">02 / أعمال حية قابلة للفحص</span>
+          <h2>مواقع ومتاجر حقيقية مصممة لتحقيق نتائج ملموسة.</h2>
+          <p>افحص أي مشروع حياً أو اضغط <strong>معاينة الشاشات</strong> للتبديل بين سطح المكتب والآيباد والجوال فوراً.</p>
         </div>
 
         <div class="filter-bar" role="tablist">
@@ -159,7 +183,7 @@
         </div>
 
         <div class="cases-grid">
-        <article class="case-card is-featured reveal" data-category="frontend woocommerce wordpress">
+        <article class="spot case-card is-featured reveal" data-category="frontend woocommerce wordpress">
           <div class="case-media">
             <img src="/assets/images/one-shop-multi-device-cover.webp" alt="ون شوب | متجر إلكتروني متعدد الأقسام ووكومرس للأزياء والإلكترونيات والعطور" loading="lazy">
             <span class="case-badge">👑 مشروع مميز · سرعة 99/100 · 0.9s</span>
@@ -169,6 +193,7 @@
             <div class="case-cats"><span>ووكومرس</span><span>ووردبريس</span><span>واجهات أمامية</span></div>
             <h3>ون شوب | متجر إلكتروني متعدد الأقسام ووكومرس للأزياء والإلكترونيات والعطور</h3>
             <p>متجر ووكومرس متكامل للأزياء والإلكترونيات والعطور بقائمة أقسام هرمية، سلة جانبية فورية AJAX، تتبع طلبات، وأداء 99/100 بسرعة 0.9 ثانية.</p>
+            <div class="case-outcome">✓ أداء 99/100 · تحميل 0.9 ثانية · سلة فورية بدون إعادة تحميل</div>
             <div class="case-actions">
               <a href="/ar/project/one-shop-ar/" class="btn btn--primary btn--sm">دراسة الحالة كاملة <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.833 10H4.167m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               <a href="https://ecommercer-site.wasmer.app/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">زيارة الموقع ↗</a>
@@ -176,7 +201,7 @@
           </div>
         </article>
 
-        <article class="case-card reveal" data-category="real-estate wordpress">
+        <article class="spot case-card reveal" data-category="real-estate wordpress">
           <div class="case-media">
             <img src="/assets/images/aurelia-estates-multi-device-showcase.webp" alt="أوريليا إستيتس | منصة العقارات الفاخرة والوحدات المختارة في الإمارات" loading="lazy">
             <span class="case-badge">⭐ مميز · 34 وحدة سكنية فاخرة</span>
@@ -186,6 +211,7 @@
             <div class="case-cats"><span>عقارات</span><span>ووردبريس</span></div>
             <h3>أوريليا إستيتس | منصة العقارات الفاخرة والوحدات المختارة في الإمارات</h3>
             <p>منصة عقارات فاخرة تعرض 34 وحدة في دبي وأبوظبي والشارقة والعين مع بحث هرمي، محول 4 عملات لحظي، وحاسبة تمويل وعائد.</p>
+            <div class="case-outcome">✓ 34 وحدة فاخرة · محول 4 عملات فوري · حاسبة تمويل وعائد</div>
             <div class="case-actions">
               <a href="/ar/project/aurelia-estates-ar/" class="btn btn--primary btn--sm">التفاصيل <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.833 10H4.167m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               <a href="https://real-estate2.wasmer.app/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">زيارة الموقع ↗</a>
@@ -193,7 +219,7 @@
           </div>
         </article>
 
-        <article class="case-card reveal" data-category="real-estate wordpress">
+        <article class="spot case-card reveal" data-category="real-estate wordpress">
           <div class="case-media">
             <img src="/assets/images/elysium-villas-multi-device-showcase.webp" alt="إليزيوم فيلاز | منصة عقارات فاخرة ومعرض فيلات خاصة" loading="lazy">
             <span class="case-badge">معرض عقاري فاخر</span>
@@ -203,6 +229,7 @@
             <div class="case-cats"><span>عقارات</span><span>ووردبريس</span></div>
             <h3>إليزيوم فيلاز | منصة عقارات فاخرة ومعرض فيلات خاصة</h3>
             <p>منصة عقارية فاخرة لعرض الفيلات المعمارية الخاصة بتصميم راقٍ، سرعة تحميل لحظية، وتجاوب كامل على كل الأجهزة.</p>
+            <div class="case-outcome">✓ مسار حجز معاينة خاصة · تحميل لحظي · هوية حصرية</div>
             <div class="case-actions">
               <a href="/ar/project/elysium-villas-ar/" class="btn btn--primary btn--sm">التفاصيل <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.833 10H4.167m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               <a href="https://elysium-villas.duckdns.org" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">زيارة الموقع ↗</a>
@@ -210,7 +237,7 @@
           </div>
         </article>
 
-        <article class="case-card reveal" data-category="frontend woocommerce">
+        <article class="spot case-card reveal" data-category="frontend woocommerce">
           <div class="case-media">
             <img src="/assets/images/aglow-shop-multi-device-scaled.webp" alt="متجر أجلو | متجر ووكومرس متكامل عالي التحويل للأزياء" loading="lazy">
             <span class="case-badge">متجر أزياء · جوال أولاً</span>
@@ -220,6 +247,7 @@
             <div class="case-cats"><span>ووكومرس</span><span>واجهات أمامية</span></div>
             <h3>متجر أجلو | متجر ووكومرس متكامل عالي التحويل للأزياء</h3>
             <p>متجر أزياء عصري مصمم لتجربة تسوق سريعة ومريحة على الجوال مع عرض بصري واضح ودفع مبسط.</p>
+            <div class="case-outcome">✓ تجربة جوال سريعة ومريحة · سلة ودفع مبسط</div>
             <div class="case-actions">
               <a href="/ar/project/aglow-shop-ar/" class="btn btn--primary btn--sm">التفاصيل <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.833 10H4.167m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               <a href="https://aglow-shop.wasmer.app/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">زيارة الموقع ↗</a>
@@ -227,7 +255,7 @@
           </div>
         </article>
 
-        <article class="case-card reveal" data-category="real-estate wordpress">
+        <article class="spot case-card reveal" data-category="real-estate wordpress">
           <div class="case-media">
             <img src="/assets/images/realtor-portal-multi-device-scaled.webp" alt="ريلتور | البوابة العقارية الذكية للفلل والشقق والمنتجعات" loading="lazy">
             <span class="case-badge">بوابة عقارية ذكية</span>
@@ -237,6 +265,7 @@
             <div class="case-cats"><span>عقارات</span><span>ووردبريس</span></div>
             <h3>ريلتور | البوابة العقارية الذكية للفلل والشقق والمنتجعات</h3>
             <p>منصة بحث وتصفية عقارية سريعة للفلل والشقق والمنتجعات مع بطاقات واضحة ومسار تواصل مباشر.</p>
+            <div class="case-outcome">✓ فلاتر بحث فورية · بنية عقارية مهيأة للـ SEO</div>
             <div class="case-actions">
               <a href="/ar/project/real-estates-ar/" class="btn btn--primary btn--sm">التفاصيل <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.833 10H4.167m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               <a href="https://real-estates.wasmer.app/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">زيارة الموقع ↗</a>
@@ -244,7 +273,7 @@
           </div>
         </article>
 
-        <article class="case-card reveal" data-category="wordpress woocommerce">
+        <article class="spot case-card reveal" data-category="wordpress woocommerce">
           <div class="case-media">
             <img src="/assets/images/kronos-labs-multi-device-showcase.webp" alt="كرونوس لابس | متجر عتاد الصوتيات واستوديوهات الصوت" loading="lazy">
             <span class="case-badge">متجر صوتيات وعتاد احترافي</span>
@@ -254,6 +283,7 @@
             <div class="case-cats"><span>ووكومرس</span><span>ووردبريس</span></div>
             <h3>كرونوس لابس | متجر عتاد الصوتيات واستوديوهات الصوت</h3>
             <p>متجر ووكومرس احترافي لعتاد الاستوديوهات والصوتيات يعرض المواصفات التقنية بوضوح وتجربة شراء متقنة.</p>
+            <div class="case-outcome">✓ واجهة فلاجشيب عالية الثقة · عرض دقيق للمواصفات</div>
             <div class="case-actions">
               <a href="/ar/project/kronos-labs-ar/" class="btn btn--primary btn--sm">التفاصيل <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.833 10H4.167m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               <a href="https://ahmed-store.duckdns.org" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">زيارة الموقع ↗</a>
@@ -261,7 +291,7 @@
           </div>
         </article>
 
-        <article class="case-card reveal" data-category="landing-page wordpress">
+        <article class="spot case-card reveal" data-category="landing-page wordpress">
           <div class="case-media">
             <img src="/assets/images/velvet-aurelia-multi-device-showcase.webp" alt="فيلفيت أوريليا | منصة مطعم ومقهى فاخر وحجز طاولات أونلاين" loading="lazy">
             <span class="case-badge">منيو تفاعلي وحجز طاولات</span>
@@ -271,6 +301,7 @@
             <div class="case-cats"><span>صفحات هبوط</span><span>ووردبريس</span></div>
             <h3>فيلفيت أوريليا | منصة مطعم ومقهى فاخر وحجز طاولات أونلاين</h3>
             <p>منصة ضيافة راقية تجمع بين الهوية الحسية، المنيو الرقمي التفاعلي، وحجز الطاولات أونلاين بسهولة.</p>
+            <div class="case-outcome">✓ منيو رقمي تفاعلي · حجز طاولات فوري من الجوال</div>
             <div class="case-actions">
               <a href="/ar/project/al-mathaq-ar/" class="btn btn--primary btn--sm">التفاصيل <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.833 10H4.167m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               <a href="https://project-aiahmed001122.wasmer.app" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">زيارة الموقع ↗</a>
@@ -278,23 +309,23 @@
           </div>
         </article></div>
 
-        <div style="text-align:center;margin-top:34px;">
+        <div style="text-align:center;margin-top:36px;">
           <a href="/ar/projects-ar/" class="btn btn--secondary">تصفح كافة المشاريع ودراسات الحالة <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.833 10H4.167m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
     </section>
 
-    <!-- 4. الباقات والخدمات الموحدة (بدون تكرار!) -->
-    <section id="packages" class="section section--subtle">
+    <!-- 4. الباقات ومسار التنفيذ التفاعلي -->
+    <section id="packages" class="section section--alt">
       <div class="container">
         <div class="sec-head sec-head--center reveal">
-          <span class="eyebrow">الباقات ومسارات العمل</span>
+          <span class="eyebrow">03 / الباقات ومسارات العمل</span>
           <h2>ثلاثة مسارات واضحة لبناء أو ترقية موقعك.</h2>
-          <p>نطاق عمل واضح وثابت موجه لنتيجة مشروعك — بدون قوالب ثقيلة وبدون مفاجآت.</p>
+          <p>نطاق عمل واضح وثابت موجه لنتائج مشروعك — بدون قوالب ثقيلة وبدون مفاجآت.</p>
         </div>
 
         <div class="pkg-grid">
-          <article class="pkg-card reveal">
+          <article class="spot pkg-card reveal">
             <div class="pkg-top"><span class="pkg-label">المسار 01 · حضور قوي واستقطاب عملاء</span></div>
             <h3>موقع ووردبريس للشركات والبراندات</h3>
             <p>للشركات، العقارات، العيادات، والخبراء الباحثين عن موقع راقٍ يبني الثقة ويولّد استفسارات جادة باستمرار.</p>
@@ -304,12 +335,10 @@
               <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>تهيئة Technical SEO و Schema.org وسرعة +95</span></li>
               <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>لوحة تحكم سهلة بـ ACF Pro و Elementor + فيديو شرح</span></li>
             </ul>
-            <div class="pkg-foot">
-              <a href="#contact" class="btn btn--secondary btn--full" data-pick-track="wordpress" data-pick-note="مهتم بالمسار 01: موقع ووردبريس للشركات والبراندات.">اطلب عرض سعر للمسار 01 <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.833 10H4.167m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </div>
+            <div class="pkg-foot"><a href="#contact" class="btn btn--secondary btn--full" data-pick-track="wordpress" data-pick-note="مهتم بالمسار 01: موقع ووردبريس للشركات والبراندات.">اطلب عرض سعر للمسار 01 <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.833 10H4.167m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
           </article>
 
-          <article class="pkg-card pkg-card--featured reveal">
+          <article class="spot pkg-card pkg-card--featured reveal">
             <div class="pkg-top"><span class="pkg-label">المسار 02 · مضاعفة المبيعات</span><span class="pkg-pop">الأكثر طلباً</span></div>
             <h3>متجر WooCommerce عالي التحويل</h3>
             <p>لأصحاب المتاجر والعلامات التجارية الباحثين عن متجر فائق السرعة يحوّل زوار الجوال إلى طلبات مؤكدة.</p>
@@ -319,12 +348,10 @@
               <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ربط بوابات الدفع والشحن وتتبع الطلبات</span></li>
               <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>تجربة جوال متقنة + دعم فني 14 يوماً بعد الإطلاق</span></li>
             </ul>
-            <div class="pkg-foot">
-              <a href="#contact" class="btn btn--primary btn--full" data-pick-track="woocommerce" data-pick-note="مهتم بالمسار 02: متجر WooCommerce عالي التحويل.">ابدأ بناء متجرك الآن <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.833 10H4.167m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </div>
+            <div class="pkg-foot"><a href="#contact" class="btn btn--primary btn--full" data-pick-track="woocommerce" data-pick-note="مهتم بالمسار 02: متجر WooCommerce عالي التحويل.">ابدأ بناء متجرك الآن <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.833 10H4.167m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
           </article>
 
-          <article class="pkg-card reveal">
+          <article class="spot pkg-card reveal">
             <div class="pkg-top"><span class="pkg-label">المسار 03 · أسرع ترقية</span></div>
             <h3>إنقاذ السرعة وتحديث التصميم</h3>
             <p>للمواقع والمتاجر الحالية التي تعاني من البطء أو شكل قديم — ترقية شاملة مع الحفاظ الكامل على الـ SEO.</p>
@@ -334,99 +361,65 @@
               <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>إصلاح تجربة الجوال وتبسيط خطوات الطلب</span></li>
               <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>حفاظ كامل على جميع الروابط والترتيب في جوجل</span></li>
             </ul>
-            <div class="pkg-foot">
-              <a href="#contact" class="btn btn--secondary btn--full" data-pick-track="redesign" data-pick-note="مهتم بالمسار 03: إنقاذ السرعة وتحديث التصميم.">اطلب ترقية موقعي الحالي <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.833 10H4.167m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </div>
+            <div class="pkg-foot"><a href="#contact" class="btn btn--secondary btn--full" data-pick-track="redesign" data-pick-note="مهتم بالمسار 03: إنقاذ السرعة وتحديث التصميم.">اطلب ترقية موقعي الحالي <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.833 10H4.167m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
           </article>
         </div>
 
-        <div class="cap-strip reveal">
-          <div class="cap-strip__head">القدرات التقنية الأساسية المضمنة في كل مشروع</div>
-          <div class="cap-tags">
-            <span class="cap-tag">قوالب ووردبريس مخصصة</span>
-            <span class="cap-tag">متاجر WooCommerce</span>
-            <span class="cap-tag">Elementor Pro + CSS مخصص</span>
-            <span class="cap-tag">تحويل Figma بدقة Pixel-Perfect</span>
-            <span class="cap-tag">تسريع Core Web Vitals (+95)</span>
-            <span class="cap-tag">Technical SEO و Schema.org</span>
-            <span class="cap-tag">حقول ACF Pro و CPT</span>
-            <span class="cap-tag">HTML5 · CSS3 · JS · React</span>
-            <span class="cap-tag">مواقع ثنائية اللغة AR/EN</span>
+        <div class="rail-shell reveal">
+          <span class="eyebrow" style="margin-bottom:14px;">04 / مسار التنفيذ التفاعلي</span>
+          <div class="rail-tabs" role="tablist">
+            <button type="button" class="rail-tab is-active" data-rail-tab="p1" aria-selected="true"><small>المرحلة 01</small><strong>الاستكشاف والنطاق</strong></button>
+            <button type="button" class="rail-tab" data-rail-tab="p2" aria-selected="false"><small>المرحلة 02</small><strong>التصميم وتجربة المستخدم</strong></button>
+            <button type="button" class="rail-tab" data-rail-tab="p3" aria-selected="false"><small>المرحلة 03</small><strong>التطوير النظيف</strong></button>
+            <button type="button" class="rail-tab" data-rail-tab="p4" aria-selected="false"><small>المرحلة 04</small><strong>الإطلاق +95 والشرح</strong></button>
+          </div>
+
+          <div class="rail-panel" data-rail-panel="p1">
+            <div><h3>تحديد أهداف العمل وهيكلة مسار التحويل</h3><p>قبل كتابة أي سطر كود، نحدد بدقة جمهورك المستهدف، هيكل الصفحات، التكاملات المطلوبة، ومعايير السرعة والسيو.</p></div>
+            <div class="rail-artifact"><small>المخرجات</small><ul class="check-list" style="border:0;padding:0;"><li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>وثيقة متطلبات SRS واضحة</span></li><li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>خريطة الموقع ومسار الزائر</span></li><li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>خطة مراحل تسليم ثابتة</span></li></ul></div>
+          </div>
+          <div class="rail-panel" data-rail-panel="p2" hidden>
+            <div><h3>وضوح بصري فاخر على كل شاشة</h3><p>سواء بتحويل ملف Figma الجاهز لديك بدقة بكسل-بيرفكت أو تصميم نظام واجهات متكامل يبرز قيمة علامتك التجارية.</p></div>
+            <div class="rail-artifact"><small>المخرجات</small><ul class="check-list" style="border:0;padding:0;"><li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>نموذج Figma تفاعلي</span></li><li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>نظام ألوان وخطوط متناسق</span></li><li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>اختبار كامل لتجاوب الجوال</span></li></ul></div>
+          </div>
+          <div class="rail-panel" data-rail-panel="p3" hidden>
+            <div><h3>برمجة نظيفة بدون حشو وتحكم سهل</h3><p>كود دلالي نظيف، قوالب ووردبريس أو Elementor Pro منضبطة، وحقول ACF Pro ديناميكية لتعديل كل شيء بسلاسة.</p></div>
+            <div class="rail-artifact"><small>المخرجات</small><ul class="check-list" style="border:0;padding:0;"><li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>قالب مخصص أو بنية خفيفة</span></li><li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>سلة ووكومرس AJAX وبوابات دفع</span></li><li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Technical SEO وبيانات Schema</span></li></ul></div>
+          </div>
+          <div class="rail-panel" data-rail-panel="p4" hidden>
+            <div><h3>إثبات سرعة +95 وتأمين وفيديو شرح</h3><p>فحص فعلي على Google PageSpeed، تفعيل SSL والكاش، فيديو تدريبي مسجّل لك، ودعم فني لمدة 14 يوماً بعد الإطلاق.</p></div>
+            <div class="rail-artifact"><small>المخرجات</small><ul class="check-list" style="border:0;padding:0;"><li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>تقرير سرعة 90–99 مثبت</span></li><li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>فيديو شرح لإدارة الموقع</span></li><li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>دعم 14 يوماً بعد الإطلاق</span></li></ul></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. نبذة عني + حلقات Lighthouse + خطوات العمل والمقارنة -->
+    <!-- 5. نبذة عني + الضمان الثلاثي + الأسئلة الشائعة -->
     <section id="about" class="section">
       <div class="container">
-        <div class="about-bento">
+        <div class="about-grid">
           <div class="card-box reveal">
-            <div class="about-profile">
+            <div class="about-id">
               <img src="/assets/images/about-portrait-1-1.webp" alt="أحمد حمدي — مطور ووردبريس وواجهات أمامية">
-              <div>
-                <h3 style="font-size:21px;font-weight:800;">أحمد حمدي</h3>
-                <span style="font-size:14px;color:var(--blue);font-weight:700;">مطور ووردبريس وواجهات أمامية</span>
-              </div>
+              <div><h3 style="font-size:22px;font-weight:800;">أحمد حمدي</h3><span style="font-size:14px;color:var(--blue);font-weight:700;">مطور ووردبريس وواجهات أمامية</span></div>
             </div>
             <p class="quote">«الموقع المتقن ليس واجهة جميلة فحسب، بل توازن متكامل بين السرعة الفائقة، نظافة الشيفرة البرمجية، وسهولة الإدارة المستمرة.»</p>
-            <div class="lh-strip" aria-label="معايير أداء Lighthouse">
-              <div class="lh-cell"><div class="lh-ring" style="--to:2"><svg viewBox="0 0 64 64"><circle class="tr" cx="32" cy="32" r="26"/><circle class="fg" cx="32" cy="32" r="26"/></svg><div class="lh-num">99</div></div><span>الأداء</span></div>
-              <div class="lh-cell"><div class="lh-ring" style="--to:0"><svg viewBox="0 0 64 64"><circle class="tr" cx="32" cy="32" r="26"/><circle class="fg" cx="32" cy="32" r="26"/></svg><div class="lh-num">100</div></div><span>الوصول</span></div>
-              <div class="lh-cell"><div class="lh-ring" style="--to:0"><svg viewBox="0 0 64 64"><circle class="tr" cx="32" cy="32" r="26"/><circle class="fg" cx="32" cy="32" r="26"/></svg><div class="lh-num">100</div></div><span>الممارسات</span></div>
-              <div class="lh-cell"><div class="lh-ring" style="--to:0"><svg viewBox="0 0 64 64"><circle class="tr" cx="32" cy="32" r="26"/><circle class="fg" cx="32" cy="32" r="26"/></svg><div class="lh-num">100</div></div><span>السيو SEO</span></div>
-            </div>
-            <p style="color:var(--muted);font-size:14.8px;margin:0;">أكتب كل سطر كود بهدف السرعة وسهولة التوسع والنتائج العملية — ليجتمع التصميم العصري مع لوحة إدارة مريحة يسهل التحكم بها.</p>
-          </div>
-
-          <div class="card-box reveal">
-            <span class="eyebrow" style="margin-bottom:10px;">منهجية التنفيذ في 4 خطوات</span>
-            <h3 style="font-size:24px;font-weight:800;margin-bottom:6px;">كيف ننتقل من الفكرة إلى موقع حي</h3>
-            <p style="color:var(--muted);font-size:14.5px;margin:0;">مراحل شفافة، تسليم منضبط، وتقييم سرعة فعلي قبل الإطلاق.</p>
-            <div class="steps-mini">
-              <div class="step-row"><span class="step-num">01</span><div><h4>الاستكشاف وتحديد النطاق</h4><p>فهم أهداف العمل والجمهور المستهدف ورسم خريطة الصفحات والمخرجات بدقة.</p></div></div>
-              <div class="step-row"><span class="step-num">02</span><div><h4>التصميم وتجربة المستخدم</h4><p>بناء واجهة عصرية واضحة أو تحويل تصميمك الجاهز على Figma بدقة Pixel-Perfect.</p></div></div>
-              <div class="step-row"><span class="step-num">03</span><div><h4>التطوير النظيف بدون حشو</h4><p>كود معياري، حقول ACF Pro ديناميكية، إعداد ووكومرس، وضبط السرعة تحت الثانية.</p></div></div>
-              <div class="step-row"><span class="step-num">04</span><div><h4>إثبات سرعة +95، الإطلاق، وفيديو الشرح</h4><p>فحص PageSpeed وتأمين SSL وتسليم فيديو تدريبي مع دعم 14 يوماً بعد الإطلاق.</p></div></div>
+            <p style="color:var(--muted);font-size:15px;margin:0 0 20px;">أجمع بين هندسة الواجهات الأمامية الحديثة واحتراف ووردبريس وووكومرس — لأبني لك أصلاً رقمياً سريعاً يليق بمستوى عملك.</p>
+            <div class="cap-tags">
+              <span class="cap-tag">WordPress Core</span><span class="cap-tag">WooCommerce</span><span class="cap-tag">Elementor Pro</span><span class="cap-tag">ACF Pro &amp; CPT</span><span class="cap-tag">Core Web Vitals +95</span><span class="cap-tag">Technical SEO</span><span class="cap-tag">Figma to Code</span><span class="cap-tag">HTML5 · CSS3 · JS · React</span>
             </div>
           </div>
-        </div>
 
-        <div class="cmp-grid reveal">
-          <div class="card-box">
-            <span class="eyebrow" style="color:var(--danger);background:var(--danger-soft);border-color:rgba(225,29,72,0.25);">✕ القوالب الجاهزة الثقيلة</span>
-            <h3 style="font-size:20px;font-weight:800;margin-bottom:12px;">لماذا تخسرك القوالب التقليدية عملاءك؟</h3>
-            <ul class="check-list" style="border-top:0;padding-top:0;">
-              <li><span style="color:var(--danger);font-weight:800;">✕</span><span>أكثر من 30 إضافة ثقيلة تؤخر تحميل الجوال لأكثر من 4 ثوانٍ</span></li>
-              <li><span style="color:var(--danger);font-weight:800;">✕</span><span>تصميم مكرر لا يميز نشاطك عن المنافسين</span></li>
-              <li><span style="color:var(--danger);font-weight:800;">✕</span><span>صفحات تتعطل بسهولة عند تعديل أي نص أو صورة</span></li>
-            </ul>
-          </div>
-          <div class="card-box cmp-card--good">
-            <span class="eyebrow">✓ البناء النظيف مع أحمد حمدي</span>
-            <h3 style="font-size:20px;font-weight:800;margin-bottom:12px;">الفرق الذي تحصل عليه في مشروعك</h3>
-            <ul class="check-list" style="border-top:0;padding-top:0;">
-              <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>سرعة تحت الثانية (95–99/100)</strong> مثبتة على Google PageSpeed</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>تجربة مستخدم مخصصة</strong> تبني ثقة العميل وتسهّل الشراء والتواصل</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>تحكم كامل وسهل 100%</strong> + فيديو تدريبي مسجّل عند التسليم</span></li>
-            </ul>
+          <div class="guar-stack reveal">
+            <div class="guar-card"><div class="ic-box"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div><h4>ضمان سرعة مثبت قبل التسليم</h4><p>فحص فعلي +90 على الجوال و +95 على سطح المكتب عبر Google PageSpeed قبل التسليم النهائي.</p></div></div>
+            <div class="guar-card"><div class="ic-box"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><div><h4>ملكية كاملة وتحكم سهل 100%</h4><p>صلاحيات كاملة وكود نظيف بدون قيود أو إضافات ثقيلة مع فيديو شرح عملي لتعديل كل شيء بنفسك.</p></div></div>
+            <div class="guar-card"><div class="ic-box"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div><h4>دعم فني 14 يوماً بعد الإطلاق</h4><p>أسبوعان كاملان من الدعم والتعديلات الخفيفة بعد النشر لضمان انطلاقة مستقرة تماماً.</p></div></div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- 6. الضمان الثلاثي + الأسئلة الشائعة -->
-    <section id="faq" class="section section--subtle">
-      <div class="container">
-        <div class="guar-grid reveal">
-          <div class="guar-card"><div class="impact-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div><h4>ضمان سرعة مثبت</h4><p>فحص فعلي +90 على الجوال و +95 على سطح المكتب قبل التسليم النهائي.</p></div></div>
-          <div class="guar-card"><div class="impact-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><div><h4>ملكية كاملة وتحكم سهل</h4><p>كود نظيف، صلاحيات كاملة، وفيديو شرح عملي لتعديل موقعك بنفسك.</p></div></div>
-          <div class="guar-card"><div class="impact-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div><h4>دعم فني 14 يوماً بعد الإطلاق</h4><p>أسبوعان من الدعم والتعديلات الخفيفة لضمان انطلاقة مستقرة تماماً.</p></div></div>
-        </div>
-
-        <div class="sec-head sec-head--center reveal">
-          <span class="eyebrow">الأسئلة الشائعة</span>
-          <h2>إجابات واضحة قبل أن نبدأ مشروعك</h2>
+        <div id="faq" class="sec-head sec-head--center reveal" style="margin-top:64px;">
+          <span class="eyebrow">05 / إجابات صريحة</span>
+          <h2>أسئلة يطرحها العملاء قبل بدء المشروع</h2>
         </div>
         <div class="faq-list">
           <details class="faq-item" open><summary>هل سأتمكن من تعديل النصوص والصور والمنتجات بنفسي بسهولة بعد التسليم؟</summary><div class="faq-body">نعم 100%. أبني لوحة التحكم بشكل نظيف ومنظم باستخدام ACF Pro و Elementor Pro لتتمكن من تعديل المحتوى بأمان دون كسر التصميم — مع فيديو شرح عملي مسجّل.</div></details>
@@ -438,22 +431,35 @@
       </div>
     </section>
 
-    <!-- 7. مركز التواصل والبدء السريع -->
-    <section id="contact" class="section">
+    <!-- 6. المقالات التقنية -->
+    <section class="section section--alt section--compact">
+      <div class="container">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:28px;">
+          <div><span class="eyebrow">المدونة والرؤى التقنية</span><h2 style="font-size:clamp(24px,3vw,34px);">أدلة عملية في السرعة وووكومرس والكود النظيف</h2></div>
+          <a href="/ar/blog-ar/" class="btn btn--secondary btn--sm">تصفح كافة المقالات (6) <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.833 10H4.167m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="blog-grid">
+          <a href="/ar/blog/high-performance-woocommerce-ar/" class="spot blog-card reveal"><img src="/assets/images/blog_woo.webp" alt="متاجر ووكومرس فائقة السرعة: بنية برمجية سريعة بدون حشو زائد" loading="lazy"><div class="blog-card__body"><span class="eyebrow" style="margin-bottom:4px;font-size:11px;padding:4px 10px;width:fit-content;">ووكومرس</span><h3>متاجر ووكومرس فائقة السرعة: بنية برمجية سريعة بدون حشو زائد</h3><p>خطوات تقنية مجربة لتسريع متاجر ووكومرس وتقليل استهلاك قاعدة البيانات ورفع معدل التحويل دون إضافات ثقيلة....</p><span class="blog-card__link">اقرأ المقال <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.833 10H4.167m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a><a href="/ar/blog/mastering-core-web-vitals-ar/" class="spot blog-card reveal"><img src="/assets/images/blog_ux.webp" alt="احتراف معايير تجربة المستخدم وأداء ووردبريس 7.0: الدليل التقني المتكامل" loading="lazy"><div class="blog-card__body"><span class="eyebrow" style="margin-bottom:4px;font-size:11px;padding:4px 10px;width:fit-content;">الأداء والسرعة</span><h3>احتراف معايير تجربة المستخدم وأداء ووردبريس 7.0: الدليل التقني المتكامل</h3><p>دليل تقني عملي لتقليل حجب التصيير، تثبيت الاستقرار البصري CLS عند 0.00، وتحقيق سرعة تحميل لحظية لمواقع ووردبريس....</p><span class="blog-card__link">اقرأ المقال <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.833 10H4.167m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a><a href="/ar/blog/pixel-perfect-responsive-systems-ar/" class="spot blog-card reveal"><img src="/assets/images/blog_perf.webp" alt="أنظمة التجاوب الدقيقة: تطوير مواقع الأعمال الاحترافية فائقة التحويل" loading="lazy"><div class="blog-card__body"><span class="eyebrow" style="margin-bottom:4px;font-size:11px;padding:4px 10px;width:fit-content;">التصميم المتجاوب</span><h3>أنظمة التجاوب الدقيقة: تطوير مواقع الأعمال الاحترافية فائقة التحويل</h3><p>أساسيات تطوير واجهات مواقع المحفظة الرقمية لتعمل بدقة متناهية على الهواتف والأجهزة اللوحية دون تمرير أفقي أو تداخل....</p><span class="blog-card__link">اقرأ المقال <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.833 10H4.167m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. مركز التواصل التنفيذي الليلي -->
+    <section id="contact" class="section section--midnight">
       <div class="container">
         <div class="contact-shell reveal">
           <div>
-            <span class="eyebrow">لنبنِ مشروعك القادم</span>
-            <h2 style="font-size:clamp(28px,3.6vw,40px);font-weight:900;margin-bottom:12px;">ابدأ مشروعك الآن — أو اطلب مراجعة مجانية لموقعك.</h2>
-            <p style="color:var(--muted);margin:0;">شاركني فكرة مشروعك أو رابط موقعك الحالي، وسأرد عليك شخصياً خلال أقل من ساعتين غالباً بخطة واضحة.</p>
+            <span class="eyebrow">06 / ابدأ مشروعك الآن</span>
+            <h2 style="font-size:clamp(28px,3.8vw,42px);font-weight:900;margin-bottom:14px;">لنبنِ موقعاً <span class="grad-light">تفخر بمشاركته مع عملائك.</span></h2>
+            <p style="color:var(--band-muted);margin:0;">شاركني فكرة مشروعك أو رابط موقعك الحالي للحصول على مراجعة مجانية خلال 3 دقائق. أرد بنفسي خلال أقل من ساعتين.</p>
             <div class="channel-list">
               <a href="https://wa.me/201553872075?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A7%D8%B7%D9%84%D8%B9%D8%AA%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%AC%D8%AF%D9%8A%D8%AF." target="_blank" rel="noopener noreferrer" class="channel-card">
                 <div><small>الأسرع للرد · واتساب مباشر</small><strong class="mono" dir="ltr">+20 155 387 2075</strong></div>
-                <span style="color:var(--wa);font-weight:800;">واتساب ↗</span>
+                <span style="color:#4ade80;font-weight:800;">واتساب ↗</span>
               </a>
               <a href="mailto:contact@ahmedhamdy09.me" class="channel-card">
                 <div><small>البريد الإلكتروني المباشر</small><strong dir="ltr">contact@ahmedhamdy09.me</strong></div>
-                <span style="color:var(--blue);font-weight:800;">مراسلة ↗</span>
+                <span style="color:#38bdf8;font-weight:800;">مراسلة ↗</span>
               </a>
             </div>
             <div class="social-row"><a class="social-pill" href="https://www.linkedin.com/in/ahmed-hamdy-b1620a392" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="social-pill" href="https://github.com/Ahmedhamdy009" target="_blank" rel="noopener noreferrer">GitHub</a><a class="social-pill" href="https://x.com/AhmedHa16224863" target="_blank" rel="noopener noreferrer">X</a><a class="social-pill" href="https://www.facebook.com/61565314121039" target="_blank" rel="noopener noreferrer">Facebook</a><a class="social-pill" href="https://www.instagram.com/ahmed_hamdy_09" target="_blank" rel="noopener noreferrer">Instagram</a><a class="social-pill" href="https://www.tiktok.com/@ahmed00118834" target="_blank" rel="noopener noreferrer">TikTok</a></div>
@@ -481,27 +487,14 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- 8. معاينة المقالات التقنية -->
-    <section class="section section--subtle section--compact">
-      <div class="container">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:28px;">
-          <div><span class="eyebrow">المدونة والرؤى التقنية</span><h2 style="font-size:clamp(24px,3vw,32px);">أحدث المقالات في ووردبريس والأداء</h2></div>
-          <a href="/ar/blog-ar/" class="btn btn--secondary btn--sm">تصفح كافة المقالات (6) <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.833 10H4.167m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
-        <div class="blog-grid">
-          <a href="/ar/blog/high-performance-woocommerce-ar/" class="blog-card reveal"><img src="/assets/images/blog_woo.webp" alt="متاجر ووكومرس فائقة السرعة: بنية برمجية سريعة بدون حشو زائد" loading="lazy"><div class="blog-card__body"><span class="eyebrow" style="margin-bottom:4px;font-size:11px;padding:4px 10px;width:fit-content;">ووكومرس</span><h3>متاجر ووكومرس فائقة السرعة: بنية برمجية سريعة بدون حشو زائد</h3><p>خطوات تقنية مجربة لتسريع متاجر ووكومرس وتقليل استهلاك قاعدة البيانات ورفع معدل التحويل دون إضافات ثقيلة....</p><span class="blog-card__link">اقرأ المقال <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.833 10H4.167m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a><a href="/ar/blog/mastering-core-web-vitals-ar/" class="blog-card reveal"><img src="/assets/images/blog_ux.webp" alt="احتراف معايير تجربة المستخدم وأداء ووردبريس 7.0: الدليل التقني المتكامل" loading="lazy"><div class="blog-card__body"><span class="eyebrow" style="margin-bottom:4px;font-size:11px;padding:4px 10px;width:fit-content;">الأداء والسرعة</span><h3>احتراف معايير تجربة المستخدم وأداء ووردبريس 7.0: الدليل التقني المتكامل</h3><p>دليل تقني عملي لتقليل حجب التصيير، تثبيت الاستقرار البصري CLS عند 0.00، وتحقيق سرعة تحميل لحظية لمواقع ووردبريس....</p><span class="blog-card__link">اقرأ المقال <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.833 10H4.167m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a><a href="/ar/blog/pixel-perfect-responsive-systems-ar/" class="blog-card reveal"><img src="/assets/images/blog_perf.webp" alt="أنظمة التجاوب الدقيقة: تطوير مواقع الأعمال الاحترافية فائقة التحويل" loading="lazy"><div class="blog-card__body"><span class="eyebrow" style="margin-bottom:4px;font-size:11px;padding:4px 10px;width:fit-content;">التصميم المتجاوب</span><h3>أنظمة التجاوب الدقيقة: تطوير مواقع الأعمال الاحترافية فائقة التحويل</h3><p>أساسيات تطوير واجهات مواقع المحفظة الرقمية لتعمل بدقة متناهية على الهواتف والأجهزة اللوحية دون تمرير أفقي أو تداخل....</p><span class="blog-card__link">اقرأ المقال <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.833 10H4.167m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
-        </div>
-      </div>
     </section></main>
 
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <a href="/ar/" class="brand" style="margin-bottom:12px;display:inline-flex;"><span class="brand-mark">AH.</span><span>أحمد حمدي</span></a>
-          <p style="color:var(--muted);font-size:14.5px;max-width:380px;margin:0;">مطور ووردبريس وواجهات أمامية — بناء مواقع ويب فائقة السرعة ومتاجر WooCommerce احترافية تحوّل الزوار إلى عملاء.</p>
+          <a href="/ar/" class="brand" style="margin-bottom:12px;display:inline-flex;color:#fff;"><span class="brand-mark">AH.</span><span>أحمد حمدي</span></a>
+          <p style="color:#94a3b8;font-size:14.5px;max-width:390px;margin:0;">مطور ووردبريس وواجهات أمامية — بناء مواقع ويب فائقة السرعة ومتاجر WooCommerce احترافية تحوّل الزوار إلى عملاء.</p>
           <div class="social-row"><a class="social-pill" href="https://www.linkedin.com/in/ahmed-hamdy-b1620a392" target="_blank" rel="noopener noreferrer">LinkedIn</a>
 <a class="social-pill" href="https://github.com/Ahmedhamdy009" target="_blank" rel="noopener noreferrer">GitHub</a>
 <a class="social-pill" href="https://x.com/AhmedHa16224863" target="_blank" rel="noopener noreferrer">X</a>
@@ -513,8 +506,8 @@
           <h4>روابط سريعة</h4>
           <div class="footer-links">
             <a href="/ar/">الرئيسية</a>
-            <a href="/ar/projects-ar/">دراسات الحالة والأعمال</a>
-            <a href="/ar/#packages">الباقات والخدمات</a>
+            <a href="/ar/projects-ar/">الأعمال ودراسات الحالة</a>
+            <a href="/ar/#packages">الباقات ومسارات العمل</a>
             <a href="/ar/blog-ar/">المدونة التقنية</a>
             <a href="#contact">تواصل معي</a>
           </div>
@@ -567,6 +560,18 @@
     </div>
   </div>
   <script>window.AH_PROJECTS_DATA={"one-shop": {"title": "ون شوب | متجر إلكتروني متعدد الأقسام ووكومرس للأزياء والإلكترونيات والعطور", "badge": "👑 مشروع مميز · سرعة 99/100 · 0.9s", "challenge": "المتاجر متعددة الأقسام على ووكومرس غالباً ما تعاني من بطء الجوال وثقل تحديث السلة.", "solution": "بناء هيكل أقسام هرمي ذكي مع سلة جانبية فورية بدون إعادة تحميل وكود نظيف خالٍ من الحشو.", "result": "تقييم سرعة 99/100 وزمن تحميل 0.9 ثانية وتجربة شراء سريعة وسلسة.", "live": "https://ecommercer-site.wasmer.app/", "caseUrl": "/ar/project/one-shop-ar/", "cover": "/assets/images/one-shop-multi-device-cover.webp", "gallery": [{"label": "متعدد الأجهزة", "src": "/assets/images/one-shop-multi-device-cover.webp"}, {"label": "الواجهة الرئيسية", "src": "/assets/images/one-shop-hero-section.webp"}, {"label": "الأقسام والمنتجات", "src": "/assets/images/one-shop-products-section.webp"}, {"label": "سطح المكتب كامل", "src": "/assets/images/one-shop-desktop-full-showcase.webp"}]}, "aurelia-estates": {"title": "أوريليا إستيتس | منصة العقارات الفاخرة والوحدات المختارة في الإمارات", "badge": "⭐ مميز · 34 وحدة سكنية فاخرة", "challenge": "يحتاج مشترو العقارات الفاخرة لمعرفة السعر بعملتهم وحساب التمويل قبل التواصل.", "solution": "تطوير بوابة ووردبريس مخصصة بحقول ACF Pro ومحول 4 عملات فوري وحاسبة عائد وتمويل تفاعلية.", "result": "تصفح فائق السرعة لـ 34 وحدة فاخرة بهوية راقية ترفع جودة استفسارات المستثمرين.", "live": "https://real-estate2.wasmer.app/", "caseUrl": "/ar/project/aurelia-estates-ar/", "cover": "/assets/images/aurelia-estates-multi-device-showcase.webp", "gallery": [{"label": "متعدد الأجهزة", "src": "/assets/images/aurelia-estates-multi-device-showcase.webp"}, {"label": "عرض 3 أجهزة", "src": "/assets/images/aurelia-estates-3devices-showcase.webp"}, {"label": "محرك البحث", "src": "/assets/images/aurelia-estates-catalog-archive.webp"}, {"label": "تفاصيل العقار", "src": "/assets/images/aurelia-estates-property-details.webp"}]}, "elysium-villas": {"title": "إليزيوم فيلاز | منصة عقارات فاخرة ومعرض فيلات خاصة", "badge": "معرض عقاري فاخر", "challenge": "الفيلات الخاصة تفقد قيمتها المدركة داخل قوالب عقارية تقليدية مزدحمة.", "solution": "بناء تصميم تحريري هادئ يبرز التفاصيل المعمارية مع مسار واضح لطلب المعاينة.", "result": "أداء لحظي وحضور بصري فاخر يعزز ثقة العملاء الجادين.", "live": "https://elysium-villas.duckdns.org", "caseUrl": "/ar/project/elysium-villas-ar/", "cover": "/assets/images/elysium-villas-multi-device-showcase.webp", "gallery": [{"label": "متعدد الأجهزة", "src": "/assets/images/elysium-villas-multi-device-showcase.webp"}, {"label": "عرض كامل", "src": "/assets/images/346362_6b11595c28977_1796299100.webp"}, {"label": "معرض الفيلات", "src": "/assets/images/346362_6b11595eaad47_1796299102.webp"}, {"label": "عرض الجوال", "src": "/assets/images/346362_6b1159609cb78_1796299104.webp"}]}, "aglow-shop": {"title": "متجر أجلو | متجر ووكومرس متكامل عالي التحويل للأزياء", "badge": "متجر أزياء · جوال أولاً", "challenge": "متسوقو الأزياء على الجوال يغادرون فوراً عند وجود بطء أو ازدحام في صفحة المنتج.", "solution": "تطوير واجهة خفيفة متجاوبة تبرز الصور وتختصر خطوات السلة والدفع.", "result": "تجربة تسوق سلسة ترفع الثقة ومعدل إتمام الطلبات.", "live": "https://aglow-shop.wasmer.app/", "caseUrl": "/ar/project/aglow-shop-ar/", "cover": "/assets/images/aglow-shop-multi-device-scaled.webp", "gallery": [{"label": "متعدد الأجهزة", "src": "/assets/images/aglow-shop-multi-device-scaled.webp"}, {"label": "سطح المكتب", "src": "/assets/images/aglow-shop-showcase-hd.webp"}, {"label": "آيباد", "src": "/assets/images/aglow-shop-ipad-pro-showcase-scaled.webp"}, {"label": "آيفون جوال", "src": "/assets/images/aglow-shop-iphone-12-pro-showcase.webp"}]}, "realtor-portal": {"title": "ريلتور | البوابة العقارية الذكية للفلل والشقق والمنتجعات", "badge": "بوابة عقارية ذكية", "challenge": "المواقع العقارية البطيئة تجعل الباحث يغلق الصفحة قبل العثور على العقار المناسب.", "solution": "تطوير واجهة بحث وفلترة سريعة على ووردبريس مع أزرار استفسار واضحة في كل عقار.", "result": "رحلة بحث سهلة تنقل الزائر بسرعة من التصفح إلى الاستفسار.", "live": "https://real-estates.wasmer.app/", "caseUrl": "/ar/project/real-estates-ar/", "cover": "/assets/images/realtor-portal-multi-device-scaled.webp", "gallery": [{"label": "متعدد الأجهزة", "src": "/assets/images/realtor-portal-multi-device-scaled.webp"}, {"label": "سطح المكتب", "src": "/assets/images/realtor-portal-showcase-hd.webp"}, {"label": "آيباد", "src": "/assets/images/realtor-portal-ipad-pro-showcase-scaled.webp"}, {"label": "آيفون جوال", "src": "/assets/images/realtor-portal-iphone-12-pro-showcase.webp"}]}, "kronos-labs": {"title": "كرونوس لابس | متجر عتاد الصوتيات واستوديوهات الصوت", "badge": "متجر صوتيات وعتاد احترافي", "challenge": "مشترو الأجهزة الاحترافية يدققون في المواصفات ويحتاجون واجهة متجر تليق بقيمة المنتج.", "solution": "تطوير متجر ووكومرس بتصميم داكن عالي التباين يعرض المواصفات بوضوح وسرعة تصفح.", "result": "حضور رقمي قوي يعزز ثقة العملاء في الطلبات عالية القيمة.", "live": "https://ahmed-store.duckdns.org", "caseUrl": "/ar/project/kronos-labs-ar/", "cover": "/assets/images/kronos-labs-multi-device-showcase.webp", "gallery": [{"label": "متعدد الأجهزة", "src": "/assets/images/kronos-labs-multi-device-showcase.webp"}, {"label": "سطح المكتب", "src": "/assets/images/kronos-labs-full-showcase.webp"}, {"label": "آيباد", "src": "/assets/images/kronos-labs-ipad-pro-showcase.webp"}, {"label": "آيفون جوال", "src": "/assets/images/kronos-labs-iphone-12-pro-showcase.webp"}]}, "velvet-aurelia": {"title": "فيلفيت أوريليا | منصة مطعم ومقهى فاخر وحجز طاولات أونلاين", "badge": "منيو تفاعلي وحجز طاولات", "challenge": "ملفات المنيو التقليدية تقلل الحجوزات الفورية من الجوال.", "solution": "بناء منيو رقمي تفاعلي منظم مع مسار حجز طاولات متجاوب مع كل الشاشات.", "result": "تجربة ضيافة فاخرة تحوّل زوار الموقع إلى حجوزات مؤكدة.", "live": "https://project-aiahmed001122.wasmer.app", "caseUrl": "/ar/project/al-mathaq-ar/", "cover": "/assets/images/velvet-aurelia-multi-device-showcase.webp", "gallery": [{"label": "متعدد الأجهزة", "src": "/assets/images/velvet-aurelia-multi-device-showcase.webp"}, {"label": "سطح المكتب", "src": "/assets/images/velvet-aurelia-full-showcase.webp"}, {"label": "آيباد", "src": "/assets/images/velvet-aurelia-ipad-pro-showcase.webp"}, {"label": "آيفون جوال", "src": "/assets/images/velvet-aurelia-iphone-12-pro-showcase.webp"}]}};</script>
-  <script src="/assets/js/v6.js?v=6" defer></script>
+  
+  <div id="cmd-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="modal-dialog cmd-dialog">
+      <div class="cmd-input-row">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="cmd-input" class="cmd-input" type="text" placeholder="ابحث عن مشروع، خدمة، مقال، أو إجراء سريع...">
+        <button type="button" id="cmd-close" class="cmd-kbd" style="cursor:pointer;">ESC</button>
+      </div>
+      <div id="cmd-list" class="cmd-list"></div>
+    </div>
+  </div>
+  <script>window.AH_CMD_ITEMS=[{"label": "تواصل مباشر عبر واتساب (+20 155 387 2075)", "tag": "WhatsApp ↗", "action": "external", "href": "https://wa.me/201553872075"}, {"label": "تبديل الوضع الفاتح / الداكن", "tag": "Theme", "action": "theme"}, {"label": "Switch to English Version", "tag": "Language", "href": "/"}, {"label": "مقارنة السرعة قبل وبعد", "tag": "Section", "href": "/ar/#comparator"}, {"label": "الباقات ومسارات العمل", "tag": "Section", "href": "/ar/#packages"}, {"label": "بدء مشروع جديد / طلب استشارة", "tag": "Contact", "href": "/ar/#contact"}, {"label": "ون شوب", "tag": "Case Study", "href": "/ar/project/one-shop-ar/"}, {"label": "أوريليا إستيتس", "tag": "Case Study", "href": "/ar/project/aurelia-estates-ar/"}, {"label": "إليزيوم فيلاز", "tag": "Case Study", "href": "/ar/project/elysium-villas-ar/"}, {"label": "متجر أجلو", "tag": "Case Study", "href": "/ar/project/aglow-shop-ar/"}, {"label": "ريلتور", "tag": "Case Study", "href": "/ar/project/real-estates-ar/"}, {"label": "كرونوس لابس", "tag": "Case Study", "href": "/ar/project/kronos-labs-ar/"}, {"label": "فيلفيت أوريليا", "tag": "Case Study", "href": "/ar/project/al-mathaq-ar/"}, {"label": "متاجر ووكومرس فائقة السرعة: بنية برمجية سريعة بدون حشو زائ", "tag": "Article", "href": "/ar/blog/high-performance-woocommerce-ar/"}, {"label": "احتراف معايير تجربة المستخدم وأداء ووردبريس 7.0: الدليل ال", "tag": "Article", "href": "/ar/blog/mastering-core-web-vitals-ar/"}, {"label": "أنظمة التجاوب الدقيقة: تطوير مواقع الأعمال الاحترافية فائق", "tag": "Article", "href": "/ar/blog/pixel-perfect-responsive-systems-ar/"}, {"label": "ووردبريس المنفصل (Headless) أم المنتور برو: مقارنة تقنية ل", "tag": "Article", "href": "/ar/blog/headless-wordpress-vs-elementor-pro-ar/"}, {"label": "من فيجما إلى كود بكسل-بيرفكت: معايير تسليم الواجهات في الو", "tag": "Article", "href": "/ar/blog/figma-to-pixel-perfect-code-ar/"}, {"label": "تقنيات CSS Grid والخطوط الانسيابية: التخلي عن نقاط التجاوب", "tag": "Article", "href": "/ar/blog/modern-css-grid-fluid-typography-ar/"}];</script>
+  <script src="/assets/js/v7.js?v=7" defer></script>
 </body>
 </html>
