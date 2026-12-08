@@ -1,0 +1,126 @@
+{
+  "en": [
+    {
+      "slug": "high-performance-woocommerce",
+      "altSlug": "high-performance-woocommerce-ar",
+      "img": "/assets/images/blog_woo.webp",
+      "tag": "WooCommerce",
+      "readTime": "6 min read",
+      "title": "High-Performance WooCommerce: Building Blazing-Fast Stores with Zero Bloat",
+      "desc": "How to build blazing-fast WooCommerce stores by trimming script bloat, optimizing checkout AJAX, and caching smartly.",
+      "bodyHtml": "<p>WooCommerce is the undisputed powerhouse of digital commerce, but default setups frequently suffer from excessive script injection and fragmented cart fragments.</p>\n<h2>Eliminating the Cart Fragments Bottleneck</h2>\n<p>The default WooCommerce <code>cart-fragments.js</code> fires an un-cacheable AJAX POST on every single page load to sync item counts. By replacing this legacy polling with localStorage-driven cart state synchronization, server TTFB drops from 850ms down to 180ms.</p>\n<h3>Performance Benchmark</h3>\n<p>Disabling cart-fragments on catalog and home pages immediately yields an instant 60-70% reduction in database queries per visitor session.</p>\n<h2>1-Click Frictionless Checkout Experience</h2>\n<p>Fewer steps directly equate to higher revenue. Combining direct side-drawer AJAX cart sliders with a streamlined single-page checkout flow eliminates user drop-off and drives measurable conversion uplifts.</p>"
+    },
+    {
+      "slug": "mastering-core-web-vitals",
+      "altSlug": "mastering-core-web-vitals-ar",
+      "img": "/assets/images/blog_ux.webp",
+      "tag": "Performance",
+      "readTime": "7 min read",
+      "title": "Mastering Core Web Vitals in WordPress 7.0: A Frontend Developer’s Playbook",
+      "desc": "Proven patterns to eliminate render-blocking CSS, hold CLS at 0.00, and achieve sub-second LCP on production WordPress sites.",
+      "bodyHtml": "<p>Achieving a 98+ PageSpeed score on real mobile devices requires technical discipline at every layer of the asset pipeline.</p>\n<h2>Taming Cumulative Layout Shift (CLS: 0.00)</h2>\n<p>CLS penalties almost always originate from unsized media elements and dynamically injected third-party widgets. Enforcing strict aspect-ratio containers and reserving font bounding boxes with <code>font-display: optional</code> guarantees zero layout shifts during critical render phases.</p>\n<h3>Sub-Second LCP Pattern</h3>\n<p>Preconnect to critical CDNs, inline your hero critical CSS, and prioritize above-the-fold image decoding with <code>fetchpriority=\"high\"</code>.</p>\n<h2>Next-Gen WebP and Responsive AVIF</h2>\n<p>Transforming all graphical assets into compressed WebP and AVIF formats cuts bandwidth by up to 75% without sacrificing pixel sharpness.</p>"
+    },
+    {
+      "slug": "pixel-perfect-responsive-systems",
+      "altSlug": "pixel-perfect-responsive-systems-ar",
+      "img": "/assets/images/blog_perf.webp",
+      "tag": "Responsive UX",
+      "readTime": "5 min read",
+      "title": "Pixel-Perfect Responsive Systems: Designing for High-Conversion Portfolios",
+      "desc": "Design and CSS strategies for building crisp, high-conversion responsive portfolio websites across mobile, tablet, and desktop.",
+      "bodyHtml": "<p>A portfolio website is not just a digital showcase—it is a technical benchmark. Building fluid typography, intentional spatial rhythm, and glassmorphic micro-interactions ensures an expensive, agency-grade aesthetic across mobile, tablet, and ultra-wide displays.</p>\n<h2>1. Fluid Typography &#038; Spatial Rhythm</h2>\n<p>By anchoring container paddings and title fonts to CSS clamp formulas, the entire interface breathes naturally as the browser viewport resizes, eliminating layout jumps.</p>\n<blockquote><p>\n&#8220;The hallmark of agency-grade frontend development is an interface that feels intentionally tailored regardless of the display resolution.&#8221;\n</p></blockquote>\n<h3>Core Design Rules:</h3>\n<ul><li><strong>Sub-second First Contentful Paint:</strong> Lightweight inline critical assets.</li>\n<li><strong>Zero-bloat Micro-interactions:</strong> Hardware-accelerated CSS transforms.</li>\n<li><strong>Strict Visual Baseline:</strong> Unified card heights and optical alignment.</li></ul>"
+    },
+    {
+      "slug": "headless-wordpress-vs-elementor-pro",
+      "altSlug": "headless-wordpress-vs-elementor-pro-ar",
+      "img": "/assets/images/blog_perf.webp",
+      "tag": "WordPress",
+      "readTime": "6 min read",
+      "title": "Headless WordPress vs Elementor Pro: Structural Tradeoffs for Enterprise",
+      "desc": "Technical comparison of Headless WordPress vs Elementor Pro covering performance, SEO, editorial velocity, and total cost.",
+      "bodyHtml": "<p>When enterprises evaluate modern web platforms, the debate frequently centers on Headless WordPress (Next.js/GraphQL) versus an optimized Elementor Pro setup. Both philosophies have compelling strengths, but their trade-offs impact business velocity dramatically.</p>\n<h2>1. The Performance Paradox</h2>\n<p>While Headless setups boast near-instant TTFB on edge networks, a stripped-down Elementor Pro setup backed by Redis object caching and Cloudflare APO achieves identical sub-second real-world benchmarks (LCP under 0.9s, 0.00 CLS) without requiring a dual-stack development team.</p>\n<blockquote><p>\n&#8220;Development maturity is choosing the structure that delivers maximum business velocity with the lowest operational complexity.&#8221;\n</p></blockquote>\n<h3>Comparative Breakdown:</h3>\n<ul><li><strong>Marketing Autonomy:</strong> Elementor Pro grants content teams instant visual control without development tickets.</li>\n<li><strong>Maintenance Surface:</strong> Headless requires dual CI/CD pipelines, preview environment synchronization, and API versioning.</li>\n<li><strong>Total Cost of Ownership (TCO):</strong> Highly tuned native WordPress systems reduce infrastructure costs by up to 70%.</li></ul>"
+    },
+    {
+      "slug": "figma-to-pixel-perfect-code",
+      "altSlug": "figma-to-pixel-perfect-code-ar",
+      "img": "/assets/images/blog_ux.webp",
+      "tag": "Frontend",
+      "readTime": "5 min read",
+      "title": "From Figma to Pixel-Perfect Code: The Agency Frontend Delivery Standard",
+      "desc": "Practical agency standards for translating Figma design systems into pixel-perfect, accessible, and fast WordPress frontends.",
+      "bodyHtml": "<p>The gap between high-fidelity Figma prototypes and live production code is where most web agencies stumble. Achieving zero visual drift requires a rigorous systematic framework bridging design tokens, spatial rhythm, and responsive DOM modeling.</p>\n<h2>1. The 8-Point Spatial Rhythm Protocol</h2>\n<p>All margins, paddings, gap dimensions, and icon bounding boxes must derive strictly from increments of 8px (8, 16, 24, 32, 40, 48, 64, 80). When every component adheres to this foundational rhythm, the interface exudes optical cohesion and premium polish.</p>\n<blockquote><p>\n&#8220;Pixel-perfection is not about copying CSS values blindly; it is about reconstructing the visual system&#8217;s underlying mathematical intentions in clean semantic code.&#8221;\n</p></blockquote>\n<h3>Standard Delivery Rules:</h3>\n<ul><li><strong>Semantic Hierarchy:</strong> Exactly one H1 per page, followed by strict logical H2/H3 progression.</li>\n<li><strong>Fluid Micro-Interactions:</strong> All button states, hover lifts, and color transitions use standard 200-250ms ease curves.</li>\n<li><strong>Asset Optimization:</strong> Vector SVGs clean of unnecessary metadata, and modern WebP imagery with explicit aspect ratios.</li></ul>"
+    },
+    {
+      "slug": "modern-css-grid-fluid-typography",
+      "altSlug": "modern-css-grid-fluid-typography-ar",
+      "img": "/assets/images/blog_woo.webp",
+      "tag": "CSS",
+      "readTime": "6 min read",
+      "title": "Modern CSS Grid & Fluid Typography: The Death of Rigid Breakpoints",
+      "desc": "Learn how modern CSS Grid and fluid clamp() typography replace brittle breakpoints for cleaner, faster responsive layouts.",
+      "bodyHtml": "<p>Traditional responsive design built on dozens of static breakpoints (320px, 768px, 1024px, 1280px) is no longer viable in a world of foldables, ultra-wides, and dynamic split-screen viewports. Modern digital structure requires intrinsic fluid systems that scale dynamically without layout thrashing.</p>\n<h2>1. The Mathematical Power of CSS clamp()</h2>\n<p>Instead of stepping down font sizes abruptly at arbitrary breakpoints, mathematical fluid typography binds font size to the active viewport width between strict minimum and maximum boundaries:</p>\n<h2>2. Intrinsic CSS Grid with minmax() and auto-fit</h2>\n<p>By orchestrating columns with intrinsic minimums rather than explicit device media queries, cards automatically reflow based on available container space:</p>\n<blockquote><p>\n&#8220;An intrinsic grid does not care whether it is viewed on an iPhone, an iPad, or a 4K studio display. It honors the spatial rhythm of its container first.&#8221;\n</p></blockquote>\n<h3>Key Technical Takeaways:</h3>\n<ul><li><strong>Zero CSS Bloat:</strong> Eliminates over 60% of repetitive media query blocks.</li>\n<li><strong>No Cumulative Layout Shift (CLS):</strong> Fluid scales prevent sudden reflows during orientation flips.</li>\n<li><strong>Sub-second Paint Timing:</strong> Smaller CSS stylesheets parse faster, achieving instant LCP.</li></ul>"
+    }
+  ],
+  "ar": [
+    {
+      "slug": "high-performance-woocommerce-ar",
+      "altSlug": "high-performance-woocommerce",
+      "img": "/assets/images/blog_woo.webp",
+      "tag": "ووكومرس",
+      "readTime": "6 دقائق قراءة",
+      "title": "متاجر ووكومرس فائقة السرعة: بنية برمجية سريعة بدون حشو زائد",
+      "desc": "خطوات تقنية مجربة لتسريع متاجر ووكومرس وتقليل استهلاك قاعدة البيانات ورفع معدل التحويل دون إضافات ثقيلة.",
+      "bodyHtml": "<p>تعد منصة ووكومرس الخيار الرائد للتجارة الإلكترونية، ولكن الإعدادات الافتراضية تعاني غالباً من تراكم السكربتات وتعدد طلبات مزامنة السلة غير الضرورية.</p>\n<h2>التخلص من بطء طلبات Cart Fragments</h2>\n<p>ملف <code>cart-fragments.js</code> التقليدي يقوم بإرسال طلب AJAX POST عند كل تحميل للصفحة. باستبدال هذه الطريقة بمزامنة بيانات السلة محلياً عبر localStorage، ينخفض زمن الاستجابة الأول (TTFB) من 850ms إلى أقل من 180ms.</p>\n<h3>مؤشر الأداء القياسي</h3>\n<p>تعطيل طلبات مزامنة السلة في الصفحات الرئيسية وصفحات التصنيفات يقلل استعلامات قاعدة البيانات بنسبة تصل إلى 70% لكل زائر.</p>"
+    },
+    {
+      "slug": "mastering-core-web-vitals-ar",
+      "altSlug": "mastering-core-web-vitals",
+      "img": "/assets/images/blog_ux.webp",
+      "tag": "الأداء والسرعة",
+      "readTime": "7 دقائق قراءة",
+      "title": "احتراف معايير تجربة المستخدم وأداء ووردبريس 7.0: الدليل التقني المتكامل",
+      "desc": "دليل تقني عملي لتقليل حجب التصيير، تثبيت الاستقرار البصري CLS عند 0.00، وتحقيق سرعة تحميل لحظية لمواقع ووردبريس.",
+      "bodyHtml": "<p>تحقيق نتيجة 98+ في اختبارات Google PageSpeed على الهواتف الذكية يتطلب انضباطاً برمجياً دقيقاً في كافة طبقات الأصول والملفات.</p>\n<h2>صفر انزياح بصري (CLS: 0.00)</h2>\n<p>يحدث الانزياح البصري بسبب عدم تحديد أبعاد الصور والخطوط مسبقاً. بتطبيق نسب الأبعاد Aspect Ratio الصارمة واستخدام <code>font-display: optional</code>، نضمن ثبات العناصر بالكامل أثناء التحميل.</p>\n<h3>سرعة التحميل اللحظية (LCP)</h3>\n<p>تحميل مسبق لملفات الخطوط الأساسية، وتضمين CSS الحرج للهيرو، واستخدام خاصية <code>fetchpriority=\"high\"</code> لصورة الهيرو الرئيسية.</p>"
+    },
+    {
+      "slug": "pixel-perfect-responsive-systems-ar",
+      "altSlug": "pixel-perfect-responsive-systems",
+      "img": "/assets/images/blog_perf.webp",
+      "tag": "التصميم المتجاوب",
+      "readTime": "5 دقائق قراءة",
+      "title": "أنظمة التجاوب الدقيقة: تطوير مواقع الأعمال الاحترافية فائقة التحويل",
+      "desc": "أساسيات تطوير واجهات مواقع المحفظة الرقمية لتعمل بدقة متناهية على الهواتف والأجهزة اللوحية دون تمرير أفقي أو تداخل.",
+      "bodyHtml": "<p>موقع المحفظة الشخصية ليس مجرد معرض أعمال اعتيادي، بل هو برهان عملي حي على الكفاءة البرمجية. بناء خطوط انسيابية وإيقاع مكاني منضبط ومؤثرات زجاجية راقية يضمن مظهراً استثنائياً يليق بأرقى الوكالات العالمية.</p>\n<h2>1. الخطوط الانسيابية والإيقاع المكاني</h2>\n<p>من خلال ربط الهوامش وأحجام الخطوط بدوال رياضية ذكية، تتنفس عناصر الواجهة بسلاسة عند تغيير أبعاد الشاشة دون أي تشوه بصري أو كسر في النصوص.</p>\n<blockquote><p>\n&#8220;العلامة الفارقة في تطوير الواجهات الاحترافية هي الشعور بأن الموقع صُمم خصيصاً للشاشة التي تشاهده منها حالياً.&#8221;\n</p></blockquote>\n<h3>القواعد الأساسية للتصميم:</h3>\n<ul><li><strong>سرعة تحميل فورية (FCP):</strong> تحسين الأصول البرمجية لتعمل دون حشو زائد.</li>\n<li><strong>تفاعلات فائقة السلاسة:</strong> تسريع الانتقالات بالاعتماد على معالج الرسوميات (GPU).</li>\n<li><strong>دقة التطابق البصري:</strong> توحيد خطوط الأساس وارتفاعات الكروت بدقة تامة.</li></ul>"
+    },
+    {
+      "slug": "headless-wordpress-vs-elementor-pro-ar",
+      "altSlug": "headless-wordpress-vs-elementor-pro",
+      "img": "/assets/images/blog_perf.webp",
+      "tag": "ووردبريس",
+      "readTime": "6 دقائق قراءة",
+      "title": "ووردبريس المنفصل (Headless) أم المنتور برو: مقارنة تقنية للشركات",
+      "desc": "مقارنة تقنية شاملة بين Headless WordPress و Elementor Pro من حيث السرعة، تكلفة الصيانة، والمرونة لمواقع الشركات.",
+      "bodyHtml": "<p>عندما تبحث الشركات والمؤسسات عن بنية رقمية جديدة، يدور النقاش دوماً حول ووردبريس المنفصل (Headless مع Next.js) مقابل بناء موقع عالي الكفاءة باستخدام Elementor Pro. كلا الحلين لهما مميزات قوية، ولكن المفاضلة الحقيقية تعتمد على مرونة الأعمال وسرعة التسويق.</p>\n<h2>1. مفارقة الأداء والسرعة</h2>\n<p>رغم أن ووردبريس المنفصل يتميز بسرعة استجابة السيرفر، إلا أن بيئة ووردبريس مجهزة بذاكرة تخزين مؤقت Redis وشبكة Cloudflare Edge تحقق نفس نتائج السرعة الواقعية (LCP أقل من ثانية واحدة) دون الحاجة لفريق برمجي متفرغ لإدارة واجهات React المعقدة.</p>\n<blockquote><p>\n&#8220;النضج التقني الحقيقي لا يكمن في تعقيد التقنيات، بل في اختيار البنية التي تمنح فريق العمل أقصى سرعة إنجاز بأقل تكلفة تشغيلية.&#8221;\n</p></blockquote>\n<h3>أبرز نقاط المقارنة:</h3>\n<ul><li><strong>استقلالية فريق التسويق:</strong> Elementor Pro يتيح التعديل البصري الفوري دون الحاجة لمهام برمجية مستمرة.</li>\n<li><strong>سهولة الصيانة:</strong> تجنب مشاكل مزامنة الـ API ومعاينة المحتوى المسودة في بيئات Headless.</li>\n<li><strong>العائد على الاستثمار:</strong> تقليل تكاليف الاستضافة والصيانة بنسبة تصل إلى 70%.</li></ul>"
+    },
+    {
+      "slug": "figma-to-pixel-perfect-code-ar",
+      "altSlug": "figma-to-pixel-perfect-code",
+      "img": "/assets/images/blog_ux.webp",
+      "tag": "الواجهات الأمامية",
+      "readTime": "5 دقائق قراءة",
+      "title": "من فيجما إلى كود بكسل-بيرفكت: معايير تسليم الواجهات في الوكالات الكبرى",
+      "desc": "تعرف على المنهجية الاحترافية لتحويل تصاميم Figma إلى واجهات ووردبريس دقيقة البكسل، سريعة الاستجابة، وخالية من الأخطاء البصرية.",
+      "bodyHtml": "<p>الفجوة بين تصاميم فيجما عالية الدقة والموقع الحي على الإنترنت هي التحدي الأكبر لأغلب فرق التطوير. يتطلب الوصول لتطابق بنسبة 100% نظاماً تقنياً يربط بين رموز التصميم، والإيقاع المكاني، وهيكلية الـ DOM النظيفة.</p>\n<h2>1. بروتوكول الإيقاع المكاني (8-Point Grid)</h2>\n<p>يتم بناء كافة الهوامش والمسافات البينية وحاويات الأيقونات بمضاعفات الرقم 8 (8، 16، 24، 32، 40، 48، 64، 80). هذا الانضباط الحسابي يمنح الواجهة تناسقاً بصرياً وفخامة تلقائية تلحظها العين دون عناء.</p>\n<blockquote><p>\n&#8220;الدقة المتناهية (Pixel-Perfection) ليست مجرد نسخ لأرقام CSS، بل هي إعادة صياغة لتفاصيل التصميم المرئية داخل كود دلالي نظيف وسريع.&#8221;\n</p></blockquote>\n<h3>معايير التسليم القياسية:</h3>\n<ul><li><strong>التسلسل الدلالي:</strong> عنوان H1 رئيسي وحيد لكل صفحة مع تدرج منطقي وسلس للعناوين الفرعية.</li>\n<li><strong>تفاعلات دقيقة:</strong> كافة الحركات والانتقالات تخضع لمنحنى زمني سلس (200-250ms).</li>\n<li><strong>أصول بصرية محسنة:</strong> استخدام أيقونات SVG نظيفة وصور WebP حديثة تضمن سرعة تحميل فائقة.</li></ul>"
+    },
+    {
+      "slug": "modern-css-grid-fluid-typography-ar",
+      "altSlug": "modern-css-grid-fluid-typography",
+      "img": "/assets/images/blog_woo.webp",
+      "tag": "تقنيات CSS",
+      "readTime": "6 دقائق قراءة",
+      "title": "تقنيات CSS Grid والخطوط الانسيابية: التخلي عن نقاط التجاوب التقليدية",
+      "desc": "كيف توظف CSS Grid و clamp() لبناء واجهات مرنة تتأقلم بانسيابية تامة مع كل الشاشات دون الاعتماد على عشرات نقاط التوقف.",
+      "bodyHtml": "<p>لم يعد التصميم المتجاوب التقليدي القائم على نقاط الفصل الثابتة (320px، 768px، 1024px) كافياً لتلبية متطلبات الشاشات الحديثة القابلة للطي والشاشات فائقة الاتساع. تتطلب الواجهات الرقمية المعاصرة نظماً انسيابية ذاتية التكيف تضمن تجربة بصرية متسقة دون تضخم في الأكواد.</p>\n<h2>1. القوة الرياضية لدالة clamp()</h2>\n<p>بدلاً من تغيير أحجام الخطوط بشكل مفاجئ عند كل نقطة تجاوب، تقوم الخطوط الانسيابية بحساب الحجم ديناميكياً بما يتناسب مع عرض نافذة العرض الفعلية ضمن حد أدنى وحد أقصى دقيقين:</p>\n<blockquote><p>\n&#8220;الشبكة الانسيابية لا تهتم بما إذا كان المستخدم يتصفح من شاشة جوال أو جهاز لوحي أو شاشة عريضة؛ إنها تحترم الإيقاع المكاني للحاوية البرمجية أولاً.&#8221;\n</p></blockquote>\n<h3>أهم المزايا التقنية:</h3>\n<ul><li><strong>صفر كود مكرر:</strong> خفض أكثر من 60% من أكواد الاستعلامات المكانية media queries.</li>\n<li><strong>انعدام الانزياح البصري (CLS):</strong> المقاييس الانسيابية تمنع القفزات البصرية أثناء تحميل الصفحة.</li>\n<li><strong>سرعة فائقة في معالجة الأنماط:</strong> تقليل حجم ملفات CSS يسرع من وصول الصفحة لمرحلة LCP في أجزاء من الثانية.</li></ul>"
+    }
+  ]
+}

@@ -1,40 +1,18 @@
 {
-  "cleanUrls": true,
+  "buildCommand": "npm run build",
+  "outputDirectory": "out",
   "trailingSlash": true,
-  "redirects": [
-    {
-      "source": "/ar/project/%d9%88%d9%86-%d8%b4%d9%88%d8%a8-%d9%85%d8%aa%d8%ac%d8%b1-%d9%88%d9%88%d9%83%d9%88%d9%85%d8%b1%d8%b3-%d9%85%d8%aa%d9%83%d8%a7%d9%85%d9%84-%d9%84%d9%84%d8%a3%d8%b2%d9%8a%d8%a7%d8%a1-%d9%88%d8%a7%d9%84/",
-      "destination": "/ar/project/one-shop-ar/",
-      "permanent": true
-    },
-    {
-      "source": "/ar/project/%d8%a3%d9%88%d8%b1%d9%8a%d9%84%d9%8a%d8%a7-%d8%a5%d8%b3%d8%aa%d9%8a%d8%aa%d8%b3-%d9%85%d9%86%d8%b5%d8%a9-%d8%a7%d9%84%d8%b9%d9%82%d8%a7%d8%b1%d8%a7%d8%aa-%d8%a7%d9%84%d9%81%d8%a7%d8%ae%d8%b1%d8%a9/",
-      "destination": "/ar/project/aurelia-estates-ar/",
-      "permanent": true
-    },
-    {
-      "source": "/ar/project/%d8%a5%d9%84%d9%8a%d8%b2%d9%8a%d9%88%d9%85-%d9%81%d9%8a%d9%84%d8%a7%d8%b2-%d9%85%d9%86%d8%b5%d8%a9-%d8%b9%d9%82%d8%a7%d8%b1%d8%a7%d8%aa-%d9%81%d8%a7%d8%ae%d8%b1%d8%a9-%d9%88%d9%85%d8%b9%d8%b1%d8%b6/",
-      "destination": "/ar/project/elysium-villas-ar/",
-      "permanent": true
-    }
-  ],
   "headers": [
     {
       "source": "/assets/images/(.*)",
       "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]
     },
     {
-      "source": "/assets/(css|js)/(.*)",
+      "source": "/_next/static/(.*)",
       "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        }
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]
     }
   ]
