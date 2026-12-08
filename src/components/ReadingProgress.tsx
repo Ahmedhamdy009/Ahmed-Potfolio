@@ -8,8 +8,8 @@ export function ReadingProgress() {
 
   return (
     <motion.div
-      style={{ scaleX, transformOrigin: '0% 50%', backgroundColor: 'var(--accent)' }}
-      className="fixed inset-x-0 top-[70px] z-40 h-[2.5px]"
+      style={{ scaleX, transformOrigin: '0% 50%', backgroundColor: 'var(--ink)' }}
+      className="fixed inset-x-0 top-[68px] z-40 h-[2px]"
     />
   );
 }

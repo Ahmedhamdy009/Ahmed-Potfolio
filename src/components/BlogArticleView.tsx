@@ -16,22 +16,22 @@ export function BlogArticleView({ article, locale }: { article: BlogArticle; loc
   return (
     <PageShell locale={locale} switchHref={switchHref}>
       <ReadingProgress />
-      <section className="pb-8 pt-12 md:pt-16">
-        <div className="mx-auto w-full max-w-[820px] px-5">
-          <div className="mb-4 flex items-center gap-2 text-[13.5px] font-semibold" style={{ color: 'var(--muted)' }}>
+      <section className="pb-10 pt-14 md:pt-20">
+        <div className="mx-auto w-full max-w-[760px] px-6">
+          <div className="mb-6 flex items-center gap-2 text-[13px] font-medium" style={{ color: 'var(--muted)' }}>
             <Link href={homeHref} className="hover:text-[var(--ink)]">
               {isAr ? 'الرئيسية' : 'Home'}
             </Link>
             <span>/</span>
             <Link href={blogHref} className="hover:text-[var(--ink)]">
-              {isAr ? 'المقالات' : 'Articles'}
+              {isAr ? 'المقالات' : 'Writing'}
             </Link>
           </div>
 
-          <span className="mb-2.5 block text-[12px] font-bold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
+          <span className="mb-3 block font-mono text-[12px] uppercase tracking-widest" style={{ color: 'var(--muted)' }}>
             {article.tag} · {article.readTime}
           </span>
-          <h1 className="mb-4 text-[28px] font-extrabold leading-tight tracking-tight sm:text-[42px]" style={{ color: 'var(--ink)' }}>
+          <h1 className="font-display mb-4 text-[30px] font-bold leading-tight tracking-tight sm:text-[44px]" style={{ color: 'var(--ink)' }}>
             {article.title}
           </h1>
           <p className="text-[17px] leading-relaxed" style={{ color: 'var(--muted)' }}>
@@ -41,11 +41,8 @@ export function BlogArticleView({ article, locale }: { article: BlogArticle; loc
       </section>
 
       <section className="pb-24 pt-2">
-        <div className="mx-auto w-full max-w-[820px] px-5">
-          <div
-            className="mb-9 overflow-hidden rounded-[24px] border shadow-md"
-            style={{ borderColor: 'var(--line-strong)', backgroundColor: 'var(--bg-alt)' }}
-          >
+        <div className="mx-auto w-full max-w-[760px] px-6">
+          <div className="mb-10 overflow-hidden rounded-2xl" style={{ backgroundColor: 'var(--bg-subtle)' }}>
             <img src={article.img} alt={article.title} className="aspect-[16/9] w-full object-cover" />
           </div>
 
@@ -55,25 +52,23 @@ export function BlogArticleView({ article, locale }: { article: BlogArticle; loc
           />
 
           <div
-            className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-[22px] border p-7"
-            style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--line-strong)' }}
+            className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t pt-10"
+            style={{ borderColor: 'var(--line)' }}
           >
             <div>
-              <h3 className="mb-1 text-[19px] font-extrabold" style={{ color: 'var(--ink)' }}>
-                {isAr ? 'تريد تطبيق نفس المعايير على موقعك أو فريقك؟' : 'Want this engineering standard on your product?'}
+              <h3 className="font-display mb-1 text-[20px] font-bold" style={{ color: 'var(--ink)' }}>
+                {isAr ? 'تريد مناقشة مشروع أو فرصة عمل؟' : 'Want to discuss a role or project?'}
               </h3>
               <p className="text-[14.5px]" style={{ color: 'var(--muted)' }}>
-                {isAr
-                  ? 'تواصل معي مباشرة لمناقشة مشروعك أو فرصة عمل.'
-                  : 'Reach out directly to discuss a role or commercial build.'}
+                {isAr ? 'تواصل معي مباشرة وسأرد عليك خلال ساعات.' : 'Reach out directly — I reply personally.'}
               </p>
             </div>
             <Link
               href={contactHref}
-              className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-[14px] font-bold text-white"
-              style={{ backgroundColor: 'var(--accent)' }}
+              className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-semibold"
+              style={{ backgroundColor: 'var(--ink)', color: 'var(--bg)' }}
             >
-              <span>{isAr ? 'تواصل الآن' : 'Get in Touch'}</span>
+              <span>{isAr ? 'تواصل الآن' : 'Get in touch'}</span>
               <Arrow className="h-4 w-4" />
             </Link>
           </div>

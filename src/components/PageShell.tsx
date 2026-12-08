@@ -16,9 +16,8 @@ export function PageShell({
   children: ReactNode;
 }) {
   return (
-    <div dir={locale === 'ar' ? 'rtl' : 'ltr'} className="min-h-screen flex flex-col">
+    <div dir={locale === 'ar' ? 'rtl' : 'ltr'} className="flex min-h-screen flex-col">
       <LocaleSync locale={locale} />
-      <div className="ambient-mesh" aria-hidden="true" />
       <Navbar locale={locale} switchHref={switchHref} isHome={isHome} />
       <main className="flex-1">{children}</main>
       <Footer locale={locale} switchHref={switchHref} />

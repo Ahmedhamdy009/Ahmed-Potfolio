@@ -1,25 +1,32 @@
 import type { Metadata } from 'next';
-import { Cairo, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import { Cairo, Inter, Inter_Tight, JetBrains_Mono } from 'next/font/google';
 import { SITE } from '@/data/site';
 import './globals.css';
 
-const jakarta = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-jakarta',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const interTight = Inter_Tight({
+  subsets: ['latin'],
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-display',
   display: 'swap',
 });
 
 const cairo = Cairo({
   subsets: ['arabic', 'latin'],
-  weight: ['400', '600', '700', '800'],
+  weight: ['400', '500', '600', '700', '800'],
   variable: '--font-cairo',
   display: 'swap',
 });
 
 const jetbrains = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['500', '700', '800'],
+  weight: ['400', '500', '600'],
   variable: '--font-jetbrains',
   display: 'swap',
 });
@@ -28,7 +35,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: 'Ahmed Hamdy — WordPress & Frontend Engineer',
   description:
-    'Ahmed Hamdy is a WordPress & Frontend Engineer building sub-second websites, WooCommerce stores, and modern web products.',
+    'Ahmed Hamdy is a WordPress & Frontend Engineer crafting fast websites, WooCommerce stores, and modern web interfaces.',
   icons: {
     icon: SITE.favicon,
   },
@@ -59,7 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       dir="ltr"
       data-theme="light"
       suppressHydrationWarning
-      className={`${jakarta.variable} ${cairo.variable} ${jetbrains.variable}`}
+      className={`${inter.variable} ${interTight.variable} ${cairo.variable} ${jetbrains.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />

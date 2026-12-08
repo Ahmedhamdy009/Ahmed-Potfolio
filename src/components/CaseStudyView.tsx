@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { getProjectPath, PROJECTS, type Project } from '@/data/projects';
 import type { Locale } from '@/data/site';
 import { CaseStudyGallery } from './CaseStudyClient';
@@ -20,9 +20,9 @@ export function CaseStudyView({ project, locale }: { project: Project; locale: L
 
   return (
     <PageShell locale={locale} switchHref={switchHref}>
-      <section className="pb-8 pt-12 md:pt-16">
-        <div className="mx-auto w-full max-w-[1160px] px-5">
-          <div className="mb-4 flex items-center gap-2 text-[13.5px] font-semibold" style={{ color: 'var(--muted)' }}>
+      <section className="pb-10 pt-14 md:pt-20">
+        <div className="mx-auto w-full max-w-[1200px] px-6">
+          <div className="mb-6 flex items-center gap-2 text-[13px] font-medium" style={{ color: 'var(--muted)' }}>
             <Link href={homeHref} className="hover:text-[var(--ink)]">
               {isAr ? 'الرئيسية' : 'Home'}
             </Link>
@@ -34,117 +34,103 @@ export function CaseStudyView({ project, locale }: { project: Project; locale: L
             <span style={{ color: 'var(--ink)' }}>{copy.shortName}</span>
           </div>
 
-          <span className="mb-2.5 block text-[12px] font-bold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
-            {copy.categoryLabel} · {project.year}
-          </span>
-          <h1 className="mb-4 max-w-[820px] text-[30px] font-extrabold leading-tight tracking-tight sm:text-[46px]" style={{ color: 'var(--ink)' }}>
-            {copy.title}
-          </h1>
-          <p className="mb-6 max-w-[680px] text-[17px] leading-relaxed" style={{ color: 'var(--muted)' }}>
-            {copy.summary}
-          </p>
-
-          <div className="mb-6 flex flex-wrap gap-2">
-            {project.stack.map((tech) => (
-              <span
-                key={tech}
-                className="rounded-full border px-3 py-1 text-[12.5px] font-bold"
-                style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--line-strong)', color: 'var(--ink-2)' }}
-              >
-                {tech}
+          <div className="grid items-end gap-8 border-b pb-10 lg:grid-cols-[1.3fr_0.7fr]" style={{ borderColor: 'var(--line)' }}>
+            <div>
+              <span className="mb-3 block font-mono text-[12px] uppercase tracking-widest" style={{ color: 'var(--muted)' }}>
+                {copy.categoryLabel} · {project.year}
               </span>
-            ))}
-          </div>
+              <h1 className="font-display text-[32px] font-bold leading-[1.1] tracking-tight sm:text-[50px]" style={{ color: 'var(--ink)' }}>
+                {copy.title}
+              </h1>
+            </div>
 
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-[14.5px] font-bold text-white transition-all hover:-translate-y-0.5"
-              style={{ backgroundColor: 'var(--accent)' }}
-            >
-              <span>{isAr ? 'زيارة الموقع المباشر' : 'Visit Live Website'}</span>
-              <ExternalLink className="h-4 w-4" />
-            </a>
-            <Link
-              href={contactHref}
-              className="inline-flex items-center gap-2 rounded-full border px-6 py-3 text-[14.5px] font-bold transition-colors hover:border-[var(--ink)]"
-              style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--line-strong)', color: 'var(--ink)' }}
-            >
-              <span>{isAr ? 'ناقش مشروعاً مشابهاً' : 'Discuss a Similar Build'}</span>
-              <Arrow className="h-4 w-4" />
-            </Link>
+            <div className="flex flex-col gap-5 lg:items-end">
+              <p className="text-[15.5px] leading-relaxed lg:text-end" style={{ color: 'var(--muted)' }}>
+                {copy.summary}
+              </p>
+              <div className="flex flex-wrap items-center gap-5 text-[14px] font-semibold">
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 transition-opacity hover:opacity-85"
+                  style={{ backgroundColor: 'var(--ink)', color: 'var(--bg)' }}
+                >
+                  <span>{isAr ? 'الموقع المباشر' : 'Visit live site'}</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+                <Link href={contactHref} className="transition-opacity hover:opacity-70" style={{ color: 'var(--ink)' }}>
+                  {isAr ? 'اطلب مشروعاً مشابهاً' : 'Discuss a similar build'}
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <section className="pb-24 pt-2">
-        <div className="mx-auto w-full max-w-[1160px] px-5">
+        <div className="mx-auto w-full max-w-[1200px] px-6">
           <CaseStudyGallery gallery={project.gallery} title={copy.title} locale={locale} />
 
-          {/* Challenge / Architecture / Impact */}
-          <div className="mb-8 grid gap-5 md:grid-cols-3">
+          {/* Clean Hairline Architecture Breakdown */}
+          <div className="mb-14 grid gap-10 border-y py-12 md:grid-cols-3" style={{ borderColor: 'var(--line)' }}>
             {[
-              { k: isAr ? '01 · التحدي' : '01 · CHALLENGE', v: copy.challenge },
-              { k: isAr ? '02 · الحل والهندسة' : '02 · ARCHITECTURE', v: copy.solution },
-              { k: isAr ? '03 · النتيجة الموثقة' : '03 · VERIFIED IMPACT', v: copy.result },
+              { k: isAr ? '01 / التحدي' : '01 / Challenge', v: copy.challenge },
+              { k: isAr ? '02 / الحل الهندسي' : '02 / Architecture', v: copy.solution },
+              { k: isAr ? '03 / النتيجة' : '03 / Outcome', v: copy.result },
             ].map((item) => (
-              <div
-                key={item.k}
-                className="rounded-[20px] border p-6"
-                style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--line)' }}
-              >
-                <div className="mb-2 text-[11.5px] font-bold tracking-wider" style={{ color: 'var(--accent)' }}>
+              <div key={item.k}>
+                <div className="mb-3 font-mono text-[12px] uppercase tracking-widest" style={{ color: 'var(--muted)' }}>
                   {item.k}
                 </div>
-                <p className="text-[15px] leading-relaxed" style={{ color: 'var(--muted)' }}>
+                <p className="text-[15px] leading-[1.75]" style={{ color: 'var(--ink-2)' }}>
                   {item.v}
                 </p>
               </div>
             ))}
           </div>
 
-          {/* Engineering Highlights */}
-          <div
-            className="mb-10 rounded-[22px] border p-6 md:p-7"
-            style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--line)' }}
-          >
-            <h2 className="mb-4 text-[18px] font-extrabold" style={{ color: 'var(--ink)' }}>
-              {isAr ? 'أبرز النقاط الهندسية المُسلّمة' : 'Key Engineering Deliverables'}
-            </h2>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {copy.highlights.map((h) => (
-                <div key={h} className="flex items-center gap-2.5 text-[14.5px] font-semibold" style={{ color: 'var(--ink-2)' }}>
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
-                  <span>{h}</span>
-                </div>
-              ))}
+          {/* Deliverables + Stack */}
+          <div className="mb-16 grid gap-10 md:grid-cols-2">
+            <div>
+              <div className="mb-4 font-mono text-[12px] uppercase tracking-widest" style={{ color: 'var(--muted)' }}>
+                {isAr ? 'المخرجات الرئيسية' : 'Key Deliverables'}
+              </div>
+              <ul className="space-y-3 text-[15px]" style={{ color: 'var(--ink-2)' }}>
+                {copy.highlights.map((h) => (
+                  <li key={h} className="flex items-center gap-2.5">
+                    <Check className="h-4 w-4 shrink-0 text-emerald-500" />
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <div className="mb-4 font-mono text-[12px] uppercase tracking-widest" style={{ color: 'var(--muted)' }}>
+                {isAr ? 'التقنيات المستخدمة' : 'Technical Stack'}
+              </div>
+              <p className="font-mono text-[14px] leading-loose" style={{ color: 'var(--muted)' }}>
+                {project.stack.join(' · ')}
+              </p>
             </div>
           </div>
 
-          {/* Next Project */}
-          <div
-            className="flex flex-wrap items-center justify-between gap-4 rounded-[22px] border p-7"
-            style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--line-strong)' }}
+          {/* Next Case Study Row */}
+          <Link
+            href={getProjectPath(nextProject, locale)}
+            className="group flex flex-wrap items-center justify-between gap-4 border-t pt-10 transition-opacity hover:opacity-75"
+            style={{ borderColor: 'var(--line)' }}
           >
             <div>
-              <span className="mb-1 block text-[11.5px] font-bold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
+              <span className="mb-1 block font-mono text-[12px] uppercase tracking-widest" style={{ color: 'var(--muted)' }}>
                 {isAr ? 'المشروع التالي' : 'Next Case Study'}
               </span>
-              <h3 className="text-[20px] font-extrabold" style={{ color: 'var(--ink)' }}>
+              <h2 className="font-display text-[24px] font-bold tracking-tight sm:text-[32px]" style={{ color: 'var(--ink)' }}>
                 {nextCopy.title}
-              </h3>
+              </h2>
             </div>
-            <Link
-              href={getProjectPath(nextProject, locale)}
-              className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-bold"
-              style={{ backgroundColor: 'var(--ink)', color: 'var(--bg)' }}
-            >
-              <span>{isAr ? 'استعراض المشروع' : 'View Case Study'}</span>
-              <Arrow className="h-4 w-4" />
-            </Link>
-          </div>
+            <Arrow className="h-6 w-6 shrink-0" style={{ color: 'var(--ink)' }} />
+          </Link>
         </div>
       </section>
     </PageShell>

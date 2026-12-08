@@ -39,52 +39,44 @@ export function Navbar({ locale, switchHref, isHome = false }: NavbarProps) {
 
   const homeHref = isAr ? '/ar/' : '/';
   const workHref = isHome ? '#projects' : isAr ? '/ar/projects-ar/' : '/project/';
-  const capHref = isHome ? '#capabilities' : isAr ? '/ar/#capabilities' : '/#capabilities';
-  const aboutHref = isHome ? '#about' : isAr ? '/ar/#about' : '/#about';
+  const expHref = isHome ? '#expertise' : isAr ? '/ar/#expertise' : '/#expertise';
   const blogHref = isAr ? '/ar/blog-ar/' : '/blog/';
   const contactHref = isHome ? '#contact' : isAr ? '/ar/#contact' : '/#contact';
 
   const links = isAr
     ? [
         { href: workHref, label: 'الأعمال' },
-        { href: capHref, label: 'الخبرات والخدمات' },
-        { href: aboutHref, label: 'عنّي' },
+        { href: expHref, label: 'الخبرات' },
         { href: blogHref, label: 'المقالات' },
+        { href: contactHref, label: 'تواصل' },
       ]
     : [
         { href: workHref, label: 'Work' },
-        { href: capHref, label: 'Capabilities' },
-        { href: aboutHref, label: 'About' },
-        { href: blogHref, label: 'Articles' },
+        { href: expHref, label: 'Expertise' },
+        { href: blogHref, label: 'Writing' },
+        { href: contactHref, label: 'Contact' },
       ];
 
   return (
     <header
-      className="sticky top-0 z-50 border-b backdrop-blur-xl transition-colors"
+      className="sticky top-0 z-50 border-b backdrop-blur-md transition-colors"
       style={{ backgroundColor: 'var(--nav-bg)', borderColor: 'var(--line)' }}
     >
-      <div className="mx-auto flex h-[70px] w-full max-w-[1160px] items-center justify-between gap-4 px-5">
-        <Link href={homeHref} className="inline-flex items-center gap-2.5 font-extrabold tracking-tight">
-          <span
-            className="grid h-8 w-8 place-items-center rounded-[9px] text-xs font-extrabold tracking-tighter transition-colors"
-            style={{
-              backgroundColor: theme === 'dark' ? '#ffffff' : '#090d16',
-              color: theme === 'dark' ? '#090d16' : '#ffffff',
-            }}
-          >
-            AH
-          </span>
-          <span className="text-[15px]" style={{ color: 'var(--ink)' }}>
-            {isAr ? 'أحمد حمدي' : 'Ahmed Hamdy'}
-          </span>
+      <div className="mx-auto flex h-[68px] w-full max-w-[1200px] items-center justify-between gap-6 px-6">
+        <Link
+          href={homeHref}
+          className="font-display text-[16px] font-bold tracking-tight transition-opacity hover:opacity-70"
+          style={{ color: 'var(--ink)' }}
+        >
+          {isAr ? 'أحمد حمدي' : 'Ahmed Hamdy'}
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label={isAr ? 'القائمة الرئيسية' : 'Main Navigation'}>
+        <nav className="hidden items-center gap-8 md:flex" aria-label={isAr ? 'التنقل' : 'Navigation'}>
           {links.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-full px-3.5 py-2 text-[14px] font-semibold transition-colors hover:bg-[var(--bg-alt)] hover:text-[var(--ink)]"
+              className="text-[14px] font-medium transition-colors hover:text-[var(--ink)]"
               style={{ color: 'var(--muted)' }}
             >
               {item.label}
@@ -92,21 +84,13 @@ export function Navbar({ locale, switchHref, isHome = false }: NavbarProps) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={
-              theme === 'dark'
-                ? isAr
-                  ? 'التبديل للوضع الفاتح'
-                  : 'Switch to light mode'
-                : isAr
-                  ? 'التبديل للوضع الداكن'
-                  : 'Switch to dark mode'
-            }
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border transition-colors hover:border-[var(--ink)]"
-            style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--line-strong)', color: 'var(--ink-2)' }}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-[var(--bg-subtle)]"
+            style={{ color: 'var(--ink-2)' }}
           >
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
@@ -114,21 +98,10 @@ export function Navbar({ locale, switchHref, isHome = false }: NavbarProps) {
           <Link
             href={switchHref}
             hrefLang={isAr ? 'en' : 'ar'}
-            className="inline-flex h-9 items-center justify-center rounded-full border px-3 text-[13px] font-bold transition-colors hover:border-[var(--ink)]"
-            style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--line-strong)', color: 'var(--ink-2)' }}
+            className="text-[13px] font-semibold transition-colors hover:text-[var(--ink)]"
+            style={{ color: 'var(--muted)' }}
           >
             {isAr ? 'EN' : 'عربي'}
-          </Link>
-
-          <Link
-            href={contactHref}
-            className="hidden h-9 items-center justify-center rounded-full px-4 text-[13.5px] font-bold transition-all hover:-translate-y-0.5 md:inline-flex"
-            style={{
-              backgroundColor: theme === 'dark' ? '#ffffff' : '#090d16',
-              color: theme === 'dark' ? '#090d16' : '#ffffff',
-            }}
-          >
-            {isAr ? 'تواصل / توظيف' : 'Hire / Contact'}
           </Link>
 
           <button
@@ -136,8 +109,8 @@ export function Navbar({ locale, switchHref, isHome = false }: NavbarProps) {
             onClick={() => setMenuOpen((v) => !v)}
             aria-label={isAr ? 'القائمة' : 'Menu'}
             aria-expanded={menuOpen}
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border md:hidden"
-            style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--line-strong)', color: 'var(--ink)' }}
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full md:hidden"
+            style={{ color: 'var(--ink)' }}
           >
             {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -150,30 +123,22 @@ export function Navbar({ locale, switchHref, isHome = false }: NavbarProps) {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.22 }}
+            transition={{ duration: 0.2 }}
             className="overflow-hidden border-t md:hidden"
-            style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--line)' }}
+            style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--line)' }}
           >
-            <div className="flex flex-col gap-1 px-5 py-4">
+            <div className="flex flex-col px-6 py-4">
               {links.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className="rounded-xl px-3 py-2.5 text-[15px] font-bold hover:bg-[var(--bg-alt)]"
-                  style={{ color: 'var(--ink-2)' }}
+                  className="border-b py-3.5 text-[16px] font-medium last:border-b-0"
+                  style={{ borderColor: 'var(--line)', color: 'var(--ink)' }}
                 >
                   {item.label}
                 </Link>
               ))}
-              <Link
-                href={contactHref}
-                onClick={() => setMenuOpen(false)}
-                className="mt-2 inline-flex items-center justify-center rounded-full py-3 text-[14.5px] font-bold text-white"
-                style={{ backgroundColor: 'var(--accent)' }}
-              >
-                {isAr ? 'تواصل / توظيف' : 'Hire / Contact'}
-              </Link>
             </div>
           </motion.div>
         )}

@@ -1,83 +1,55 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Copy, Github, Linkedin, Mail, MessageCircle } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy } from 'lucide-react';
 import { SITE, type Locale } from '@/data/site';
 import { FadeUp } from './MotionPrimitives';
-
-const INTENTS = {
-  en: [
-    { key: 'hiring', label: 'Full-Time / Remote Role' },
-    { key: 'wordpress', label: 'Business Website' },
-    { key: 'woocommerce', label: 'WooCommerce Store' },
-    { key: 'redesign', label: 'Speed & UX Upgrade' },
-    { key: 'figma', label: 'Figma to Code' },
-  ],
-  ar: [
-    { key: 'hiring', label: 'فرصة توظيف / دوام عن بُعد' },
-    { key: 'wordpress', label: 'موقع شركة / أعمال' },
-    { key: 'woocommerce', label: 'متجر ووكومرس' },
-    { key: 'redesign', label: 'تطوير وتسريع موقع' },
-    { key: 'figma', label: 'تحويل Figma إلى كود' },
-  ],
-} as const;
 
 export function ContactSection({ locale }: { locale: Locale }) {
   const isAr = locale === 'ar';
   const Arrow = isAr ? ArrowLeft : ArrowRight;
-  const [selected, setSelected] = useState<string>('hiring');
+  const [intent, setIntent] = useState<'role' | 'project'>('project');
   const [name, setName] = useState('');
-  const [urlOrCompany, setUrlOrCompany] = useState('');
   const [note, setNote] = useState('');
-  const [status, setStatus] = useState('');
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    const handler = (e: Event) => {
-      const detail = (e as CustomEvent<{ track?: string; note?: string }>).detail;
-      if (detail?.track) setSelected(detail.track);
-      if (detail?.note) setNote(detail.note);
-    };
-    window.addEventListener('ah:pick-intent', handler);
-    return () => window.removeEventListener('ah:pick-intent', handler);
-  }, []);
+  const intentText =
+    intent === 'role'
+      ? isAr
+        ? 'فرصة عمل / توظيف'
+        : 'Full-Time / Remote Role'
+      : isAr
+        ? 'مشروع موقع أو متجر'
+        : 'New Web / WooCommerce Project';
 
-  const intentLabel = INTENTS[locale].find((i) => i.key === selected)?.label ?? '';
-
-  const buildBrief = () => {
+  const buildMsg = () => {
     if (isAr) {
       return [
-        'مرحباً أحمد، أتواصل معك عبر موقعك الشخصي:',
-        `• الموضوع: ${intentLabel}`,
+        'مرحباً أحمد،',
+        `• الموضوع: ${intentText}`,
         name.trim() ? `• الاسم: ${name.trim()}` : '',
-        urlOrCompany.trim() ? `• الشركة أو رابط الموقع: ${urlOrCompany.trim()}` : '',
         note.trim() ? `• التفاصيل: ${note.trim()}` : '',
       ]
         .filter(Boolean)
         .join('\n');
     }
     return [
-      'Hello Ahmed, reaching out from your portfolio:',
-      `• Inquiry Type: ${intentLabel}`,
+      'Hello Ahmed,',
+      `• Inquiry: ${intentText}`,
       name.trim() ? `• Name: ${name.trim()}` : '',
-      urlOrCompany.trim() ? `• Company / Website: ${urlOrCompany.trim()}` : '',
-      note.trim() ? `• Details: ${note.trim()}` : '',
+      note.trim() ? `• Message: ${note.trim()}` : '',
     ]
       .filter(Boolean)
       .join('\n');
   };
 
-  const sendWhatsApp = () => {
-    const msg = buildBrief();
-    window.open(`${SITE.whatsappBase}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
-    setStatus(isAr ? 'تم تجهيز رسالتك وفتح واتساب مباشرة.' : 'Opening WhatsApp with your prepared message.');
+  const openWhatsApp = () => {
+    window.open(`${SITE.whatsappBase}?text=${encodeURIComponent(buildMsg())}`, '_blank', 'noopener,noreferrer');
   };
 
-  const sendEmail = () => {
-    const msg = buildBrief();
-    const subject = isAr ? `${intentLabel} — بورتفوليو أحمد حمدي` : `${intentLabel} — Ahmed Hamdy Portfolio`;
-    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
-    setStatus(isAr ? 'تم فتح تطبيق البريد بالملخص الكامل.' : 'Opening your email app with the full summary.');
+  const openEmail = () => {
+    const subj = isAr ? `${intentText} — أحمد حمدي` : `${intentText} — Ahmed Hamdy`;
+    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(buildMsg())}`;
   };
 
   const copyEmail = async () => {
@@ -89,216 +61,165 @@ export function ContactSection({ locale }: { locale: Locale }) {
   };
 
   return (
-    <section id="contact" className="pb-24 pt-6">
-      <div className="mx-auto w-full max-w-[1160px] px-5">
-        <FadeUp>
-          <div
-            className="grid gap-10 rounded-[28px] border p-7 shadow-lg md:p-11 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14"
-            style={{
-              backgroundColor: 'var(--surface)',
-              borderColor: 'var(--line-strong)',
-            }}
-          >
-            {/* Left Direct Channels */}
-            <div>
-              <span className="mb-2.5 block text-[12px] font-bold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
-                {isAr ? 'تواصل مباشر' : 'Get in Touch'}
-              </span>
-              <h2 className="mb-3 text-[28px] font-extrabold tracking-tight sm:text-[36px]" style={{ color: 'var(--ink)' }}>
-                {isAr ? 'لنتحدث عن دورك القادم أو مشروعك الجديد.' : 'Let’s discuss your team or next web project.'}
-              </h2>
-              <p className="mb-6 text-[15.5px] leading-relaxed" style={{ color: 'var(--muted)' }}>
-                {isAr
-                  ? 'سواء كنت تمثل شركة تبحث عن مهندس ووردبريس وواجهات أمامية، أو لديك مشروع تريد إطلاقه بأعلى جودة — أرد شخصياً خلال ساعات.'
-                  : 'Hiring for a WordPress / Frontend role or planning a commercial website? Reach out directly via WhatsApp, email, or LinkedIn.'}
-              </p>
+    <section id="contact" className="border-t py-24 md:py-32" style={{ borderColor: 'var(--line)' }}>
+      <div className="mx-auto w-full max-w-[1200px] px-6">
+        <div className="grid gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
+          {/* Left: Monumental Direct Invitation */}
+          <FadeUp>
+            <span className="mb-3 block font-mono text-[12px] uppercase tracking-widest" style={{ color: 'var(--muted)' }}>
+              {isAr ? '04 / التواصل' : '04 / Contact'}
+            </span>
+            <h2
+              className="font-display mb-6 text-[36px] font-bold leading-[1.08] tracking-tight sm:text-[52px]"
+              style={{ color: 'var(--ink)' }}
+            >
+              {isAr ? 'لنتحدث عن مشروعك أو فريقك.' : 'Let’s work together.'}
+            </h2>
+            <p className="mb-10 max-w-[460px] text-[16px] leading-relaxed" style={{ color: 'var(--muted)' }}>
+              {isAr
+                ? 'متاح للتحدث حول فرص التوظيف مع الشركات أو بناء وتطوير موقعك القادم. تواصل مباشرة عبر البريد أو واتساب.'
+                : 'Open to full-time engineering roles and select WordPress, WooCommerce, and frontend builds. Reach out directly.'}
+            </p>
 
-              <div className="mb-6 grid gap-2.5">
+            {/* Clean Direct Channels List */}
+            <div className="divide-y border-t" style={{ borderColor: 'var(--line)' }}>
+              <div
+                className="flex flex-wrap items-center justify-between gap-3 py-4"
+                style={{ borderColor: 'var(--line)' }}
+              >
                 <a
-                  href={SITE.whatsappBase}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 transition-all hover:-translate-y-0.5 hover:border-emerald-500"
-                  style={{ backgroundColor: 'var(--surface-subtle)', borderColor: 'var(--line)' }}
+                  href={`mailto:${SITE.email}`}
+                  dir="ltr"
+                  className="font-display text-[19px] font-semibold transition-opacity hover:opacity-70 sm:text-[22px]"
+                  style={{ color: 'var(--ink)' }}
                 >
-                  <div className="flex items-center gap-3">
-                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-500/12 text-emerald-600">
-                      <MessageCircle className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <div className="text-[12px]" style={{ color: 'var(--muted)' }}>
-                        {isAr ? 'أسرع رد · واتساب مباشر' : 'Fastest Reply · WhatsApp'}
-                      </div>
-                      <div dir="ltr" className="font-mono text-[14.5px] font-bold" style={{ color: 'var(--ink)' }}>
-                        {SITE.phoneDisplay}
-                      </div>
-                    </div>
-                  </div>
-                  <span className="text-[13px] font-bold text-emerald-600">↗</span>
+                  {SITE.email}
                 </a>
-
-                <div
-                  className="flex items-center justify-between gap-3 rounded-2xl border px-4 py-3.5"
-                  style={{ backgroundColor: 'var(--surface-subtle)', borderColor: 'var(--line)' }}
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className="inline-flex cursor-pointer items-center gap-1.5 text-[13px] font-medium transition-colors hover:text-[var(--ink)]"
+                  style={{ color: 'var(--muted)' }}
                 >
-                  <a href={`mailto:${SITE.email}`} className="flex items-center gap-3">
-                    <span
-                      className="grid h-10 w-10 place-items-center rounded-xl"
-                      style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
-                    >
-                      <Mail className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <div className="text-[12px]" style={{ color: 'var(--muted)' }}>
-                        {isAr ? 'البريد الإلكتروني المباشر' : 'Direct Email'}
-                      </div>
-                      <div dir="ltr" className="font-mono text-[14px] font-bold" style={{ color: 'var(--ink)' }}>
-                        {SITE.email}
-                      </div>
-                    </div>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={copyEmail}
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-full border px-3 py-1.5 text-[12px] font-bold transition-colors hover:border-[var(--ink)]"
-                    style={{
-                      backgroundColor: 'var(--surface)',
-                      borderColor: 'var(--line-strong)',
-                      color: 'var(--ink-2)',
-                    }}
-                  >
-                    {copied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
-                    <span>{copied ? (isAr ? 'نُسخ' : 'Copied') : isAr ? 'نسخ' : 'Copy'}</span>
-                  </button>
-                </div>
+                  {copied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
+                  <span>{copied ? (isAr ? 'تم النسخ' : 'Copied') : isAr ? 'نسخ' : 'Copy'}</span>
+                </button>
               </div>
 
-              <div className="flex flex-wrap gap-2">
+              <a
+                href={SITE.whatsappBase}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between py-4 transition-opacity hover:opacity-70"
+                style={{ borderColor: 'var(--line)' }}
+              >
+                <span dir="ltr" className="font-mono text-[16px] font-medium" style={{ color: 'var(--ink)' }}>
+                  {SITE.phoneDisplay}
+                </span>
+                <span className="inline-flex items-center gap-1 text-[13.5px] font-medium" style={{ color: 'var(--muted)' }}>
+                  <span>{isAr ? 'واتساب مباشر' : 'WhatsApp'}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </span>
+              </a>
+
+              <div className="flex flex-wrap gap-6 py-4 text-[14px] font-medium" style={{ color: 'var(--muted)' }}>
                 <a
                   href="https://www.linkedin.com/in/ahmed-hamdy-b1620a392"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-bold transition-colors hover:border-[var(--accent)]"
-                  style={{ backgroundColor: 'var(--surface-subtle)', borderColor: 'var(--line)', color: 'var(--ink-2)' }}
+                  className="inline-flex items-center gap-1 transition-colors hover:text-[var(--ink)]"
                 >
-                  <Linkedin className="h-4 w-4 text-blue-600" />
                   <span>LinkedIn</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
                 <a
                   href="https://github.com/Ahmedhamdy009"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-bold transition-colors hover:border-[var(--ink)]"
-                  style={{ backgroundColor: 'var(--surface-subtle)', borderColor: 'var(--line)', color: 'var(--ink-2)' }}
+                  className="inline-flex items-center gap-1 transition-colors hover:text-[var(--ink)]"
                 >
-                  <Github className="h-4 w-4" />
                   <span>GitHub</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
             </div>
+          </FadeUp>
 
-            {/* Right Dual-Intent Message Composer */}
-            <div>
-              <label className="mb-2.5 block text-[13px] font-bold" style={{ color: 'var(--ink-2)' }}>
-                {isAr ? 'سبب التواصل' : 'How can I help?'}
-              </label>
-              <div className="mb-5 flex flex-wrap gap-2">
-                {INTENTS[locale].map((item) => {
-                  const active = selected === item.key;
-                  return (
-                    <button
-                      key={item.key}
-                      type="button"
-                      onClick={() => setSelected(item.key)}
-                      className="cursor-pointer rounded-full border px-3.5 py-2 text-[13px] font-bold transition-all"
-                      style={{
-                        backgroundColor: active ? 'var(--ink)' : 'var(--surface-subtle)',
-                        color: active ? 'var(--bg)' : 'var(--muted)',
-                        borderColor: active ? 'var(--ink)' : 'var(--line-strong)',
-                      }}
-                    >
-                      {item.label}
-                    </button>
-                  );
-                })}
-              </div>
+          {/* Right: Clean Airy Hairline Form (Zero Heavy Box) */}
+          <FadeUp delay={0.08} className="lg:pt-10">
+            <div className="mb-8 flex gap-6 border-b" style={{ borderColor: 'var(--line)' }}>
+              {[
+                { key: 'project' as const, label: isAr ? 'مشروع جديد' : 'New project' },
+                { key: 'role' as const, label: isAr ? 'فرصة توظيف' : 'Hiring / Role' },
+              ].map((t) => {
+                const active = intent === t.key;
+                return (
+                  <button
+                    key={t.key}
+                    type="button"
+                    onClick={() => setIntent(t.key)}
+                    className="cursor-pointer border-b-2 pb-3 text-[14.5px] font-semibold transition-colors"
+                    style={{
+                      borderColor: active ? 'var(--ink)' : 'transparent',
+                      color: active ? 'var(--ink)' : 'var(--muted)',
+                    }}
+                  >
+                    {t.label}
+                  </button>
+                );
+              })}
+            </div>
 
-              <div className="mb-3 grid gap-3 sm:grid-cols-2">
+            <div className="space-y-6">
+              <div>
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder={isAr ? 'الاسم' : 'Your Name'}
-                  autoComplete="name"
-                  className="w-full rounded-xl border px-4 py-3 text-[14.5px] outline-none transition-colors focus:border-[var(--accent)]"
-                  style={{
-                    backgroundColor: 'var(--surface-subtle)',
-                    borderColor: 'var(--line-strong)',
-                    color: 'var(--ink)',
-                  }}
-                />
-                <input
-                  type="text"
-                  value={urlOrCompany}
-                  onChange={(e) => setUrlOrCompany(e.target.value)}
-                  placeholder={isAr ? 'اسم الشركة أو رابط الموقع (اختياري)' : 'Company or Website URL (optional)'}
-                  className="w-full rounded-xl border px-4 py-3 text-[14.5px] outline-none transition-colors focus:border-[var(--accent)]"
-                  style={{
-                    backgroundColor: 'var(--surface-subtle)',
-                    borderColor: 'var(--line-strong)',
-                    color: 'var(--ink)',
-                  }}
+                  placeholder={isAr ? 'الاسم أو الشركة' : 'Your name or company'}
+                  className="w-full border-b bg-transparent py-3 text-[15.5px] outline-none transition-colors focus:border-[var(--ink)]"
+                  style={{ borderColor: 'var(--line-strong)', color: 'var(--ink)' }}
                 />
               </div>
 
-              <textarea
-                value={note}
-                onChange={(e) => setNote(e.target.value)}
-                rows={4}
-                placeholder={
-                  isAr
-                    ? 'اكتب نبذة مختصرة عن الوظيفة أو فكرة المشروع...'
-                    : 'Share a brief overview of the role, timeline, or project goals...'
-                }
-                className="mb-4 w-full resize-y rounded-xl border px-4 py-3 text-[14.5px] outline-none transition-colors focus:border-[var(--accent)]"
-                style={{
-                  backgroundColor: 'var(--surface-subtle)',
-                  borderColor: 'var(--line-strong)',
-                  color: 'var(--ink)',
-                }}
-              />
+              <div>
+                <textarea
+                  rows={3}
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                  placeholder={
+                    isAr
+                      ? 'اكتب تفاصيل مختصرة عن المشروع أو الوظيفة...'
+                      : 'Tell me briefly about your project, timeline, or role...'
+                  }
+                  className="w-full resize-none border-b bg-transparent py-3 text-[15.5px] outline-none transition-colors focus:border-[var(--ink)]"
+                  style={{ borderColor: 'var(--line-strong)', color: 'var(--ink)' }}
+                />
+              </div>
 
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap items-center gap-4 pt-2">
                 <button
                   type="button"
-                  onClick={sendWhatsApp}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-emerald-600 px-6 py-3 text-[14.5px] font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-emerald-700"
+                  onClick={openWhatsApp}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full px-6 py-3 text-[14px] font-semibold transition-opacity hover:opacity-85"
+                  style={{ backgroundColor: 'var(--ink)', color: 'var(--bg)' }}
                 >
                   <span>{isAr ? 'إرسال عبر واتساب' : 'Send via WhatsApp'}</span>
                   <Arrow className="h-4 w-4" />
                 </button>
+
                 <button
                   type="button"
-                  onClick={sendEmail}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border px-6 py-3 text-[14.5px] font-bold transition-colors hover:border-[var(--ink)]"
-                  style={{
-                    backgroundColor: 'var(--surface)',
-                    borderColor: 'var(--line-strong)',
-                    color: 'var(--ink)',
-                  }}
+                  onClick={openEmail}
+                  className="cursor-pointer text-[14px] font-semibold transition-opacity hover:opacity-70"
+                  style={{ color: 'var(--muted)' }}
                 >
-                  <span>{isAr ? 'إرسال بالبريد' : 'Send via Email'}</span>
+                  {isAr ? 'أو إرسال بالبريد الإلكتروني' : 'or send via email'}
                 </button>
               </div>
-
-              {status && (
-                <p className="mt-3 text-[13.5px] font-semibold text-emerald-600" aria-live="polite">
-                  {status}
-                </p>
-              )}
             </div>
-          </div>
-        </FadeUp>
+          </FadeUp>
+        </div>
       </div>
     </section>
   );

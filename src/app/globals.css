@@ -1,47 +1,38 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-display), var(--font-inter), ui-sans-serif, sans-serif;
   --font-arabic: var(--font-cairo), 'Segoe UI', Tahoma, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
-  --bg: #fafafa;
-  --bg-alt: #f3f5f8;
-  --surface: #ffffff;
-  --surface-subtle: #f8fafc;
-  --ink: #090d16;
-  --ink-2: #1e293b;
-  --muted: #526075;
-  --muted-2: #64748b;
-  --line: rgba(15, 23, 42, 0.085);
-  --line-strong: rgba(15, 23, 42, 0.16);
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-soft: rgba(37, 99, 235, 0.08);
-  --green: #059669;
-  --green-soft: rgba(5, 150, 105, 0.12);
-  --nav-bg: rgba(250, 250, 250, 0.82);
+  --bg: #f7f7f5;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #efefec;
+  --ink: #0b0b0d;
+  --ink-2: #27272a;
+  --muted: #636369;
+  --muted-2: #8a8a91;
+  --line: rgba(11, 11, 13, 0.1);
+  --line-strong: rgba(11, 11, 13, 0.22);
+  --accent: #1d4ed8;
+  --nav-bg: rgba(247, 247, 245, 0.86);
 }
 
 html[data-theme="dark"] {
-  --bg: #080b11;
-  --bg-alt: #0d121b;
-  --surface: #111622;
-  --surface-subtle: #151c2b;
-  --ink: #f8fafc;
-  --ink-2: #e2e8f0;
-  --muted: #94a3b8;
-  --muted-2: #64748b;
-  --line: rgba(255, 255, 255, 0.085);
-  --line-strong: rgba(255, 255, 255, 0.16);
-  --accent: #3b82f6;
-  --accent-hover: #60a5fa;
-  --accent-soft: rgba(59, 130, 246, 0.14);
-  --green: #34d399;
-  --green-soft: rgba(52, 211, 153, 0.14);
-  --nav-bg: rgba(8, 11, 17, 0.82);
+  --bg: #0a0a0c;
+  --bg-elevated: #121216;
+  --bg-subtle: #18181d;
+  --ink: #f5f5f3;
+  --ink-2: #d4d4d8;
+  --muted: #8e8e96;
+  --muted-2: #686870;
+  --line: rgba(245, 245, 243, 0.1);
+  --line-strong: rgba(245, 245, 243, 0.22);
+  --accent: #60a5fa;
+  --nav-bg: rgba(10, 10, 12, 0.86);
 }
 
 * {
@@ -50,13 +41,13 @@ html[data-theme="dark"] {
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 84px;
 }
 
 body {
   background-color: var(--bg);
   color: var(--ink);
-  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -67,27 +58,18 @@ html[dir="rtl"] body {
   font-family: var(--font-cairo), 'Segoe UI', Tahoma, sans-serif;
 }
 
-.ambient-mesh {
-  position: fixed;
-  inset: 0 0 auto 0;
-  height: 580px;
-  pointer-events: none;
-  z-index: -1;
-  background:
-    radial-gradient(58% 54% at 50% -14%, rgba(37, 99, 235, 0.09), transparent 72%),
-    radial-gradient(32% 38% at 88% 12%, rgba(6, 182, 212, 0.055), transparent 70%);
+.font-display {
+  font-family: var(--font-display), var(--font-inter), ui-sans-serif, sans-serif;
 }
 
-html[data-theme="dark"] .ambient-mesh {
-  background:
-    radial-gradient(58% 54% at 50% -14%, rgba(59, 130, 246, 0.15), transparent 72%),
-    radial-gradient(32% 38% at 88% 12%, rgba(6, 182, 212, 0.08), transparent 70%);
+html[dir="rtl"] .font-display {
+  font-family: var(--font-cairo), 'Segoe UI', Tahoma, sans-serif;
 }
 
 /* Editorial article prose */
 .article-prose h2 {
   font-size: clamp(1.375rem, 2.4vw, 1.75rem);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--ink);
   margin: 2.5rem 0 0.85rem;
   letter-spacing: -0.025em;
@@ -96,7 +78,7 @@ html[data-theme="dark"] .ambient-mesh {
 html[dir="rtl"] .article-prose h2 { letter-spacing: 0; }
 
 .article-prose h3 {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: var(--ink);
   margin: 1.85rem 0 0.65rem;
@@ -123,10 +105,8 @@ html[dir="rtl"] .article-prose h2 { letter-spacing: 0; }
 
 .article-prose blockquote {
   margin: 1.8rem 0;
-  padding: 1.15rem 1.4rem;
-  border-inline-start: 3px solid var(--accent);
-  background: var(--surface-subtle);
-  border-radius: 0.5rem;
+  padding: 1rem 1.4rem;
+  border-inline-start: 2px solid var(--ink);
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 500;
 }

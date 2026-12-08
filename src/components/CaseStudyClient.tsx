@@ -18,28 +18,25 @@ export function CaseStudyGallery({
   const current = gallery[activeIndex] ?? gallery[0];
 
   return (
-    <div className="mb-10">
-      <div
-        className="mb-4 overflow-hidden rounded-[26px] border shadow-lg"
-        style={{ borderColor: 'var(--line-strong)', backgroundColor: 'var(--bg-alt)' }}
-      >
+    <div className="mb-14">
+      <div className="mb-5 overflow-hidden rounded-2xl" style={{ backgroundColor: 'var(--bg-subtle)' }}>
         <div className="relative aspect-[16/10] w-full overflow-hidden">
           <AnimatePresence mode="wait">
             <motion.img
               key={current.src}
               src={current.src}
               alt={title}
-              initial={{ opacity: 0.25, scale: 1.01 }}
-              animate={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0.25 }}
+              animate={{ opacity: 1 }}
               exit={{ opacity: 0.25 }}
-              transition={{ duration: 0.28 }}
+              transition={{ duration: 0.25 }}
               className="h-full w-full object-cover"
             />
           </AnimatePresence>
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-6 border-b" style={{ borderColor: 'var(--line)' }}>
         {gallery.map((item, idx) => {
           const active = idx === activeIndex;
           return (
@@ -47,11 +44,10 @@ export function CaseStudyGallery({
               key={item.src}
               type="button"
               onClick={() => setActiveIndex(idx)}
-              className="cursor-pointer rounded-full border px-4 py-2 text-[13.5px] font-bold transition-all"
+              className="cursor-pointer border-b-2 pb-3 text-[13.5px] font-semibold transition-colors"
               style={{
-                backgroundColor: active ? 'var(--ink)' : 'var(--surface)',
-                color: active ? 'var(--bg)' : 'var(--muted)',
-                borderColor: active ? 'var(--ink)' : 'var(--line-strong)',
+                borderColor: active ? 'var(--ink)' : 'transparent',
+                color: active ? 'var(--ink)' : 'var(--muted)',
               }}
             >
               {locale === 'ar' ? item.labelAr : item.labelEn}
