@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Cairo, Inter, Inter_Tight, JetBrains_Mono } from 'next/font/google';
+import { Cairo, Instrument_Serif, Inter, Inter_Tight, JetBrains_Mono } from 'next/font/google';
 import { SITE } from '@/data/site';
 import './globals.css';
 
@@ -14,6 +14,14 @@ const interTight = Inter_Tight({
   subsets: ['latin'],
   weight: ['500', '600', '700', '800'],
   variable: '--font-inter-tight',
+  display: 'swap',
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: ['400'],
+  style: ['italic'],
+  variable: '--font-instrument-serif',
   display: 'swap',
 });
 
@@ -66,7 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       dir="ltr"
       data-theme="light"
       suppressHydrationWarning
-      className={`${inter.variable} ${interTight.variable} ${cairo.variable} ${jetbrains.variable}`}
+      className={`${inter.variable} ${interTight.variable} ${instrumentSerif.variable} ${cairo.variable} ${jetbrains.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />

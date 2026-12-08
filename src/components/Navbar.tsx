@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import type { Locale } from '@/data/site';
+import { ResumeModal } from './ResumeModal';
 
 interface NavbarProps {
   locale: Locale;
@@ -16,6 +17,10 @@ export function Navbar({ locale, switchHref, isHome = false }: NavbarProps) {
   const isAr = locale === 'ar';
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [menuOpen, setMenuOpen] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.001 });
 
   useEffect(() => {
     try {
@@ -26,6 +31,12 @@ export function Navbar({ locale, switchHref, isHome = false }: NavbarProps) {
     } catch {
       document.documentElement.setAttribute('data-theme', 'light');
     }
+  }, []);
+
+  useEffect(() => {
+    const openHandler = () => setResumeOpen(true);
+    window.addEventListener('ah:open-resume', openHandler);
+    return () => window.removeEventListener('ah:open-resume', openHandler);
   }, []);
 
   const toggleTheme = () => {
@@ -58,91 +69,124 @@ export function Navbar({ locale, switchHref, isHome = false }: NavbarProps) {
       ];
 
   return (
-    <header
-      className="sticky top-0 z-50 border-b backdrop-blur-md transition-colors"
-      style={{ backgroundColor: 'var(--nav-bg)', borderColor: 'var(--line)' }}
-    >
-      <div className="mx-auto flex h-[68px] w-full max-w-[1200px] items-center justify-between gap-6 px-6">
-        <Link
-          href={homeHref}
-          className="font-display text-[16px] font-bold tracking-tight transition-opacity hover:opacity-70"
-          style={{ color: 'var(--ink)' }}
-        >
-          {isAr ? 'أحمد حمدي' : 'Ahmed Hamdy'}
-        </Link>
-
-        <nav className="hidden items-center gap-8 md:flex" aria-label={isAr ? 'التنقل' : 'Navigation'}>
-          {links.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-[14px] font-medium transition-colors hover:text-[var(--ink)]"
-              style={{ color: 'var(--muted)' }}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-[var(--bg-subtle)]"
-            style={{ color: 'var(--ink-2)' }}
-          >
-            {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          </button>
-
+    <>
+      <header
+        className="sticky top-0 z-50 border-b backdrop-blur-md transition-colors"
+        style={{ backgroundColor: 'var(--nav-bg)', borderColor: 'var(--line)' }}
+      >
+        <div className="mx-auto flex h-[68px] w-full max-w-[1200px] items-center justify-between gap-6 px-6">
           <Link
-            href={switchHref}
-            hrefLang={isAr ? 'en' : 'ar'}
-            className="text-[13px] font-semibold transition-colors hover:text-[var(--ink)]"
-            style={{ color: 'var(--muted)' }}
-          >
-            {isAr ? 'EN' : 'عربي'}
-          </Link>
-
-          <button
-            type="button"
-            onClick={() => setMenuOpen((v) => !v)}
-            aria-label={isAr ? 'القائمة' : 'Menu'}
-            aria-expanded={menuOpen}
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full md:hidden"
+            href={homeHref}
+            className="font-display text-[16px] font-bold tracking-tight transition-opacity hover:opacity-70"
             style={{ color: 'var(--ink)' }}
           >
-            {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
-        </div>
-      </div>
+            {isAr ? 'أحمد حمدي' : 'Ahmed Hamdy'}
+          </Link>
 
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t md:hidden"
-            style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--line)' }}
-          >
-            <div className="flex flex-col px-6 py-4">
-              {links.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="border-b py-3.5 text-[16px] font-medium last:border-b-0"
-                  style={{ borderColor: 'var(--line)', color: 'var(--ink)' }}
+          <nav className="hidden items-center gap-8 md:flex" aria-label={isAr ? 'التنقل' : 'Navigation'}>
+            {links.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="text-[14px] font-medium transition-colors hover:text-[var(--ink)]"
+                style={{ color: 'var(--muted)' }}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <button
+              type="button"
+              onClick={() => setResumeOpen(true)}
+              className="cursor-pointer text-[14px] font-medium transition-colors hover:text-[var(--ink)]"
+              style={{ color: 'var(--muted)' }}
+            >
+              {isAr ? 'السيرة الذاتية' : 'Resume'}
+            </button>
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-[var(--bg-subtle)]"
+              style={{ color: 'var(--ink-2)' }}
+            >
+              {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
+
+            <Link
+              href={switchHref}
+              hrefLang={isAr ? 'en' : 'ar'}
+              className="text-[13px] font-semibold transition-colors hover:text-[var(--ink)]"
+              style={{ color: 'var(--muted)' }}
+            >
+              {isAr ? 'EN' : 'عربي'}
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-label={isAr ? 'القائمة' : 'Menu'}
+              aria-expanded={menuOpen}
+              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full md:hidden"
+              style={{ color: 'var(--ink)' }}
+            >
+              {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Hairline Scroll Progress */}
+        <motion.div
+          style={{
+            scaleX,
+            transformOrigin: isAr ? '100% 50%' : '0% 50%',
+            backgroundColor: 'var(--ink)',
+          }}
+          className="h-[1.5px] w-full opacity-35"
+        />
+
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.2 }}
+              className="overflow-hidden border-t md:hidden"
+              style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--line)' }}
+            >
+              <div className="flex flex-col px-6 py-4">
+                {links.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="border-b py-3.5 text-[16px] font-medium"
+                    style={{ borderColor: 'var(--line)', color: 'var(--ink)' }}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    setResumeOpen(true);
+                  }}
+                  className="cursor-pointer py-3.5 text-start text-[16px] font-medium"
+                  style={{ color: 'var(--ink)' }}
                 >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </header>
+                  {isAr ? 'السيرة الذاتية (PDF)' : 'Resume (PDF)'}
+                </button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
+
+      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} locale={locale} />
+    </>
   );
 }
