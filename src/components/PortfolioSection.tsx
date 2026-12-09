@@ -1,11 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Play } from 'lucide-react';
 import { getProjectPath, PROJECTS, type Project } from '@/data/projects';
 import type { Locale } from '@/data/site';
+import { LiveSandboxModal } from './LiveSandboxModal';
 import { EASE_OUT, FadeUp } from './MotionPrimitives';
 
 type FilterKey = 'all' | 'woocommerce' | 'wordpress' | 'real-estate' | 'frontend';
@@ -27,7 +28,17 @@ const FILTERS: Record<Locale, { key: FilterKey; label: string }[]> = {
   ],
 };
 
-function GalleryCard({ project, locale, delay = 0 }: { project: Project; locale: Locale; delay?: number }) {
+function GalleryCard({
+  project,
+  locale,
+  onOpenSandbox,
+  delay = 0,
+}: {
+  project: Project;
+  locale: Locale;
+  onOpenSandbox: (p: Project) => void;
+  delay?: number;
+}) {
   const isAr = locale === 'ar';
   const copy = project[locale];
   const hoverScreen = project.gallery[1]?.src ?? project.cover;
@@ -40,19 +51,21 @@ function GalleryCard({ project, locale, delay = 0 }: { project: Project; locale:
       transition={{ duration: 0.55, delay, ease: EASE_OUT }}
       className="group"
     >
-      <Link href={getProjectPath(project, locale)} className="block">
+      <Link
+        href={getProjectPath(project, locale)}
+        className="block"
+        data-cursor-label={isAr ? 'استعراض ↗' : 'Explore ↗'}
+      >
         <div
           className="relative mb-5 overflow-hidden rounded-2xl"
           style={{ backgroundColor: 'var(--bg-subtle)' }}
         >
-          {/* Base Cover Image */}
           <img
             src={project.cover}
             alt={copy.title}
             loading="lazy"
             className="aspect-[16/10] w-full object-cover transition-all duration-700 ease-out group-hover:scale-[1.03] group-hover:opacity-0"
           />
-          {/* Secondary Live UI Screen Crossfade on Hover */}
           <img
             src={hoverScreen}
             alt={`${copy.shortName} preview`}
@@ -60,11 +73,6 @@ function GalleryCard({ project, locale, delay = 0 }: { project: Project; locale:
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-all duration-700 ease-out group-hover:scale-[1.02] group-hover:opacity-100"
           />
-          {/* Subtle Floating Pill Appearing on Hover Only */}
-          <span className="pointer-events-none absolute end-4 top-4 inline-flex items-center gap-1 rounded-full bg-[#0b0b0d]/85 px-3.5 py-1.5 text-[12px] font-semibold text-white opacity-0 backdrop-blur-md transition-all duration-300 group-hover:opacity-100">
-            <span>{isAr ? 'دراسة الحالة' : 'Case study'}</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </span>
         </div>
       </Link>
 
@@ -85,18 +93,29 @@ function GalleryCard({ project, locale, delay = 0 }: { project: Project; locale:
 
       <div className="mt-1.5 flex flex-wrap items-center justify-between gap-3">
         <p className="text-[14.5px]" style={{ color: 'var(--muted)' }}>
-          {copy.outcome}
+          {project.stack.slice(0, 3).join(' · ')}
         </p>
-        <a
-          href={project.liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-[13.5px] font-semibold transition-opacity hover:opacity-70"
-          style={{ color: 'var(--ink)' }}
-        >
-          <span>{isAr ? 'مباشر' : 'Live'}</span>
-          <ArrowUpRight className="h-3.5 w-3.5" />
-        </a>
+        <div className="flex items-center gap-4 text-[13px] font-semibold">
+          <button
+            type="button"
+            onClick={() => onOpenSandbox(project)}
+            className="inline-flex cursor-pointer items-center gap-1 transition-opacity hover:opacity-70"
+            style={{ color: 'var(--ink)' }}
+          >
+            <Play className="h-3 w-3 fill-current" />
+            <span>{isAr ? 'تجربة حية' : 'Sandbox'}</span>
+          </button>
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 transition-colors hover:text-[var(--ink)]"
+            style={{ color: 'var(--muted)' }}
+          >
+            <span>{isAr ? 'مباشر' : 'Live'}</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+        </div>
       </div>
     </motion.article>
   );
@@ -113,165 +132,197 @@ export function PortfolioSection({
   const Arrow = isAr ? ArrowLeft : ArrowRight;
   const [filter, setFilter] = useState<FilterKey>('all');
   const [hoveredRow, setHoveredRow] = useState<Project | null>(null);
+  const [sandboxProject, setSandboxProject] = useState<Project | null>(null);
+
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const id = (e as CustomEvent<{ id?: string }>).detail?.id;
+      const found = PROJECTS.find((p) => p.id === id) ?? PROJECTS[0];
+      setSandboxProject(found);
+    };
+    window.addEventListener('ah:open-sandbox', handler);
+    return () => window.removeEventListener('ah:open-sandbox', handler);
+  }, []);
 
   const featuredFour = PROJECTS.slice(0, 4);
   const indexThree = PROJECTS.slice(4);
   const archiveList =
     filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.categories.includes(filter));
 
-  if (isArchive) {
-    return (
-      <section className="pb-28 pt-4">
-        <div className="mx-auto w-full max-w-[1200px] px-6">
-          <div className="mb-12 flex flex-wrap gap-6 border-b" style={{ borderColor: 'var(--line)' }}>
-            {FILTERS[locale].map((tab) => {
-              const active = filter === tab.key;
-              return (
-                <button
-                  key={tab.key}
-                  type="button"
-                  onClick={() => setFilter(tab.key)}
-                  className="relative cursor-pointer pb-3.5 text-[14.5px] font-medium transition-colors"
-                  style={{ color: active ? 'var(--ink)' : 'var(--muted)' }}
-                >
-                  {tab.label}
-                  {active && (
-                    <motion.span
-                      layoutId="archiveTabUnderline"
-                      className="absolute inset-x-0 bottom-[-1px] h-[2px]"
-                      style={{ backgroundColor: 'var(--ink)' }}
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="grid gap-x-10 gap-y-16 md:grid-cols-2">
-            {archiveList.map((project, idx) => (
-              <GalleryCard key={project.id} project={project} locale={locale} delay={(idx % 2) * 0.06} />
-            ))}
-          </div>
-        </div>
-      </section>
-    );
-  }
-
   return (
-    <section id="projects" className="pb-24 pt-4 md:pb-32">
-      <div className="mx-auto w-full max-w-[1200px] px-6">
-        <FadeUp className="mb-12 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <span className="mb-2 block font-mono text-[12px] uppercase tracking-widest" style={{ color: 'var(--muted)' }}>
-              {isAr ? '01 / الأعمال المختارة' : '01 / Selected Work'}
-            </span>
-            <h2
-              className="font-display text-[30px] font-bold tracking-tight sm:text-[42px]"
-              style={{ color: 'var(--ink)' }}
-            >
-              {isAr ? 'مشاريع حقيقية قيد التشغيل.' : 'Selected commercial builds.'}
-            </h2>
-          </div>
-
-          <Link
-            href={isAr ? '/ar/projects-ar/' : '/project/'}
-            className="inline-flex items-center gap-1.5 text-[14px] font-semibold transition-opacity hover:opacity-70"
-            style={{ color: 'var(--ink)' }}
-          >
-            <span>{isAr ? 'عرض كل المشاريع (7)' : 'View all 7 projects'}</span>
-            <Arrow className="h-4 w-4" />
-          </Link>
-        </FadeUp>
-
-        {/* 4 Flagship Dual-Screen Hover Works */}
-        <div className="grid gap-x-10 gap-y-16 md:grid-cols-2">
-          {featuredFour.map((project, idx) => (
-            <GalleryCard key={project.id} project={project} locale={locale} delay={(idx % 2) * 0.08} />
-          ))}
-        </div>
-
-        {/* Sleek Swiss Editorial Index with Hover Preview Thumbnail */}
-        <FadeUp className="relative mt-20 border-t pt-6">
-          <div className="mb-4 flex items-center justify-between">
-            <span className="font-mono text-[12px] uppercase tracking-widest" style={{ color: 'var(--muted)' }}>
-              {isAr ? 'مشاريع إضافية' : 'More Selected Builds'}
-            </span>
-            <span className="hidden text-[12.5px] lg:inline" style={{ color: 'var(--muted-2)' }}>
-              {isAr ? 'مرّر المؤشر للمعاينة السريعة' : 'Hover a row to preview'}
-            </span>
-          </div>
-
-          <div className="grid items-center gap-8 lg:grid-cols-[1fr_280px]">
-            <div className="divide-y" style={{ borderColor: 'var(--line)' }}>
-              {indexThree.map((project, i) => {
-                const copy = project[locale];
-                const isActive = hoveredRow?.id === project.id;
+    <>
+      {isArchive ? (
+        <section className="pb-28 pt-4">
+          <div className="mx-auto w-full max-w-[1200px] px-6">
+            <div className="mb-12 flex flex-wrap gap-6 border-b" style={{ borderColor: 'var(--line)' }}>
+              {FILTERS[locale].map((tab) => {
+                const active = filter === tab.key;
                 return (
-                  <div
-                    key={project.id}
-                    onMouseEnter={() => setHoveredRow(project)}
-                    onMouseLeave={() => setHoveredRow(null)}
-                    className="group grid items-center gap-3 py-5 transition-colors sm:grid-cols-[44px_1.15fr_1fr_auto]"
-                    style={{ borderColor: 'var(--line)' }}
+                  <button
+                    key={tab.key}
+                    type="button"
+                    onClick={() => setFilter(tab.key)}
+                    className="relative cursor-pointer pb-3.5 text-[14.5px] font-medium transition-colors"
+                    style={{ color: active ? 'var(--ink)' : 'var(--muted)' }}
                   >
-                    <span className="font-mono text-[13px]" style={{ color: 'var(--muted-2)' }}>
-                      0{i + 5}
-                    </span>
-                    <Link
-                      href={getProjectPath(project, locale)}
-                      className={`font-display text-[19px] font-bold tracking-tight transition-transform duration-300 ${
-                        isActive ? (isAr ? '-translate-x-1.5' : 'translate-x-1.5') : ''
-                      }`}
-                      style={{ color: 'var(--ink)' }}
-                    >
-                      {copy.shortName}
-                    </Link>
-                    <span className="text-[14px]" style={{ color: 'var(--muted)' }}>
-                      {copy.categoryLabel}
-                    </span>
-                    <div className="flex items-center gap-5 text-[13.5px] font-medium">
-                      <Link
-                        href={getProjectPath(project, locale)}
-                        className="inline-flex items-center gap-1 transition-opacity hover:opacity-70"
-                        style={{ color: 'var(--ink)' }}
-                      >
-                        <span>{isAr ? 'التفاصيل' : 'Case study'}</span>
-                        <Arrow className="h-3.5 w-3.5" />
-                      </Link>
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 transition-colors hover:text-[var(--ink)]"
-                        style={{ color: 'var(--muted)' }}
-                      >
-                        <span>{isAr ? 'مباشر' : 'Live'}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </a>
-                    </div>
-                  </div>
+                    {tab.label}
+                    {active && (
+                      <motion.span
+                        layoutId="archiveTabUnderline"
+                        className="absolute inset-x-0 bottom-[-1px] h-[2px]"
+                        style={{ backgroundColor: 'var(--ink)' }}
+                      />
+                    )}
+                  </button>
                 );
               })}
             </div>
 
-            {/* Desktop Hover Preview Slot — Quiet & Zero Clutter */}
-            <div className="hidden aspect-[16/10] w-full overflow-hidden rounded-xl lg:block" style={{ backgroundColor: 'var(--bg-subtle)' }}>
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={(hoveredRow ?? indexThree[0]).id}
-                  src={(hoveredRow ?? indexThree[0]).cover}
-                  alt={(hoveredRow ?? indexThree[0])[locale].title}
-                  initial={{ opacity: 0, scale: 1.04 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.25, ease: EASE_OUT }}
-                  className="h-full w-full object-cover"
+            <div className="grid gap-x-10 gap-y-16 md:grid-cols-2">
+              {archiveList.map((project, idx) => (
+                <GalleryCard
+                  key={project.id}
+                  project={project}
+                  locale={locale}
+                  onOpenSandbox={setSandboxProject}
+                  delay={(idx % 2) * 0.06}
                 />
-              </AnimatePresence>
+              ))}
             </div>
           </div>
-        </FadeUp>
-      </div>
-    </section>
+        </section>
+      ) : (
+        <section id="projects" className="pb-24 pt-2 md:pb-32">
+          <div className="mx-auto w-full max-w-[1200px] px-6">
+            <FadeUp className="mb-12 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <span className="mb-2 block font-mono text-[12px] uppercase tracking-widest" style={{ color: 'var(--muted)' }}>
+                  {isAr ? '01 / الأعمال المختارة' : '01 / Selected Work'}
+                </span>
+                <h2
+                  className="font-display text-[30px] font-bold tracking-tight sm:text-[42px]"
+                  style={{ color: 'var(--ink)' }}
+                >
+                  {isAr ? 'مشاريع حية يمكنك تجربتها الآن.' : 'Live builds you can test right here.'}
+                </h2>
+              </div>
+
+              <Link
+                href={isAr ? '/ar/projects-ar/' : '/project/'}
+                className="inline-flex items-center gap-1.5 text-[14px] font-semibold transition-opacity hover:opacity-70"
+                style={{ color: 'var(--ink)' }}
+              >
+                <span>{isAr ? 'الأرشيف الكامل' : 'All projects'}</span>
+                <Arrow className="h-4 w-4" />
+              </Link>
+            </FadeUp>
+
+            <div className="grid gap-x-10 gap-y-16 md:grid-cols-2">
+              {featuredFour.map((project, idx) => (
+                <GalleryCard
+                  key={project.id}
+                  project={project}
+                  locale={locale}
+                  onOpenSandbox={setSandboxProject}
+                  delay={(idx % 2) * 0.08}
+                />
+              ))}
+            </div>
+
+            {/* Sleek Editorial Index + Desktop Live Preview */}
+            <FadeUp className="relative mt-20 border-t pt-6">
+              <div className="mb-4 flex items-center justify-between">
+                <span className="font-mono text-[12px] uppercase tracking-widest" style={{ color: 'var(--muted)' }}>
+                  {isAr ? 'مشاريع إضافية' : 'More Selected Builds'}
+                </span>
+                <span className="hidden text-[12.5px] lg:inline" style={{ color: 'var(--muted-2)' }}>
+                  {isAr ? 'مرّر المؤشر للمعاينة أو اضغط تجربة حية' : 'Hover to preview · Click Sandbox to test live'}
+                </span>
+              </div>
+
+              <div className="grid items-center gap-8 lg:grid-cols-[1fr_290px]">
+                <div className="divide-y" style={{ borderColor: 'var(--line)' }}>
+                  {indexThree.map((project, i) => {
+                    const copy = project[locale];
+                    const isActive = hoveredRow?.id === project.id;
+                    return (
+                      <div
+                        key={project.id}
+                        onMouseEnter={() => setHoveredRow(project)}
+                        onMouseLeave={() => setHoveredRow(null)}
+                        className="group grid items-center gap-3 py-5 transition-colors sm:grid-cols-[44px_1.1fr_1fr_auto]"
+                        style={{ borderColor: 'var(--line)' }}
+                      >
+                        <span className="font-mono text-[13px]" style={{ color: 'var(--muted-2)' }}>
+                          0{i + 5}
+                        </span>
+                        <Link
+                          href={getProjectPath(project, locale)}
+                          className={`font-display text-[19px] font-bold tracking-tight transition-transform duration-300 ${
+                            isActive ? (isAr ? '-translate-x-1.5' : 'translate-x-1.5') : ''
+                          }`}
+                          style={{ color: 'var(--ink)' }}
+                        >
+                          {copy.shortName}
+                        </Link>
+                        <span className="text-[14px]" style={{ color: 'var(--muted)' }}>
+                          {copy.categoryLabel}
+                        </span>
+                        <div className="flex items-center gap-4 text-[13px] font-semibold">
+                          <button
+                            type="button"
+                            onClick={() => setSandboxProject(project)}
+                            className="inline-flex cursor-pointer items-center gap-1 transition-opacity hover:opacity-70"
+                            style={{ color: 'var(--ink)' }}
+                          >
+                            <Play className="h-3 w-3 fill-current" />
+                            <span>{isAr ? 'تجربة' : 'Sandbox'}</span>
+                          </button>
+                          <Link
+                            href={getProjectPath(project, locale)}
+                            className="inline-flex items-center gap-1 transition-colors hover:text-[var(--ink)]"
+                            style={{ color: 'var(--muted)' }}
+                          >
+                            <span>{isAr ? 'التفاصيل' : 'Case'}</span>
+                            <Arrow className="h-3.5 w-3.5" />
+                          </Link>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div
+                  onClick={() => setSandboxProject(hoveredRow ?? indexThree[0])}
+                  data-cursor-label={isAr ? 'تجربة حية ↗' : 'Launch Sandbox'}
+                  className="hidden aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-xl lg:block"
+                  style={{ backgroundColor: 'var(--bg-subtle)' }}
+                >
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={(hoveredRow ?? indexThree[0]).id}
+                      src={(hoveredRow ?? indexThree[0]).cover}
+                      alt={(hoveredRow ?? indexThree[0])[locale].title}
+                      initial={{ opacity: 0, scale: 1.04 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.25, ease: EASE_OUT }}
+                      className="h-full w-full object-cover"
+                    />
+                  </AnimatePresence>
+                </div>
+              </div>
+            </FadeUp>
+          </div>
+        </section>
+      )}
+
+      <LiveSandboxModal
+        project={sandboxProject}
+        onClose={() => setSandboxProject(null)}
+        onSelectProject={setSandboxProject}
+        locale={locale}
+      />
+    </>
   );
 }

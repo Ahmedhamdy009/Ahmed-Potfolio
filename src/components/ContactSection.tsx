@@ -1,33 +1,41 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, FileText, Globe2 } from 'lucide-react';
 import { SITE, type Locale } from '@/data/site';
+import { Magnetic } from './DesignCraftLayer';
 import { FadeUp } from './MotionPrimitives';
 
 export function ContactSection({ locale }: { locale: Locale }) {
   const isAr = locale === 'ar';
   const Arrow = isAr ? ArrowLeft : ArrowRight;
-  const [intent, setIntent] = useState<'role' | 'project'>('project');
+  const [mode, setMode] = useState<'role' | 'project'>('role');
+  const [subChoice, setSubChoice] = useState<string>(isAr ? 'دوام كامل عن بُعد' : 'Full-Time Remote');
   const [name, setName] = useState('');
   const [note, setNote] = useState('');
   const [copied, setCopied] = useState(false);
 
-  const intentText =
-    intent === 'role'
-      ? isAr
-        ? 'فرصة عمل / توظيف'
-        : 'Full-Time / Remote Role'
-      : isAr
-        ? 'مشروع موقع أو متجر'
-        : 'New Web / WooCommerce Project';
+  const roleChoices = isAr
+    ? ['دوام كامل عن بُعد', 'عقد وكالة / شركة', 'مقابلة تقنية']
+    : ['Full-Time Remote', 'Agency Contract', 'Technical Interview'];
+  const projectChoices = isAr
+    ? ['موقع شركة مخصص', 'متجر ووكومرس', 'تطوير واجهة وأداء']
+    : ['Custom Website', 'WooCommerce Store', 'Frontend & Speed Upgrade'];
+
+  const activeChoices = mode === 'role' ? roleChoices : projectChoices;
+
+  const switchMode = (next: 'role' | 'project') => {
+    setMode(next);
+    setSubChoice(next === 'role' ? roleChoices[0] : projectChoices[0]);
+  };
 
   const buildMsg = () => {
+    const label = mode === 'role' ? (isAr ? 'فرصة توظيف' : 'Hiring / Role') : isAr ? 'مشروع جديد' : 'New Project';
     if (isAr) {
       return [
         'مرحباً أحمد،',
-        `• الموضوع: ${intentText}`,
-        name.trim() ? `• الاسم: ${name.trim()}` : '',
+        `• المسار: ${label} (${subChoice})`,
+        name.trim() ? `• الاسم / الشركة: ${name.trim()}` : '',
         note.trim() ? `• التفاصيل: ${note.trim()}` : '',
       ]
         .filter(Boolean)
@@ -35,9 +43,9 @@ export function ContactSection({ locale }: { locale: Locale }) {
     }
     return [
       'Hello Ahmed,',
-      `• Inquiry: ${intentText}`,
-      name.trim() ? `• Name: ${name.trim()}` : '',
-      note.trim() ? `• Message: ${note.trim()}` : '',
+      `• Track: ${label} (${subChoice})`,
+      name.trim() ? `• Name / Company: ${name.trim()}` : '',
+      note.trim() ? `• Details: ${note.trim()}` : '',
     ]
       .filter(Boolean)
       .join('\n');
@@ -48,7 +56,7 @@ export function ContactSection({ locale }: { locale: Locale }) {
   };
 
   const openEmail = () => {
-    const subj = isAr ? `${intentText} — أحمد حمدي` : `${intentText} — Ahmed Hamdy`;
+    const subj = isAr ? `${subChoice} — أحمد حمدي` : `${subChoice} — Ahmed Hamdy`;
     window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(buildMsg())}`;
   };
 
@@ -60,33 +68,44 @@ export function ContactSection({ locale }: { locale: Locale }) {
     } catch {}
   };
 
+  const openResume = () => window.dispatchEvent(new CustomEvent('ah:open-resume'));
+
   return (
-    <section id="contact" className="border-t py-24 md:py-32" style={{ borderColor: 'var(--line)' }}>
+    <section id="contact" className="py-24 md:py-32">
       <div className="mx-auto w-full max-w-[1200px] px-6">
-        <div className="grid gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
-          {/* Left: Monumental Direct Invitation */}
+        <div className="grid gap-16 lg:grid-cols-[1.02fr_0.98fr] lg:gap-20">
+          {/* Left: Direct Channels & Timezone Overlap */}
           <FadeUp>
             <span className="mb-3 block font-mono text-[12px] uppercase tracking-widest" style={{ color: 'var(--muted)' }}>
-              {isAr ? '04 / التواصل' : '04 / Contact'}
+              {isAr ? '03 / التواصل والتوظيف' : '03 / Contact & Hiring'}
             </span>
             <h2
-              className="font-display mb-6 text-[36px] font-bold leading-[1.08] tracking-tight sm:text-[52px]"
+              className="font-display mb-6 text-[36px] font-bold leading-[1.06] tracking-tight sm:text-[54px]"
               style={{ color: 'var(--ink)' }}
             >
-              {isAr ? 'لنتحدث عن مشروعك أو فريقك.' : 'Let’s work together.'}
+              {isAr ? 'لنتحدث عن دورك القادم أو مشروعك.' : 'Let’s build something sharp.'}
             </h2>
-            <p className="mb-10 max-w-[460px] text-[16px] leading-relaxed" style={{ color: 'var(--muted)' }}>
+            <p className="mb-8 max-w-[460px] text-[16px] leading-relaxed" style={{ color: 'var(--muted)' }}>
               {isAr
-                ? 'متاح للتحدث حول فرص التوظيف مع الشركات أو بناء وتطوير موقعك القادم. تواصل مباشرة عبر البريد أو واتساب.'
-                : 'Open to full-time engineering roles and select WordPress, WooCommerce, and frontend builds. Reach out directly.'}
+                ? 'سواء كنت تمثل شركة تقنية أو وكالة أو مشروعاً خاصاً — اختر المسار المناسب أو تواصل مباشرة.'
+                : 'Hiring for a Frontend / WordPress engineer or launching a commercial build? Pick a track or reach out directly.'}
             </p>
 
-            {/* Clean Direct Channels List */}
+            {/* Timezone Overlap Note for Remote Companies */}
+            <div
+              className="mb-8 flex items-center gap-2.5 text-[13.5px]"
+              style={{ color: 'var(--muted)' }}
+            >
+              <Globe2 className="h-4 w-4 shrink-0" style={{ color: 'var(--ink)' }} />
+              <span>
+                {isAr
+                  ? 'توقيت القاهرة (UTC+2) — تداخل مباشر مع فرق الخليج وأوروبا وبريطانيا وشرق أمريكا'
+                  : 'Cairo (UTC+2) — Full daily overlap with Gulf, EU, UK & US East teams'}
+              </span>
+            </div>
+
             <div className="divide-y border-t" style={{ borderColor: 'var(--line)' }}>
-              <div
-                className="flex flex-wrap items-center justify-between gap-3 py-4"
-                style={{ borderColor: 'var(--line)' }}
-              >
+              <div className="flex flex-wrap items-center justify-between gap-3 py-4" style={{ borderColor: 'var(--line)' }}>
                 <a
                   href={`mailto:${SITE.email}`}
                   dir="ltr"
@@ -122,7 +141,16 @@ export function ContactSection({ locale }: { locale: Locale }) {
                 </span>
               </a>
 
-              <div className="flex flex-wrap gap-6 py-4 text-[14px] font-medium" style={{ color: 'var(--muted)' }}>
+              <div className="flex flex-wrap items-center gap-6 py-4 text-[14px] font-medium" style={{ color: 'var(--muted)' }}>
+                <button
+                  type="button"
+                  onClick={openResume}
+                  className="inline-flex cursor-pointer items-center gap-1.5 font-semibold transition-opacity hover:opacity-70"
+                  style={{ color: 'var(--ink)' }}
+                >
+                  <FileText className="h-3.5 w-3.5" />
+                  <span>{isAr ? 'السيرة الذاتية (PDF)' : 'Resume (PDF)'}</span>
+                </button>
                 <a
                   href="https://www.linkedin.com/in/ahmed-hamdy-b1620a392"
                   target="_blank"
@@ -145,20 +173,20 @@ export function ContactSection({ locale }: { locale: Locale }) {
             </div>
           </FadeUp>
 
-          {/* Right: Clean Airy Hairline Form (Zero Heavy Box) */}
+          {/* Right: Dual-Track Concierge (Company Role vs Client Build) */}
           <FadeUp delay={0.08} className="lg:pt-10">
-            <div className="mb-8 flex gap-6 border-b" style={{ borderColor: 'var(--line)' }}>
+            <div className="mb-6 flex gap-8 border-b" style={{ borderColor: 'var(--line)' }}>
               {[
-                { key: 'project' as const, label: isAr ? 'مشروع جديد' : 'New project' },
-                { key: 'role' as const, label: isAr ? 'فرصة توظيف' : 'Hiring / Role' },
+                { key: 'role' as const, label: isAr ? 'فرصة توظيف / شركة' : 'Hiring / Company Role' },
+                { key: 'project' as const, label: isAr ? 'مشروع جديد' : 'Client Project' },
               ].map((t) => {
-                const active = intent === t.key;
+                const active = mode === t.key;
                 return (
                   <button
                     key={t.key}
                     type="button"
-                    onClick={() => setIntent(t.key)}
-                    className="cursor-pointer border-b-2 pb-3 text-[14.5px] font-semibold transition-colors"
+                    onClick={() => switchMode(t.key)}
+                    className="cursor-pointer border-b-2 pb-3 text-[15px] font-semibold transition-colors"
                     style={{
                       borderColor: active ? 'var(--ink)' : 'transparent',
                       color: active ? 'var(--ink)' : 'var(--muted)',
@@ -170,43 +198,75 @@ export function ContactSection({ locale }: { locale: Locale }) {
               })}
             </div>
 
+            {/* Quiet Inline Scope Selector */}
+            <div className="mb-7 flex flex-wrap gap-5 text-[13.5px]">
+              {activeChoices.map((c) => {
+                const active = subChoice === c;
+                return (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() => setSubChoice(c)}
+                    className="cursor-pointer font-medium transition-colors"
+                    style={{
+                      color: active ? 'var(--ink)' : 'var(--muted-2)',
+                      textDecoration: active ? 'underline' : 'none',
+                      textUnderlineOffset: '6px',
+                    }}
+                  >
+                    {c}
+                  </button>
+                );
+              })}
+            </div>
+
             <div className="space-y-6">
-              <div>
-                <input
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder={isAr ? 'الاسم أو الشركة' : 'Your name or company'}
-                  className="w-full border-b bg-transparent py-3 text-[15.5px] outline-none transition-colors focus:border-[var(--ink)]"
-                  style={{ borderColor: 'var(--line-strong)', color: 'var(--ink)' }}
-                />
-              </div>
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder={
+                  mode === 'role'
+                    ? isAr
+                      ? 'الاسم واسم الشركة'
+                      : 'Your name & company'
+                    : isAr
+                      ? 'الاسم أو رابط الموقع الحالي'
+                      : 'Your name or current website URL'
+                }
+                className="w-full border-b bg-transparent py-3 text-[15.5px] outline-none transition-colors focus:border-[var(--ink)]"
+                style={{ borderColor: 'var(--line-strong)', color: 'var(--ink)' }}
+              />
 
-              <div>
-                <textarea
-                  rows={3}
-                  value={note}
-                  onChange={(e) => setNote(e.target.value)}
-                  placeholder={
-                    isAr
-                      ? 'اكتب تفاصيل مختصرة عن المشروع أو الوظيفة...'
-                      : 'Tell me briefly about your project, timeline, or role...'
-                  }
-                  className="w-full resize-none border-b bg-transparent py-3 text-[15.5px] outline-none transition-colors focus:border-[var(--ink)]"
-                  style={{ borderColor: 'var(--line-strong)', color: 'var(--ink)' }}
-                />
-              </div>
+              <textarea
+                rows={3}
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                placeholder={
+                  mode === 'role'
+                    ? isAr
+                      ? 'نبذة عن الدور الوظيفي أو الفريق أو موعد المقابلة...'
+                      : 'Share role details, tech stack, or interview availability...'
+                    : isAr
+                      ? 'اكتب تفاصيل مختصرة عن المشروع والهدف المطلوب...'
+                      : 'Tell me briefly about your goals, scope, or timeline...'
+                }
+                className="w-full resize-none border-b bg-transparent py-3 text-[15.5px] outline-none transition-colors focus:border-[var(--ink)]"
+                style={{ borderColor: 'var(--line-strong)', color: 'var(--ink)' }}
+              />
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <button
-                  type="button"
-                  onClick={openWhatsApp}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full px-6 py-3 text-[14px] font-semibold transition-opacity hover:opacity-85"
-                  style={{ backgroundColor: 'var(--ink)', color: 'var(--bg)' }}
-                >
-                  <span>{isAr ? 'إرسال عبر واتساب' : 'Send via WhatsApp'}</span>
-                  <Arrow className="h-4 w-4" />
-                </button>
+              <div className="flex flex-wrap items-center gap-5 pt-2">
+                <Magnetic>
+                  <button
+                    type="button"
+                    onClick={openWhatsApp}
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full px-6 py-3 text-[14px] font-semibold transition-opacity hover:opacity-85"
+                    style={{ backgroundColor: 'var(--ink)', color: 'var(--bg)' }}
+                  >
+                    <span>{isAr ? 'إرسال عبر واتساب' : 'Send via WhatsApp'}</span>
+                    <Arrow className="h-4 w-4" />
+                  </button>
+                </Magnetic>
 
                 <button
                   type="button"

@@ -1,131 +1,238 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Play } from 'lucide-react';
 import type { Locale } from '@/data/site';
-import { FadeUp } from './MotionPrimitives';
+import { EASE_OUT, FadeUp } from './MotionPrimitives';
 
-const PILLARS = {
+const LENSES = {
   en: [
     {
+      id: 'frontend',
       num: '01',
-      title: 'WordPress Architecture & Portals',
-      desc: 'Bespoke company websites, real estate directories, and editorial platforms engineered with clean ACF Pro data models so teams manage content safely without breaking layouts.',
-      stack: 'WordPress Core · ACF Pro · Custom Post Types · Elementor Pro · Bilingual EN/AR RTL',
-      proofLabel: 'See in production: Aurelia Estates',
-      proofHref: '/project/aurelia-estates-luxury-uae-real-estate-curated-residences-portal/',
+      tab: 'Modern Frontend',
+      headline: 'Interface systems engineered for clarity, motion, and maintainability.',
+      desc: 'Translating Figma systems into production React, Next.js, and TypeScript applications with disciplined component architecture, fluid responsiveness, and native bilingual RTL/LTR parity.',
+      deliverables: [
+        'Component systems in React, Next.js & TypeScript',
+        'Fluid responsive layouts across desktop, tablet & mobile',
+        'Accessible semantic markup & smooth Framer Motion choreography',
+        'Performance-first asset pipelines & technical SEO',
+      ],
+      stack: 'React · Next.js · TypeScript · Tailwind CSS · Framer Motion · Figma to Code',
+      sandboxId: 'one-shop',
+      caseHref: '/blog/figma-to-pixel-perfect-code/',
+      caseLabel: 'Read frontend architecture note',
     },
     {
+      id: 'commerce',
       num: '02',
-      title: 'High-Converting WooCommerce Stores',
-      desc: 'Sub-second online storefronts designed for mobile shoppers — pairing instant AJAX side-carts and fast filtering with reliable payment and shipping integrations.',
-      stack: 'WooCommerce · AJAX Side-Cart · Express Checkout · Payment Gateways · Order Tracking',
-      proofLabel: 'See in production: One-Shop (99/100)',
-      proofHref: '/project/one-shop-omnichannel-woocommerce-fashion-tech-fragrance-store/',
+      tab: 'WooCommerce Systems',
+      headline: 'High-velocity storefronts built for mobile buyers, not heavy templates.',
+      desc: 'Custom WooCommerce engineering that strips away plugin bloat — delivering instant AJAX side-carts, rapid multi-level filtering, payment/shipping integrations, and clean admin control.',
+      deliverables: [
+        'Instant zero-reload AJAX side-cart & express checkout UX',
+        'Structured multi-category product catalogs & live filters',
+        'Payment gateways, shipping zones & live order tracking',
+        'Zero-bloat asset dequeuing for instant mobile browsing',
+      ],
+      stack: 'WooCommerce · Custom PHP/JS · AJAX Cart · Payment APIs · Core Web Vitals',
+      sandboxId: 'one-shop',
+      caseHref: '/project/one-shop-omnichannel-woocommerce-fashion-tech-fragrance-store/',
+      caseLabel: 'Inspect One-Shop case study',
     },
     {
+      id: 'wordpress',
       num: '03',
-      title: 'Modern Frontend & Core Web Vitals',
-      desc: 'Translating Figma systems into responsive React, Next.js, or WordPress interfaces while resolving performance bottlenecks to reach 95–99/100 on Google PageSpeed.',
-      stack: 'React · Next.js · TypeScript · Tailwind CSS · Core Web Vitals · Technical SEO & Schema',
-      proofLabel: 'Read performance playbook',
-      proofHref: '/blog/mastering-core-web-vitals/',
+      tab: 'WordPress Architecture',
+      headline: 'Structured CMS builds teams can edit confidently for years.',
+      desc: 'Custom WordPress portals, real estate platforms, and company websites architected with clean ACF Pro data schemas and Custom Post Types — eliminating fragile page-builder spaghetti.',
+      deliverables: [
+        'Structured ACF Pro fields & Custom Post Type architectures',
+        'Interactive tools like multi-currency switchers & ROI calculators',
+        'Clean Schema.org JSON-LD & technical search foundations',
+        '100% ownership handover with recorded admin documentation',
+      ],
+      stack: 'WordPress Core · ACF Pro · CPT · Elementor Pro · Multi-Currency · EN/AR RTL',
+      sandboxId: 'aurelia-estates',
+      caseHref: '/project/aurelia-estates-luxury-uae-real-estate-curated-residences-portal/',
+      caseLabel: 'Inspect Aurelia Estates case study',
     },
   ],
   ar: [
     {
+      id: 'frontend',
       num: '01',
-      title: 'هندسة مواقع ومنصات ووردبريس',
-      desc: 'مواقع شركات ومنصات عقارية وأعمال مبنية بهيكلة ACF Pro منظمة تمنح فريقك تحكماً آمناً وسهلاً في تعديل المحتوى دون التأثير على التصميم أو السرعة.',
-      stack: 'WordPress Core · ACF Pro · Custom Post Types · Elementor Pro · ثنائي اللغة EN/AR RTL',
-      proofLabel: 'شاهد مثالاً حياً: أوريليا إستيتس',
-      proofHref: '/ar/project/aurelia-estates-ar/',
+      tab: 'الواجهات الحديثة',
+      headline: 'أنظمة واجهات مصممة للوضوح وسلاسة الحركة وسهولة الصيانة.',
+      desc: 'تحويل تصميمات Figma إلى تطبيقات React و Next.js و TypeScript إنتاجية بهندسة مكونات منظمة، تجاوب دقيق، ودعم أصيل للغتين العربية والإنجليزية.',
+      deliverables: [
+        'هندسة مكونات قابلة للتوسع بـ React و Next.js و TypeScript',
+        'تجاوب دقيق على الكمبيوتر والتابلت والجوال دون تكسّر',
+        'حركة ناعمة ومدروسة بـ Framer Motion وبنية وصول سليمة',
+        'تحسين مسارات الأصول والصور والسيو التقني من السطر الأول',
+      ],
+      stack: 'React · Next.js · TypeScript · Tailwind CSS · Framer Motion · Figma to Code',
+      sandboxId: 'one-shop',
+      caseHref: '/ar/blog/figma-to-pixel-perfect-code-ar/',
+      caseLabel: 'اقرأ دليل هندسة الواجهات',
     },
     {
+      id: 'commerce',
       num: '02',
-      title: 'متاجر ووكومرس عالية التحويل',
-      desc: 'متاجر إلكترونية سريعة مصممة لمتسوقي الجوال — تجمع بين السلة الجانبية الفورية AJAX والفلترة السريعة مع ربط سلس لبوابات الدفع والشحن.',
-      stack: 'WooCommerce · سلة جانبية AJAX · دفع مبسّط · بوابات الدفع والشحن · تتبع الطلبات',
-      proofLabel: 'شاهد مثالاً حياً: متجر ون شوب (99/100)',
-      proofHref: '/ar/project/one-shop-ar/',
+      tab: 'أنظمة ووكومرس',
+      headline: 'متاجر إلكترونية سريعة مبنية لمتسوقي الجوال بدون ثقل القوالب.',
+      desc: 'هندسة ووكومرس مخصصة تزيل تضخم الإضافات — سلة جانبية فورية بدون إعادة تحميل، فلاتر سريعة، ربط بوابات الدفع والشحن، وتحكم إداري بسيط.',
+      deliverables: [
+        'سلة جانبية فورية AJAX وخطوات دفع مبسّطة للجوال',
+        'كتالوجات متعددة المستويات وفلاتر بحث فورية',
+        'ربط بوابات الدفع ومناطق الشحن وتتبع الطلبات',
+        'إزالة السكربتات الزائدة لتحقيق استجابة لحظية',
+      ],
+      stack: 'WooCommerce · Custom PHP/JS · AJAX Cart · Payment APIs · Core Web Vitals',
+      sandboxId: 'one-shop',
+      caseHref: '/ar/project/one-shop-ar/',
+      caseLabel: 'استعرض دراسة حالة ون شوب',
     },
     {
+      id: 'wordpress',
       num: '03',
-      title: 'الواجهات الحديثة ومعايير الأداء',
-      desc: 'تحويل تصميمات Figma إلى واجهات React و Next.js أو ووردبريس متجاوبة بدقة، ومعالجة مشاكل السرعة للوصول إلى تقييم 95–99 على Google PageSpeed.',
-      stack: 'React · Next.js · TypeScript · Tailwind CSS · Core Web Vitals · السيو التقني',
-      proofLabel: 'اقرأ دليل تحسين السرعة',
-      proofHref: '/ar/blog/mastering-core-web-vitals-ar/',
+      tab: 'هندسة ووردبريس',
+      headline: 'منصات ومواقع منظمة يديرها فريقك بثقة لسنوات.',
+      desc: 'مواقع شركات ومنصات عقارية مبنية بهيكلة ACF Pro وأنواع محتوى مخصصة لتعديل أي محتوى بأمان تام دون التأثير على التصميم أو الأداء.',
+      deliverables: [
+        'هيكلة حقول ACF Pro وأنواع المحتوى المخصصة CPT',
+        'أدوات تفاعلية مثل محول العملات وحاسبات التمويل والعائد',
+        'بنية Schema.org نظيفة وأساسيات سيو تقني متينة',
+        'تسليم ملكية كاملة مع توثيق وفيديو شرح للوحة التحكم',
+      ],
+      stack: 'WordPress Core · ACF Pro · CPT · Elementor Pro · محول عملات · EN/AR RTL',
+      sandboxId: 'aurelia-estates',
+      caseHref: '/ar/project/aurelia-estates-ar/',
+      caseLabel: 'استعرض دراسة حالة أوريليا إستيتس',
     },
   ],
 } as const;
 
 export function ExpertiseSection({ locale }: { locale: Locale }) {
   const isAr = locale === 'ar';
-  const rows = PILLARS[locale];
+  const Arrow = isAr ? ArrowLeft : ArrowRight;
+  const items = LENSES[locale];
+  const [activeId, setActiveId] = useState<string>(items[0].id);
+  const current = items.find((i) => i.id === activeId) ?? items[0];
+
+  const launchSandbox = (id: string) => {
+    window.dispatchEvent(new CustomEvent('ah:open-sandbox', { detail: { id } }));
+  };
 
   return (
     <section id="expertise" className="obsidian-grid relative bg-[#0b0b0d] py-24 text-[#f5f5f3] md:py-32">
       <div className="mx-auto w-full max-w-[1200px] px-6">
-        <div className="grid gap-14 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
-          <FadeUp className="lg:sticky lg:top-28 lg:self-start">
+        <FadeUp className="mb-12 flex flex-wrap items-end justify-between gap-6">
+          <div>
             <span className="mb-3 block font-mono text-[12px] uppercase tracking-widest text-zinc-400">
-              {isAr ? '02 / الخبرات الهندسية' : '02 / Expertise'}
+              {isAr ? '02 / عدسة الهندسة والتخصص' : '02 / Architecture Lens'}
             </span>
-            <h2 className="font-display mb-5 text-[30px] font-bold leading-[1.12] tracking-tight text-white sm:text-[42px]">
+            <h2 className="font-display max-w-[680px] text-[30px] font-bold leading-[1.1] tracking-tight text-white sm:text-[44px]">
               {isAr
-                ? 'دقة هندسية من أول خط تصميم حتى الإطلاق.'
-                : 'Engineering precision from Figma to production.'}
+                ? 'استكشف كيف أبني كل طبقة من المنتج.'
+                : 'Inspect how each layer is engineered.'}
             </h2>
-            <p className="max-w-[380px] text-[15.5px] leading-relaxed text-zinc-400">
-              {isAr
-                ? 'أعمل بنفس الانضباط داخل فرق الشركات التقنية أو في قيادة مشاريع العملاء المستقلة — كود نظيف، سرعة حقيقية، وتسليم موثق.'
-                : 'Built to work seamlessly inside product engineering teams or lead commercial launches end-to-end — clean code, real speed, zero bloat.'}
-            </p>
-          </FadeUp>
-
-          <div className="divide-y divide-white/10 border-t border-white/10">
-            {rows.map((row, idx) => (
-              <FadeUp key={row.num} delay={idx * 0.06} className="py-8 md:py-10">
-                <div className="grid gap-3 sm:grid-cols-[48px_1fr]">
-                  <span className="font-mono text-[13px] text-zinc-500">{row.num}</span>
-                  <div>
-                    <h3 className="font-display mb-3 text-[22px] font-bold tracking-tight text-white">
-                      {row.title}
-                    </h3>
-                    <p className="mb-4 max-w-[600px] text-[15px] leading-[1.75] text-zinc-400">
-                      {row.desc}
-                    </p>
-                    <p className="mb-4 font-mono text-[12.5px] leading-relaxed text-zinc-500">
-                      {row.stack}
-                    </p>
-                    <Link
-                      href={row.proofHref}
-                      className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-zinc-200 transition-colors hover:text-white"
-                    >
-                      <span>{row.proofLabel}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
-                </div>
-              </FadeUp>
-            ))}
           </div>
+
+          <Link
+            href={isAr ? '/ar/blog-ar/' : '/blog/'}
+            className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-zinc-300 transition-colors hover:text-white"
+          >
+            <span>{isAr ? 'المقالات التقنية' : 'Technical writing'}</span>
+            <Arrow className="h-4 w-4" />
+          </Link>
+        </FadeUp>
+
+        {/* Interactive Discipline Selector Tabs */}
+        <div className="mb-12 flex flex-wrap gap-8 border-b border-white/12" role="tablist">
+          {items.map((item) => {
+            const active = item.id === current.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveId(item.id)}
+                className="relative flex cursor-pointer items-baseline gap-2.5 pb-4 text-start transition-colors"
+                style={{ color: active ? '#ffffff' : '#71717a' }}
+              >
+                <span className="font-mono text-[12px] opacity-70">{item.num}</span>
+                <span className="font-display text-[17px] font-bold sm:text-[19px]">{item.tab}</span>
+                {active && (
+                  <motion.span
+                    layoutId="expertiseActiveLine"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    className="absolute inset-x-0 bottom-[-1px] h-[2px] bg-white"
+                  />
+                )}
+              </button>
+            );
+          })}
         </div>
 
-        <FadeUp className="mt-16 grid grid-cols-2 gap-6 border-t border-white/10 pt-10 md:grid-cols-4">
-          {[
-            { k: '99/100', v: isAr ? 'أداء Lighthouse موثق' : 'Verified Lighthouse Speed' },
-            { k: '0.00', v: isAr ? 'ثبات بصري بدون قفز CLS' : 'Cumulative Layout Shift' },
-            { k: '100%', v: isAr ? 'ملكية كاملة وفيديو شرح' : 'Ownership & Video Handover' },
-            { k: isAr ? '14 يوماً' : '14 Days', v: isAr ? 'دعم تقني بعد الإطلاق' : 'Post-Launch Support' },
-          ].map((stat) => (
-            <div key={stat.k}>
-              <div className="font-mono text-[24px] font-semibold text-white">{stat.k}</div>
-              <div className="mt-1 text-[13px] text-zinc-400">{stat.v}</div>
+        {/* Smooth Animated Discipline Detail Panel */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={current.id}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.28, ease: EASE_OUT }}
+            className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16"
+          >
+            <div>
+              <h3 className="font-display mb-4 text-[24px] font-bold leading-snug tracking-tight text-white sm:text-[30px]">
+                {current.headline}
+              </h3>
+              <p className="mb-7 max-w-[580px] text-[15.5px] leading-[1.8] text-zinc-400">
+                {current.desc}
+              </p>
+              <p className="mb-8 font-mono text-[12.5px] leading-relaxed text-zinc-500">
+                {current.stack}
+              </p>
+              <div className="flex flex-wrap items-center gap-6 text-[14px] font-semibold">
+                <button
+                  type="button"
+                  onClick={() => launchSandbox(current.sandboxId)}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-5 py-2.5 text-black transition-opacity hover:opacity-85"
+                >
+                  <Play className="h-3.5 w-3.5 fill-current" />
+                  <span>{isAr ? 'جرّب مثالاً حياً' : 'Launch live example'}</span>
+                </button>
+                <Link
+                  href={current.caseHref}
+                  className="inline-flex items-center gap-1 text-zinc-300 transition-colors hover:text-white"
+                >
+                  <span>{current.caseLabel}</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </div>
             </div>
-          ))}
-        </FadeUp>
+
+            <div className="border-t border-white/10 pt-6 lg:border-s lg:border-t-0 lg:ps-10 lg:pt-0">
+              <div className="mb-4 font-mono text-[11.5px] uppercase tracking-widest text-zinc-500">
+                {isAr ? 'معايير التسليم الفعلية' : 'Production Deliverables'}
+              </div>
+              <ul className="divide-y divide-white/10">
+                {current.deliverables.map((d, idx) => (
+                  <li key={d} className="flex items-start gap-3 py-4 text-[15px] text-zinc-200">
+                    <span className="font-mono text-[12px] text-zinc-500 pt-0.5">0{idx + 1}</span>
+                    <span>{d}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );

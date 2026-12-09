@@ -3,8 +3,9 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { Grid3X3, Menu, Moon, Sun, X } from 'lucide-react';
 import type { Locale } from '@/data/site';
+import { BlueprintOverlay } from './DesignCraftLayer';
 import { ResumeModal } from './ResumeModal';
 
 interface NavbarProps {
@@ -18,6 +19,7 @@ export function Navbar({ locale, switchHref, isHome = false }: NavbarProps) {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [menuOpen, setMenuOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
+  const [blueprint, setBlueprint] = useState(false);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.001 });
@@ -104,7 +106,23 @@ export function Navbar({ locale, switchHref, isHome = false }: NavbarProps) {
             </button>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
+            {/* Architectural Blueprint X-Ray Mode Toggle */}
+            <button
+              type="button"
+              onClick={() => setBlueprint((v) => !v)}
+              title={isAr ? 'معاينة الشبكة الهندسية (Blueprint)' : 'Toggle Architectural Blueprint Grid'}
+              aria-label={isAr ? 'معاينة الشبكة الهندسية' : 'Toggle architectural blueprint grid'}
+              aria-pressed={blueprint}
+              className="hidden h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-[var(--bg-subtle)] sm:inline-flex"
+              style={{
+                color: blueprint ? 'var(--accent)' : 'var(--muted)',
+                backgroundColor: blueprint ? 'rgba(37, 99, 235, 0.12)' : 'transparent',
+              }}
+            >
+              <Grid3X3 className="h-4 w-4" />
+            </button>
+
             <button
               type="button"
               onClick={toggleTheme}
@@ -118,7 +136,7 @@ export function Navbar({ locale, switchHref, isHome = false }: NavbarProps) {
             <Link
               href={switchHref}
               hrefLang={isAr ? 'en' : 'ar'}
-              className="text-[13px] font-semibold transition-colors hover:text-[var(--ink)]"
+              className="px-1.5 text-[13px] font-semibold transition-colors hover:text-[var(--ink)]"
               style={{ color: 'var(--muted)' }}
             >
               {isAr ? 'EN' : 'عربي'}
@@ -186,6 +204,7 @@ export function Navbar({ locale, switchHref, isHome = false }: NavbarProps) {
         </AnimatePresence>
       </header>
 
+      <BlueprintOverlay active={blueprint} />
       <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} locale={locale} />
     </>
   );

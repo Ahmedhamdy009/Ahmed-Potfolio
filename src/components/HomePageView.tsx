@@ -1,6 +1,5 @@
 import type { Locale } from '@/data/site';
 import { ContactSection } from './ContactSection';
-import { EditorialWritingSection } from './EditorialWritingSection';
 import { ExpertiseSection } from './ExpertiseSection';
 import { HeroSection } from './HeroSection';
 import { PageShell } from './PageShell';
@@ -12,7 +11,6 @@ export function HomePageView({ locale }: { locale: Locale }) {
       <HeroSection locale={locale} />
       <PortfolioSection locale={locale} />
       <ExpertiseSection locale={locale} />
-      <EditorialWritingSection locale={locale} />
       <ContactSection locale={locale} />
     </PageShell>
   );
