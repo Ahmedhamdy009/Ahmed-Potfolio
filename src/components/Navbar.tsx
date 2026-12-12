@@ -40,8 +40,15 @@ export function Navbar({ locale, switchHref, isHome = false }: NavbarProps) {
 
   useEffect(() => {
     const openHandler = () => setResumeOpen(true);
+    const escHandler = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
     window.addEventListener('ah:open-resume', openHandler);
-    return () => window.removeEventListener('ah:open-resume', openHandler);
+    window.addEventListener('keydown', escHandler);
+    return () => {
+      window.removeEventListener('ah:open-resume', openHandler);
+      window.removeEventListener('keydown', escHandler);
+    };
   }, []);
 
   useEffect(() => {

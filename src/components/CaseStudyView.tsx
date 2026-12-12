@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { getProjectPath, PROJECTS, type Project } from '@/data/projects';
-import type { Locale } from '@/data/site';
+import { SITE, type Locale } from '@/data/site';
 import { CaseStudyGallery } from './CaseStudyClient';
 import { PageShell } from './PageShell';
 
@@ -16,10 +16,28 @@ export function CaseStudyView({ project, locale }: { project: Project; locale: L
   const switchHref = getProjectPath(project, isAr ? 'en' : 'ar');
   const homeHref = isAr ? '/ar/' : '/';
   const workHref = isAr ? '/ar/projects-ar/' : '/project/';
-  const contactHref = isAr ? '/ar/#contact' : '/#contact';
+  const contactHref = isAr
+    ? `/ar/?ref=${encodeURIComponent(project.id)}#contact`
+    : `/?ref=${encodeURIComponent(project.id)}#contact`;
+
+  const creativeWorkLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: copy.title,
+    description: copy.summary,
+    image: `${SITE.url}${project.cover}`,
+    url: `${SITE.url}${getProjectPath(project, locale)}`,
+    author: { '@type': 'Person', name: 'Ahmed Hamdy', url: SITE.url },
+    keywords: project.stack.join(', '),
+    inLanguage: locale,
+  };
 
   return (
     <PageShell locale={locale} switchHref={switchHref}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(creativeWorkLd) }}
+      />
       <section className="pb-10 pt-14 md:pt-20">
         <div className="mx-auto w-full max-w-[1200px] px-6">
           <div className="mb-6 flex items-center gap-2 text-[13px] font-medium" style={{ color: 'var(--muted)' }}>

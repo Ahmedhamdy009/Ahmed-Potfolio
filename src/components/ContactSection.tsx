@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, FileText, Globe2 } from 'lucide-react';
+import { PROJECTS } from '@/data/projects';
 import { SITE, type Locale } from '@/data/site';
 import { Magnetic } from './DesignCraftLayer';
 import { FadeUp } from './MotionPrimitives';
@@ -16,6 +17,22 @@ export function ContactSection({ locale }: { locale: Locale }) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const refId = params.get('ref');
+      if (refId) {
+        const matched = PROJECTS.find((p) => p.id === refId);
+        const friendly = matched ? matched[locale].shortName : refId;
+        setMode('project');
+        setSubChoice(isAr ? 'موقع شركة مخصص' : 'Custom Website');
+        setNote(
+          isAr
+            ? `أرغب في بناء مشروع بمستوى أو مشابه لـ: ${friendly}`
+            : `Interested in a build similar to: ${friendly}`,
+        );
+      }
+    } catch {}
+
     const handler = (e: Event) => {
       const detail = (e as CustomEvent<{ mode?: 'role' | 'project'; note?: string }>).detail;
       if (detail?.mode === 'project') {
@@ -29,7 +46,7 @@ export function ContactSection({ locale }: { locale: Locale }) {
     };
     window.addEventListener('ah:pick-intent', handler);
     return () => window.removeEventListener('ah:pick-intent', handler);
-  }, [isAr]);
+  }, [isAr, locale]);
 
   const roleChoices = isAr
     ? ['دوام كامل عن بُعد', 'عقد وكالة / شركة', 'مقابلة تقنية']

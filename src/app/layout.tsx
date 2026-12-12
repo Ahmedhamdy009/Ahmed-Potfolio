@@ -67,6 +67,38 @@ const THEME_INIT_SCRIPT = `
 })();
 `;
 
+const STRUCTURED_DATA = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      name: 'Ahmed Hamdy',
+      alternateName: 'أحمد حمدي',
+      url: SITE.url,
+      image: `${SITE.url}${SITE.portrait}`,
+      email: SITE.email,
+      jobTitle: 'WordPress & Frontend Engineer',
+      knowsAbout: [
+        'WordPress',
+        'WooCommerce',
+        'React',
+        'Next.js',
+        'TypeScript',
+        'Tailwind CSS',
+        'Core Web Vitals',
+        'Technical SEO',
+      ],
+      sameAs: SITE.socials.map((s) => s.href),
+    },
+    {
+      '@type': 'WebSite',
+      name: 'Ahmed Hamdy Portfolio',
+      url: SITE.url,
+      inLanguage: ['en', 'ar'],
+    },
+  ],
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
@@ -78,6 +110,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
+        />
       </head>
       <body className="antialiased">{children}</body>
     </html>
