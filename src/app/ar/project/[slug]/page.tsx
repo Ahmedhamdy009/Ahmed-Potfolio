@@ -15,6 +15,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${project.ar.title} — أحمد حمدي`,
     description: project.ar.summary,
+    openGraph: {
+      title: `${project.ar.title} — أحمد حمدي`,
+      description: project.ar.summary,
+      images: [{ url: project.cover }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${project.ar.title} — أحمد حمدي`,
+      description: project.ar.summary,
+      images: [project.cover],
+    },
     alternates: {
       canonical: `${SITE.url}/ar/project/${project.arSlug}/`,
       languages: {

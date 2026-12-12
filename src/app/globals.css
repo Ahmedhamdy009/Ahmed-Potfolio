@@ -136,26 +136,46 @@ html[dir="rtl"] .article-prose h2 { letter-spacing: 0; }
   font-weight: 500;
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
 @media print {
-  body * {
-    visibility: hidden;
-  }
-  #printable-resume,
-  #printable-resume * {
-    visibility: visible;
-  }
-  #printable-resume {
-    position: fixed;
-    inset: 0;
-    background: #ffffff !important;
-    color: #0b0b0d !important;
-    padding: 32px !important;
-    border: 0 !important;
-    box-shadow: none !important;
-    max-height: none !important;
-    overflow: visible !important;
-  }
+  header,
+  main,
+  footer,
   .no-print {
     display: none !important;
+  }
+  .print-modal-root {
+    position: static !important;
+    display: block !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+  }
+  #printable-resume {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0b0b0d !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
   }
 }

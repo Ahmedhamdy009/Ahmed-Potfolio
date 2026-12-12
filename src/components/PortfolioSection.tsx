@@ -305,10 +305,16 @@ export function PortfolioSection({
                       })}
                     </div>
 
-                    <div
+                    <button
+                      type="button"
                       onClick={() => setSandboxProject(hoveredRow ?? indexThree[0])}
                       data-cursor-label={isAr ? 'تجربة حية ↗' : 'Launch Sandbox'}
-                      className="hidden aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-xl lg:block"
+                      aria-label={
+                        isAr
+                          ? `معاينة ${(hoveredRow ?? indexThree[0])[locale].shortName}`
+                          : `Inspect ${(hoveredRow ?? indexThree[0])[locale].shortName}`
+                      }
+                      className="hidden aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-xl border-0 p-0 text-start lg:block"
                       style={{ backgroundColor: 'var(--bg-subtle)' }}
                     >
                       <AnimatePresence mode="wait">
@@ -323,7 +329,7 @@ export function PortfolioSection({
                           className="h-full w-full object-cover"
                         />
                       </AnimatePresence>
-                    </div>
+                    </button>
                   </div>
                 </FadeUp>
               </>

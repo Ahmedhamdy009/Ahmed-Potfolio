@@ -43,7 +43,7 @@ export function ResumeModal({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={onClose}
-          className="fixed inset-0 z-[120] grid place-items-center bg-black/70 p-4 backdrop-blur-sm"
+          className="print-modal-root fixed inset-0 z-[120] grid place-items-center bg-black/70 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-label={isAr ? 'السيرة الذاتية — أحمد حمدي' : 'Resume — Ahmed Hamdy'}
