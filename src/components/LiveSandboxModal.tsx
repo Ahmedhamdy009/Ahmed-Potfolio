@@ -55,6 +55,12 @@ export function LiveSandboxModal({
   }, [project, viewMode, iframeReady]);
 
   const totalScreens = project?.gallery.length ?? 0;
+  const projectIdx = project ? PROJECTS.findIndex((p) => p.id === project.id) : -1;
+  const stepProject = (delta: number) => {
+    if (projectIdx === -1) return;
+    const nextIdx = (projectIdx + delta + PROJECTS.length) % PROJECTS.length;
+    onSelectProject(PROJECTS[nextIdx]);
+  };
 
   useEffect(() => {
     if (!project) {
@@ -120,7 +126,29 @@ export function LiveSandboxModal({
           >
             {/* Studio Top Control Bar */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-6">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-1 rounded-full border border-white/12 bg-white/5 p-0.5">
+                  <button
+                    type="button"
+                    onClick={() => stepProject(-1)}
+                    aria-label={isAr ? 'المشروع السابق' : 'Previous project'}
+                    className="grid h-7 w-7 cursor-pointer place-items-center rounded-full text-zinc-300 transition-colors hover:bg-white hover:text-black"
+                  >
+                    {isAr ? <ChevronRight className="h-3.5 w-3.5" /> : <ChevronLeft className="h-3.5 w-3.5" />}
+                  </button>
+                  <span className="px-1.5 font-mono text-[11px] text-zinc-400">
+                    0{projectIdx + 1}/0{PROJECTS.length}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => stepProject(1)}
+                    aria-label={isAr ? 'المشروع التالي' : 'Next project'}
+                    className="grid h-7 w-7 cursor-pointer place-items-center rounded-full text-zinc-300 transition-colors hover:bg-white hover:text-black"
+                  >
+                    {isAr ? <ChevronLeft className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
+                  </button>
+                </div>
+
                 <select
                   value={project.id}
                   onChange={(e) => {

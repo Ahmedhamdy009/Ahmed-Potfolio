@@ -146,8 +146,16 @@ export function PortfolioSection({
       const found = PROJECTS.find((p) => p.id === id) ?? PROJECTS[0];
       setSandboxProject(found);
     };
+    const filterHandler = (e: Event) => {
+      const key = (e as CustomEvent<{ filter?: FilterKey }>).detail?.filter;
+      if (key) setFilter(key);
+    };
     window.addEventListener('ah:open-sandbox', handler);
-    return () => window.removeEventListener('ah:open-sandbox', handler);
+    window.addEventListener('ah:filter-work', filterHandler);
+    return () => {
+      window.removeEventListener('ah:open-sandbox', handler);
+      window.removeEventListener('ah:filter-work', filterHandler);
+    };
   }, []);
 
   const featuredFour = PROJECTS.slice(0, 4);

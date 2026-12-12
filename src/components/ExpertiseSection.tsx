@@ -127,6 +127,13 @@ export function ExpertiseSection({ locale }: { locale: Locale }) {
     window.dispatchEvent(new CustomEvent('ah:open-sandbox', { detail: { id } }));
   };
 
+  const filterWork = (lensId: string) => {
+    const key = lensId === 'commerce' ? 'woocommerce' : lensId === 'frontend' ? 'frontend' : 'wordpress';
+    window.dispatchEvent(new CustomEvent('ah:filter-work', { detail: { filter: key } }));
+    const el = document.getElementById('projects');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <section id="expertise" className="obsidian-grid relative bg-[#0b0b0d] py-24 text-[#f5f5f3] md:py-32">
       <div className="mx-auto w-full max-w-[1200px] px-6">
@@ -208,9 +215,16 @@ export function ExpertiseSection({ locale }: { locale: Locale }) {
                   <Play className="h-3.5 w-3.5 fill-current" />
                   <span>{isAr ? 'جرّب مثالاً حياً' : 'Launch live example'}</span>
                 </button>
+                <button
+                  type="button"
+                  onClick={() => filterWork(current.id)}
+                  className="inline-flex cursor-pointer items-center gap-1 text-zinc-300 transition-colors hover:text-white"
+                >
+                  <span>{isAr ? 'تصفية المشاريع المطابقة ↑' : 'Filter matching builds ↑'}</span>
+                </button>
                 <Link
                   href={current.caseHref}
-                  className="inline-flex items-center gap-1 text-zinc-300 transition-colors hover:text-white"
+                  className="inline-flex items-center gap-1 text-zinc-400 transition-colors hover:text-white"
                 >
                   <span>{current.caseLabel}</span>
                   <ArrowUpRight className="h-4 w-4" />

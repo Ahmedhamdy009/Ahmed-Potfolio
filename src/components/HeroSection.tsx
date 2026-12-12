@@ -126,18 +126,31 @@ export function HeroSection({ locale }: { locale: Locale }) {
           </h1>
         </motion.div>
 
+        {/* Swiss Architectural Draft Line */}
+        <motion.div
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 0.7, delay: 0.1, ease: EASE_OUT }}
+          style={{
+            backgroundColor: 'var(--line)',
+            transformOrigin: isAr ? '100% 50%' : '0% 50%',
+          }}
+          className="h-[1px] w-full"
+        />
+
         {/* Bottom Hairline Split — Zero Cards, Zero Repetitive Numbers */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.14, ease: EASE_OUT }}
-          className="grid items-start gap-12 border-t pt-8 lg:grid-cols-[1.15fr_0.85fr]"
-          style={{ borderColor: 'var(--line)' }}
+          transition={{ duration: 0.6, delay: 0.16, ease: EASE_OUT }}
+          className="grid items-start gap-12 pt-8 lg:grid-cols-[1.15fr_0.85fr]"
         >
           <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
             <img
               src={SITE.portrait}
               alt={isAr ? 'أحمد حمدي' : 'Ahmed Hamdy'}
+              decoding="async"
+              fetchPriority="high"
               className="h-14 w-14 shrink-0 rounded-full border object-cover"
               style={{ borderColor: 'var(--line-strong)' }}
             />
