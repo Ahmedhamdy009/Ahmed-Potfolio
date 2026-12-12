@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, FileText, Globe2 } from 'lucide-react';
 import { SITE, type Locale } from '@/data/site';
 import { Magnetic } from './DesignCraftLayer';
@@ -14,6 +14,22 @@ export function ContactSection({ locale }: { locale: Locale }) {
   const [name, setName] = useState('');
   const [note, setNote] = useState('');
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent<{ mode?: 'role' | 'project'; note?: string }>).detail;
+      if (detail?.mode === 'project') {
+        setMode('project');
+        setSubChoice(isAr ? 'موقع شركة مخصص' : 'Custom Website');
+      } else if (detail?.mode === 'role') {
+        setMode('role');
+        setSubChoice(isAr ? 'دوام كامل عن بُعد' : 'Full-Time Remote');
+      }
+      if (detail?.note) setNote(detail.note);
+    };
+    window.addEventListener('ah:pick-intent', handler);
+    return () => window.removeEventListener('ah:pick-intent', handler);
+  }, [isAr]);
 
   const roleChoices = isAr
     ? ['دوام كامل عن بُعد', 'عقد وكالة / شركة', 'مقابلة تقنية']

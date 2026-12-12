@@ -60,14 +60,14 @@ export function HeroSection({ locale }: { locale: Locale }) {
       ];
 
   return (
-    <section className="pb-20 pt-10 md:pb-28 md:pt-14">
+    <section className="pb-14 pt-8 md:pb-20 md:pt-12">
       <div className="mx-auto w-full max-w-[1200px] px-6">
         {/* Top Quiet Meta Bar */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: EASE_OUT }}
-          className="mb-14 flex flex-wrap items-center justify-between gap-4 border-b pb-4 text-[13px] font-medium md:mb-20"
+          className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b pb-4 text-[13px] font-medium md:mb-14"
           style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
         >
           <div className="inline-flex items-center gap-2.5">
@@ -97,20 +97,22 @@ export function HeroSection({ locale }: { locale: Locale }) {
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.05, ease: EASE_OUT }}
-          className="mb-14 max-w-[1080px] md:mb-20"
+          className="mb-11 max-w-[1080px] md:mb-14"
         >
           <h1
             className={`font-display font-bold ${
               isAr
-                ? 'text-[40px] leading-[1.16] sm:text-[58px] lg:text-[72px]'
-                : 'text-[44px] leading-[1.01] tracking-[-0.042em] sm:text-[66px] lg:text-[86px]'
+                ? 'text-[38px] leading-[1.18] sm:text-[56px] lg:text-[68px]'
+                : 'text-[44px] leading-[1.01] tracking-[-0.042em] sm:text-[66px] lg:text-[84px]'
             }`}
             style={{ color: 'var(--ink)' }}
           >
             {isAr ? (
               <>
                 أصمّم وأبني منتجات ويب{' '}
-                <span style={{ color: 'var(--muted)' }}>دقيقة الهندسة وسريعة الاستجابة.</span>
+                <span className="font-normal underline decoration-[var(--line-strong)] decoration-2 underline-offset-[10px]" style={{ color: 'var(--muted)' }}>
+                  دقيقة الهندسة وسريعة الاستجابة.
+                </span>
               </>
             ) : (
               <>
@@ -140,9 +142,9 @@ export function HeroSection({ locale }: { locale: Locale }) {
               style={{ borderColor: 'var(--line-strong)' }}
             />
             <div>
-              <p className="mb-6 max-w-[520px] text-[16px] leading-[1.72]" style={{ color: 'var(--muted)' }}>
+              <p className="mb-5 max-w-[520px] text-[15.8px] leading-[1.7]" style={{ color: 'var(--muted)' }}>
                 {isAr
-                  ? 'أحمد حمدي — مهندس ووردبريس وواجهات أمامية. أبني مواقع شركات، منصات عقارية، ومتاجر إلكترونية بمعايير فرق الهندسة وبساطة إدارة يومية.'
+                  ? 'أحمد حمدي — مطور ووردبريس وواجهات أمامية. أبني مواقع شركات، منصات عقارية، ومتاجر إلكترونية بمعايير فرق الهندسة وبساطة إدارة يومية.'
                   : 'Ahmed Hamdy — WordPress & Frontend Engineer. I partner with engineering teams and ambitious brands to ship clean, fast commercial websites and WooCommerce flagships.'}
               </p>
 

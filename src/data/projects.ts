@@ -26,6 +26,7 @@ export interface Project {
   stack: string[];
   year: string;
   liveUrl: string;
+  embeddable: boolean;
   cover: string;
   gallery: ProjectGalleryItem[];
   en: ProjectCopy;
@@ -41,6 +42,7 @@ export const PROJECTS: Project[] = [
     stack: ['WooCommerce', 'WordPress', 'AJAX Cart', 'Custom CSS/JS', 'Core Web Vitals'],
     year: '2026',
     liveUrl: 'https://ecommercer-site.wasmer.app/',
+    embeddable: true,
     cover: '/assets/images/one-shop-multi-device-cover.webp',
     gallery: [
       { labelEn: 'Overview', labelAr: 'نظرة عامة', src: '/assets/images/one-shop-multi-device-cover.webp' },
@@ -79,6 +81,7 @@ export const PROJECTS: Project[] = [
     stack: ['WordPress', 'ACF Pro', 'Multi-Currency JS', 'ROI Calculator', 'Custom Post Types'],
     year: '2026',
     liveUrl: 'https://real-estate2.wasmer.app/',
+    embeddable: false,
     cover: '/assets/images/aurelia-estates-multi-device-showcase.webp',
     gallery: [
       { labelEn: 'Overview', labelAr: 'نظرة عامة', src: '/assets/images/aurelia-estates-multi-device-showcase.webp' },
@@ -117,6 +120,7 @@ export const PROJECTS: Project[] = [
     stack: ['WooCommerce', 'WordPress', 'Dark Flagship UI', 'Spec Architecture'],
     year: '2026',
     liveUrl: 'https://ahmed-store.duckdns.org',
+    embeddable: false,
     cover: '/assets/images/kronos-labs-multi-device-showcase.webp',
     gallery: [
       { labelEn: 'Overview', labelAr: 'نظرة عامة', src: '/assets/images/kronos-labs-multi-device-showcase.webp' },
@@ -155,6 +159,7 @@ export const PROJECTS: Project[] = [
     stack: ['WordPress', 'Editorial UI', 'Zero CLS', 'WebP Optimization'],
     year: '2026',
     liveUrl: 'https://elysium-villas.duckdns.org',
+    embeddable: false,
     cover: '/assets/images/elysium-villas-multi-device-showcase.webp',
     gallery: [
       { labelEn: 'Overview', labelAr: 'نظرة عامة', src: '/assets/images/elysium-villas-multi-device-showcase.webp' },
@@ -193,6 +198,7 @@ export const PROJECTS: Project[] = [
     stack: ['WooCommerce', 'Mobile-First CSS', 'Frontend UX', 'Performance'],
     year: '2025',
     liveUrl: 'https://aglow-shop.wasmer.app/',
+    embeddable: false,
     cover: '/assets/images/aglow-shop-multi-device-scaled.webp',
     gallery: [
       { labelEn: 'Overview', labelAr: 'نظرة عامة', src: '/assets/images/aglow-shop-multi-device-scaled.webp' },
@@ -231,6 +237,7 @@ export const PROJECTS: Project[] = [
     stack: ['WordPress', 'Search & Filtering', 'SEO Architecture', 'Responsive UI'],
     year: '2025',
     liveUrl: 'https://real-estates.wasmer.app/',
+    embeddable: true,
     cover: '/assets/images/realtor-portal-multi-device-scaled.webp',
     gallery: [
       { labelEn: 'Overview', labelAr: 'نظرة عامة', src: '/assets/images/realtor-portal-multi-device-scaled.webp' },
@@ -269,6 +276,7 @@ export const PROJECTS: Project[] = [
     stack: ['WordPress', 'Interactive Menu', 'Booking Flow', 'Frontend UI'],
     year: '2025',
     liveUrl: 'https://project-aiahmed001122.wasmer.app',
+    embeddable: false,
     cover: '/assets/images/velvet-aurelia-multi-device-showcase.webp',
     gallery: [
       { labelEn: 'Overview', labelAr: 'نظرة عامة', src: '/assets/images/velvet-aurelia-multi-device-showcase.webp' },

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { Grid3X3, Menu, Moon, Sun, X } from 'lucide-react';
 import type { Locale } from '@/data/site';
@@ -16,10 +17,12 @@ interface NavbarProps {
 
 export function Navbar({ locale, switchHref, isHome = false }: NavbarProps) {
   const isAr = locale === 'ar';
+  const pathname = usePathname() || '/';
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [menuOpen, setMenuOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [blueprint, setBlueprint] = useState(false);
+  const [activeHash, setActiveHash] = useState<string>('');
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.001 });
@@ -41,6 +44,33 @@ export function Navbar({ locale, switchHref, isHome = false }: NavbarProps) {
     return () => window.removeEventListener('ah:open-resume', openHandler);
   }, []);
 
+  useEffect(() => {
+    if (!isHome || typeof IntersectionObserver === 'undefined') return;
+    const ids = ['projects', 'expertise', 'contact'];
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveHash(`#${entry.target.id}`);
+          }
+        });
+      },
+      { rootMargin: '-38% 0px -50% 0px' },
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) obs.observe(el);
+    });
+    const onScrollTop = () => {
+      if (window.scrollY < 180) setActiveHash('');
+    };
+    window.addEventListener('scroll', onScrollTop, { passive: true });
+    return () => {
+      obs.disconnect();
+      window.removeEventListener('scroll', onScrollTop);
+    };
+  }, [isHome]);
+
   const toggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
     setTheme(next);
@@ -58,17 +88,29 @@ export function Navbar({ locale, switchHref, isHome = false }: NavbarProps) {
 
   const links = isAr
     ? [
-        { href: workHref, label: 'الأعمال' },
-        { href: expHref, label: 'الخبرات' },
-        { href: blogHref, label: 'المقالات' },
-        { href: contactHref, label: 'تواصل' },
+        { key: 'work', href: workHref, label: 'الأعمال' },
+        { key: 'expertise', href: expHref, label: 'الخبرات' },
+        { key: 'writing', href: blogHref, label: 'المقالات' },
+        { key: 'contact', href: contactHref, label: 'تواصل' },
       ]
     : [
-        { href: workHref, label: 'Work' },
-        { href: expHref, label: 'Expertise' },
-        { href: blogHref, label: 'Writing' },
-        { href: contactHref, label: 'Contact' },
+        { key: 'work', href: workHref, label: 'Work' },
+        { key: 'expertise', href: expHref, label: 'Expertise' },
+        { key: 'writing', href: blogHref, label: 'Writing' },
+        { key: 'contact', href: contactHref, label: 'Contact' },
       ];
+
+  const isLinkActive = (key: string) => {
+    if (isHome) {
+      if (key === 'work') return activeHash === '#projects';
+      if (key === 'expertise') return activeHash === '#expertise';
+      if (key === 'contact') return activeHash === '#contact';
+      return false;
+    }
+    if (key === 'work') return pathname.includes('/project');
+    if (key === 'writing') return pathname.includes('/blog');
+    return false;
+  };
 
   return (
     <>
@@ -86,20 +128,31 @@ export function Navbar({ locale, switchHref, isHome = false }: NavbarProps) {
           </Link>
 
           <nav className="hidden items-center gap-8 md:flex" aria-label={isAr ? 'التنقل' : 'Navigation'}>
-            {links.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-[14px] font-medium transition-colors hover:text-[var(--ink)]"
-                style={{ color: 'var(--muted)' }}
-              >
-                {item.label}
-              </Link>
-            ))}
+            {links.map((item) => {
+              const active = isLinkActive(item.key);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="relative py-1 text-[14px] font-medium transition-colors hover:text-[var(--ink)]"
+                  style={{ color: active ? 'var(--ink)' : 'var(--muted)' }}
+                >
+                  {item.label}
+                  {active && (
+                    <motion.span
+                      layoutId="navActiveDot"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-x-0 -bottom-0.5 h-[1.5px]"
+                      style={{ backgroundColor: 'var(--ink)' }}
+                    />
+                  )}
+                </Link>
+              );
+            })}
             <button
               type="button"
               onClick={() => setResumeOpen(true)}
-              className="cursor-pointer text-[14px] font-medium transition-colors hover:text-[var(--ink)]"
+              className="cursor-pointer py-1 text-[14px] font-medium transition-colors hover:text-[var(--ink)]"
               style={{ color: 'var(--muted)' }}
             >
               {isAr ? 'السيرة الذاتية' : 'Resume'}
@@ -107,11 +160,10 @@ export function Navbar({ locale, switchHref, isHome = false }: NavbarProps) {
           </nav>
 
           <div className="flex items-center gap-2">
-            {/* Architectural Blueprint X-Ray Mode Toggle */}
             <button
               type="button"
               onClick={() => setBlueprint((v) => !v)}
-              title={isAr ? 'معاينة الشبكة الهندسية (Blueprint)' : 'Toggle Architectural Blueprint Grid'}
+              title={isAr ? 'معاينة الشبكة الهندسية' : 'Toggle Architectural Blueprint Grid'}
               aria-label={isAr ? 'معاينة الشبكة الهندسية' : 'Toggle architectural blueprint grid'}
               aria-pressed={blueprint}
               className="hidden h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-[var(--bg-subtle)] sm:inline-flex"

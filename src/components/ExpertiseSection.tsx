@@ -233,6 +233,35 @@ export function ExpertiseSection({ locale }: { locale: Locale }) {
             </div>
           </motion.div>
         </AnimatePresence>
+
+        {/* Quiet 4-Step Delivery Workflow */}
+        <FadeUp delay={0.08} className="mt-16 border-t border-white/10 pt-10">
+          <div className="mb-6 font-mono text-[11.5px] uppercase tracking-widest text-zinc-500">
+            {isAr ? 'منهجية التنفيذ والتسليم' : 'Delivery Workflow'}
+          </div>
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {(isAr
+              ? [
+                  { n: '01', t: 'النطاق والهندسة', d: 'تحديد الأهداف، هيكل البيانات، ومسار التحويل قبل البرمجة.' },
+                  { n: '02', t: 'الواجهة والنظام', d: 'تصميم نظيف متجاوب أو تحويل ملف Figma بدقة كاملة.' },
+                  { n: '03', t: 'كود سريع خالٍ من الحشو', d: 'تطوير React/Next.js أو ووردبريس/ووكومرس بأعلى أداء.' },
+                  { n: '04', t: 'إطلاق موثق ودعم', d: 'فحص سرعة وأمان، فيديو شرح للإدارة، ودعم ما بعد الإطلاق.' },
+                ]
+              : [
+                  { n: '01', t: 'Scope & Architecture', d: 'Align on goals, data schemas, and milestones before writing code.' },
+                  { n: '02', t: 'Interface & System', d: 'Responsive layout craft or pixel-accurate Figma translation.' },
+                  { n: '03', t: 'Lean Engineering', d: 'Zero-bloat React, Next.js, WordPress & WooCommerce implementation.' },
+                  { n: '04', t: 'Verified Launch', d: 'Live PageSpeed audit, admin walkthrough video & post-launch support.' },
+                ]
+            ).map((step) => (
+              <div key={step.n}>
+                <span className="mb-2 block font-mono text-[12px] text-zinc-500">{step.n}</span>
+                <h4 className="font-display mb-1.5 text-[16px] font-bold text-white">{step.t}</h4>
+                <p className="text-[13.8px] leading-relaxed text-zinc-400">{step.d}</p>
+              </div>
+            ))}
+          </div>
+        </FadeUp>
       </div>
     </section>
   );

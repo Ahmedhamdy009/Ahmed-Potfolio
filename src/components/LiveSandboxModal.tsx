@@ -3,7 +3,17 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ExternalLink, Globe, Image as ImageIcon, Monitor, Smartphone, Tablet, X } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Globe,
+  Image as ImageIcon,
+  Monitor,
+  Smartphone,
+  Tablet,
+  X,
+} from 'lucide-react';
 import { getProjectPath, PROJECTS, type Project } from '@/data/projects';
 import type { Locale } from '@/data/site';
 import { EASE_OUT } from './MotionPrimitives';
@@ -26,30 +36,58 @@ export function LiveSandboxModal({
   const [viewMode, setViewMode] = useState<'live' | 'screens'>('live');
   const [screenIdx, setScreenIdx] = useState(0);
   const [iframeReady, setIframeReady] = useState(false);
+  const [iframeSlow, setIframeSlow] = useState(false);
 
   useEffect(() => {
+    if (!project) return;
     setScreenIdx(0);
     setIframeReady(false);
-  }, [project?.id]);
+    setIframeSlow(false);
+    setViewMode(project.embeddable ? 'live' : 'screens');
+  }, [project]);
 
   useEffect(() => {
+    if (!project || viewMode !== 'live' || iframeReady) return;
+    const t = setTimeout(() => setIframeSlow(true), 5500);
+    return () => clearTimeout(t);
+  }, [project, viewMode, iframeReady]);
+
+  const totalScreens = project?.gallery.length ?? 0;
+
+  useEffect(() => {
+    if (!project) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        onClose();
+      } else if (viewMode === 'screens' && totalScreens > 1) {
+        if (e.key === 'ArrowRight') {
+          setScreenIdx((i) => (isAr ? (i - 1 + totalScreens) % totalScreens : (i + 1) % totalScreens));
+        } else if (e.key === 'ArrowLeft') {
+          setScreenIdx((i) => (isAr ? (i + 1) % totalScreens : (i - 1 + totalScreens) % totalScreens));
+        }
+      }
     };
-    if (project) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', onKey);
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', onKey);
     };
-  }, [project, onClose]);
+  }, [project, viewMode, totalScreens, isAr, onClose]);
 
   const targetWidth =
     device === 'desktop' ? '100%' : device === 'tablet' ? '768px' : '390px';
+
+  const requestSimilar = () => {
+    if (!project) return;
+    const note = isAr
+      ? `أرغب في بناء مشروع بمستوى: ${project[locale].shortName}`
+      : `Interested in a build similar to: ${project[locale].shortName}`;
+    onClose();
+    window.dispatchEvent(new CustomEvent('ah:pick-intent', { detail: { mode: 'project', note } }));
+    const el = document.getElementById('contact');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
     <AnimatePresence>
@@ -75,7 +113,6 @@ export function LiveSandboxModal({
           >
             {/* Studio Top Control Bar */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-6">
-              {/* Project Switcher */}
               <div className="flex items-center gap-3">
                 <select
                   value={project.id}
@@ -98,19 +135,20 @@ export function LiveSandboxModal({
                 </span>
               </div>
 
-              {/* Mode + Responsive Device Switcher */}
               <div className="flex flex-wrap items-center gap-2">
                 <div className="flex items-center rounded-full border border-white/12 bg-white/5 p-0.5 text-[12px] font-semibold">
-                  <button
-                    type="button"
-                    onClick={() => setViewMode('live')}
-                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 transition-colors ${
-                      viewMode === 'live' ? 'bg-white text-black' : 'text-zinc-300 hover:text-white'
-                    }`}
-                  >
-                    <Globe className="h-3.5 w-3.5" />
-                    <span>{isAr ? 'تفاعل حي' : 'Live Site'}</span>
-                  </button>
+                  {project.embeddable && (
+                    <button
+                      type="button"
+                      onClick={() => setViewMode('live')}
+                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 transition-colors ${
+                        viewMode === 'live' ? 'bg-white text-black' : 'text-zinc-300 hover:text-white'
+                      }`}
+                    >
+                      <Globe className="h-3.5 w-3.5" />
+                      <span>{isAr ? 'تفاعل حي' : 'Live Site'}</span>
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => setViewMode('screens')}
@@ -169,20 +207,39 @@ export function LiveSandboxModal({
               </div>
             </div>
 
-            {/* Morphing Interactive Stage */}
+            {/* Interactive Stage */}
             <div className="relative flex flex-1 flex-col items-center justify-center overflow-auto bg-[#070709] p-3 sm:p-5">
-              {viewMode === 'live' ? (
+              {viewMode === 'live' && project.embeddable ? (
                 <motion.div
                   animate={{ width: targetWidth }}
                   transition={{ type: 'spring', stiffness: 280, damping: 30 }}
                   className="relative h-full min-h-[520px] max-w-full overflow-hidden rounded-xl border border-white/12 bg-white shadow-2xl"
                 >
                   {!iframeReady && (
-                    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#0e0e11] text-zinc-400">
+                    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#0e0e11] px-6 text-center text-zinc-400">
                       <span className="h-5 w-5 animate-spin rounded-full border-2 border-zinc-600 border-t-white" />
                       <span className="font-mono text-[12px]">
                         {isAr ? 'جارٍ تحميل الموقع الحي...' : 'Loading live interactive build...'}
                       </span>
+                      {iframeSlow && (
+                        <div className="mt-2 flex flex-wrap justify-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setViewMode('screens')}
+                            className="cursor-pointer rounded-full bg-white px-4 py-1.5 text-[12px] font-semibold text-black"
+                          >
+                            {isAr ? 'عرض الشاشات بدلاً من ذلك' : 'Switch to Crisp Screens'}
+                          </button>
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="rounded-full border border-white/20 px-4 py-1.5 text-[12px] font-semibold text-white"
+                          >
+                            {isAr ? 'فتح في نافذة جديدة ↗' : 'Open External Tab ↗'}
+                          </a>
+                        </div>
+                      )}
                     </div>
                   )}
                   <iframe
@@ -195,15 +252,48 @@ export function LiveSandboxModal({
                   />
                 </motion.div>
               ) : (
-                <div className="flex h-full w-full max-w-[1000px] flex-col items-center justify-center gap-4">
-                  <div className="w-full overflow-hidden rounded-xl border border-white/12 bg-black">
-                    <img
-                      src={project.gallery[screenIdx]?.src ?? project.cover}
-                      alt={project[locale].title}
-                      className="aspect-[16/10] w-full object-cover"
-                    />
+                <div className="flex h-full w-full max-w-[980px] flex-col items-center justify-center gap-4">
+                  <div className="relative w-full overflow-hidden rounded-xl border border-white/12 bg-black">
+                    <AnimatePresence mode="wait">
+                      <motion.img
+                        key={project.gallery[screenIdx]?.src ?? project.cover}
+                        src={project.gallery[screenIdx]?.src ?? project.cover}
+                        alt={project[locale].title}
+                        initial={{ opacity: 0.25 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0.25 }}
+                        transition={{ duration: 0.22 }}
+                        className="aspect-[16/10] w-full object-cover"
+                      />
+                    </AnimatePresence>
+
+                    {totalScreens > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => setScreenIdx((i) => (i - 1 + totalScreens) % totalScreens)}
+                          aria-label={isAr ? 'الشاشة السابقة' : 'Previous screen'}
+                          className="absolute start-3 top-1/2 grid h-9 w-9 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-white/20 bg-black/70 text-white backdrop-blur-md transition-colors hover:bg-black"
+                        >
+                          {isAr ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setScreenIdx((i) => (i + 1) % totalScreens)}
+                          aria-label={isAr ? 'الشاشة التالية' : 'Next screen'}
+                          className="absolute end-3 top-1/2 grid h-9 w-9 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-white/20 bg-black/70 text-white backdrop-blur-md transition-colors hover:bg-black"
+                        >
+                          {isAr ? <ChevronLeft className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                        </button>
+                      </>
+                    )}
+
+                    <span className="absolute bottom-3 end-3 rounded-full bg-black/75 px-3 py-1 font-mono text-[11px] text-zinc-200 backdrop-blur-md">
+                      0{screenIdx + 1} / 0{totalScreens}
+                    </span>
                   </div>
-                  <div className="flex flex-wrap justify-center gap-2">
+
+                  <div className="flex flex-wrap items-center justify-center gap-2">
                     {project.gallery.map((g, i) => (
                       <button
                         key={g.src}
@@ -230,13 +320,22 @@ export function LiveSandboxModal({
                 <span>·</span>
                 <span className="font-mono text-[12px]">{project.stack.join(' · ')}</span>
               </div>
-              <Link
-                href={getProjectPath(project, locale)}
-                onClick={onClose}
-                className="font-semibold text-white hover:underline"
-              >
-                {isAr ? 'قراءة دراسة الحالة الكاملة ←' : 'Read full case study →'}
-              </Link>
+              <div className="flex flex-wrap items-center gap-5">
+                <button
+                  type="button"
+                  onClick={requestSimilar}
+                  className="cursor-pointer font-semibold text-emerald-400 hover:text-emerald-300"
+                >
+                  {isAr ? 'اطلب مشروعاً مشابهاً' : 'Request similar build'}
+                </button>
+                <Link
+                  href={getProjectPath(project, locale)}
+                  onClick={onClose}
+                  className="font-semibold text-white hover:underline"
+                >
+                  {isAr ? 'دراسة الحالة الكاملة' : 'Full case study'}
+                </Link>
+              </div>
             </div>
           </motion.div>
         </motion.div>

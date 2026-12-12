@@ -70,7 +70,7 @@ export function CaseStudyView({ project, locale }: { project: Project; locale: L
 
       <section className="pb-24 pt-2">
         <div className="mx-auto w-full max-w-[1200px] px-6">
-          <CaseStudyGallery gallery={project.gallery} title={copy.title} locale={locale} />
+          <CaseStudyGallery project={project} locale={locale} />
 
           {/* Clean Hairline Architecture Breakdown */}
           <div className="mb-14 grid gap-10 border-y py-12 md:grid-cols-3" style={{ borderColor: 'var(--line)' }}>
