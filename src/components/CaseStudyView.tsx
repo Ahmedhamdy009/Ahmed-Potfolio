@@ -133,22 +133,34 @@ export function CaseStudyView({ project, locale }: { project: Project; locale: L
             </div>
           </div>
 
-          {/* Next Case Study Row */}
-          <Link
-            href={getProjectPath(nextProject, locale)}
-            className="group flex flex-wrap items-center justify-between gap-4 border-t pt-10 transition-opacity hover:opacity-75"
+          {/* Next Case Study + Archive Recovery Row */}
+          <div
+            className="flex flex-wrap items-center justify-between gap-6 border-t pt-10"
             style={{ borderColor: 'var(--line)' }}
           >
-            <div>
-              <span className="mb-1 block font-mono text-[12px] uppercase tracking-widest" style={{ color: 'var(--muted)' }}>
-                {isAr ? 'المشروع التالي' : 'Next Case Study'}
-              </span>
-              <h2 className="font-display text-[24px] font-bold tracking-tight sm:text-[32px]" style={{ color: 'var(--ink)' }}>
-                {nextCopy.title}
-              </h2>
-            </div>
-            <Arrow className="h-6 w-6 shrink-0" style={{ color: 'var(--ink)' }} />
-          </Link>
+            <Link
+              href={getProjectPath(nextProject, locale)}
+              className="group flex flex-1 items-center justify-between gap-4 transition-opacity hover:opacity-75"
+            >
+              <div>
+                <span className="mb-1 block font-mono text-[12px] uppercase tracking-widest" style={{ color: 'var(--muted)' }}>
+                  {isAr ? 'المشروع التالي' : 'Next Case Study'}
+                </span>
+                <h2 className="font-display text-[24px] font-bold tracking-tight sm:text-[32px]" style={{ color: 'var(--ink)' }}>
+                  {nextCopy.title}
+                </h2>
+              </div>
+              <Arrow className="h-6 w-6 shrink-0" style={{ color: 'var(--ink)' }} />
+            </Link>
+
+            <Link
+              href={workHref}
+              className="shrink-0 rounded-full border px-5 py-2.5 text-[13.5px] font-semibold transition-colors hover:border-[var(--ink)]"
+              style={{ borderColor: 'var(--line-strong)', color: 'var(--ink)' }}
+            >
+              {isAr ? 'كل المشاريع' : 'All Projects'}
+            </Link>
+          </div>
         </div>
       </section>
     </PageShell>

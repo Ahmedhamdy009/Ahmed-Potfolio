@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -37,6 +37,8 @@ export function LiveSandboxModal({
   const [screenIdx, setScreenIdx] = useState(0);
   const [iframeReady, setIframeReady] = useState(false);
   const [iframeSlow, setIframeSlow] = useState(false);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const prevFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!project) return;
@@ -55,7 +57,12 @@ export function LiveSandboxModal({
   const totalScreens = project?.gallery.length ?? 0;
 
   useEffect(() => {
-    if (!project) return;
+    if (!project) {
+      prevFocusRef.current?.focus?.();
+      return;
+    }
+    prevFocusRef.current = document.activeElement as HTMLElement | null;
+    setTimeout(() => closeBtnRef.current?.focus(), 40);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();
@@ -165,9 +172,9 @@ export function LiveSandboxModal({
                   <div className="hidden items-center rounded-full border border-white/12 bg-white/5 p-0.5 sm:flex">
                     {(
                       [
-                        { k: 'desktop' as const, Icon: Monitor, label: 'Desktop 1440px' },
-                        { k: 'tablet' as const, Icon: Tablet, label: 'Tablet 768px' },
-                        { k: 'mobile' as const, Icon: Smartphone, label: 'Mobile 390px' },
+                        { k: 'desktop' as const, Icon: Monitor, label: isAr ? 'سطح المكتب 1440px' : 'Desktop 1440px' },
+                        { k: 'tablet' as const, Icon: Tablet, label: isAr ? 'تابلت 768px' : 'Tablet 768px' },
+                        { k: 'mobile' as const, Icon: Smartphone, label: isAr ? 'جوال 390px' : 'Mobile 390px' },
                       ] as const
                     ).map(({ k, Icon, label }) => (
                       <button
@@ -197,6 +204,7 @@ export function LiveSandboxModal({
                 </a>
 
                 <button
+                  ref={closeBtnRef}
                   type="button"
                   onClick={onClose}
                   aria-label={isAr ? 'إغلاق' : 'Close'}

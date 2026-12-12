@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Check, Copy, Printer, X } from 'lucide-react';
 import { PROJECTS } from '@/data/projects';
@@ -18,6 +18,8 @@ export function ResumeModal({
 }) {
   const isAr = locale === 'ar';
   const [copiedText, setCopiedText] = useState(false);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const prevFocusRef = useRef<HTMLElement | null>(null);
 
   const copyPlaintextResume = async () => {
     const summary = isAr
@@ -53,10 +55,13 @@ export function ResumeModal({
       if (e.key === 'Escape') onClose();
     };
     if (open) {
+      prevFocusRef.current = document.activeElement as HTMLElement | null;
       document.body.style.overflow = 'hidden';
       window.addEventListener('keydown', onKey);
+      setTimeout(() => closeBtnRef.current?.focus(), 40);
     } else {
       document.body.style.overflow = '';
+      prevFocusRef.current?.focus?.();
     }
     return () => {
       document.body.style.overflow = '';
@@ -136,6 +141,7 @@ export function ResumeModal({
                   <span>{isAr ? 'حفظ PDF / طباعة' : 'Save PDF / Print'}</span>
                 </button>
                 <button
+                  ref={closeBtnRef}
                   type="button"
                   onClick={onClose}
                   aria-label={isAr ? 'إغلاق' : 'Close'}

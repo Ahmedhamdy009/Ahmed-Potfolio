@@ -271,6 +271,15 @@ export function ContactSection({ locale }: { locale: Locale }) {
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
+                aria-label={
+                  mode === 'role'
+                    ? isAr
+                      ? 'الاسم واسم الشركة'
+                      : 'Your name and company'
+                    : isAr
+                      ? 'الاسم أو رابط الموقع الحالي'
+                      : 'Your name or current website URL'
+                }
                 placeholder={
                   mode === 'role'
                     ? isAr
@@ -288,6 +297,15 @@ export function ContactSection({ locale }: { locale: Locale }) {
                 rows={3}
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
+                aria-label={
+                  mode === 'role'
+                    ? isAr
+                      ? 'تفاصيل الوظيفة أو المقابلة'
+                      : 'Role details, tech stack, or availability'
+                    : isAr
+                      ? 'تفاصيل المشروع والهدف المطلوب'
+                      : 'Project goals, scope, or timeline'
+                }
                 placeholder={
                   mode === 'role'
                     ? isAr

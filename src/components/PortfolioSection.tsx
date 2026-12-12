@@ -298,6 +298,16 @@ export function PortfolioSection({
                                 <Play className="h-3 w-3 fill-current" />
                                 <span>{isAr ? 'تجربة' : 'Sandbox'}</span>
                               </button>
+                              <a
+                                href={project.liveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 transition-colors hover:text-[var(--ink)]"
+                                style={{ color: 'var(--muted)' }}
+                              >
+                                <span>{isAr ? 'مباشر' : 'Live'}</span>
+                                <ArrowUpRight className="h-3.5 w-3.5" />
+                              </a>
                               <Link
                                 href={getProjectPath(project, locale)}
                                 className="inline-flex items-center gap-1 transition-colors hover:text-[var(--ink)]"

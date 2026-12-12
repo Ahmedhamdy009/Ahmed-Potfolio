@@ -185,7 +185,15 @@ export function Navbar({ locale, switchHref, isHome = false }: NavbarProps) {
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              aria-label={
+                theme === 'dark'
+                  ? isAr
+                    ? 'التبديل للوضع الفاتح'
+                    : 'Switch to light mode'
+                  : isAr
+                    ? 'التبديل للوضع الداكن'
+                    : 'Switch to dark mode'
+              }
               className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-[var(--bg-subtle)]"
               style={{ color: 'var(--ink-2)' }}
             >
