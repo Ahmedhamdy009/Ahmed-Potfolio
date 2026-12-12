@@ -61,7 +61,13 @@ export function BlogArticleView({ article, locale }: { article: BlogArticle; loc
       <section className="pb-24 pt-2">
         <div className="mx-auto w-full max-w-[760px] px-6">
           <div className="mb-10 overflow-hidden rounded-2xl" style={{ backgroundColor: 'var(--bg-subtle)' }}>
-            <img src={article.img} alt={article.title} className="aspect-[16/9] w-full object-cover" />
+            <img
+              src={article.img}
+              alt={article.title}
+              decoding="async"
+              fetchPriority="high"
+              className="aspect-[16/9] w-full object-cover"
+            />
           </div>
 
           <article

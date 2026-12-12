@@ -44,13 +44,19 @@ export const metadata: Metadata = {
   title: 'Ahmed Hamdy — WordPress & Frontend Engineer',
   description:
     'Ahmed Hamdy is a WordPress & Frontend Engineer crafting fast websites, WooCommerce stores, and modern web interfaces.',
+  manifest: '/site.webmanifest',
   icons: {
     icon: SITE.favicon,
+    apple: '/assets/images/favicon-300x300.webp',
   },
   openGraph: {
     type: 'website',
     siteName: 'Ahmed Hamdy',
     images: [{ url: SITE.ogImage }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: [SITE.ogImage],
   },
 };
 

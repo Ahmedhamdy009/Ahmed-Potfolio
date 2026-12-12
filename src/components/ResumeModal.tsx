@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Printer, X } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Printer, X } from 'lucide-react';
 import { PROJECTS } from '@/data/projects';
 import { SITE, TECH_STACK, type Locale } from '@/data/site';
 import { EASE_OUT } from './MotionPrimitives';
@@ -17,6 +17,36 @@ export function ResumeModal({
   locale: Locale;
 }) {
   const isAr = locale === 'ar';
+  const [copiedText, setCopiedText] = useState(false);
+
+  const copyPlaintextResume = async () => {
+    const summary = isAr
+      ? [
+          'أحمد حمدي — مهندس ووردبريس وواجهات أمامية | القاهرة، مصر (عمل عن بُعد)',
+          `البريد: ${SITE.email} | واتساب: ${SITE.phoneDisplay} | GitHub: https://github.com/Ahmedhamdy009`,
+          '',
+          'المهارات الأساسية:',
+          ...TECH_STACK.ar.map((g) => `- ${g.group}: ${g.items.join(', ')}`),
+          '',
+          'أبرز المشاريع:',
+          ...PROJECTS.slice(0, 5).map((p) => `- ${p.ar.shortName}: ${p.ar.outcome} (${p.liveUrl})`),
+        ].join('\n')
+      : [
+          'Ahmed Hamdy — WordPress & Frontend Engineer | Cairo, Egypt (Remote Worldwide)',
+          `Email: ${SITE.email} | WhatsApp: ${SITE.phoneDisplay} | GitHub: https://github.com/Ahmedhamdy009`,
+          '',
+          'Core Competencies:',
+          ...TECH_STACK.en.map((g) => `- ${g.group}: ${g.items.join(', ')}`),
+          '',
+          'Selected Production Builds:',
+          ...PROJECTS.slice(0, 5).map((p) => `- ${p.en.shortName}: ${p.en.outcome} (${p.liveUrl})`),
+        ].join('\n');
+    try {
+      await navigator.clipboard.writeText(summary);
+      setCopiedText(true);
+      setTimeout(() => setCopiedText(false), 2200);
+    } catch {}
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -86,7 +116,16 @@ export function ResumeModal({
                 </div>
               </div>
 
-              <div className="no-print flex items-center gap-2">
+              <div className="no-print flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={copyPlaintextResume}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-2 text-[13px] font-semibold transition-colors hover:border-[var(--ink)]"
+                  style={{ borderColor: 'var(--line-strong)', color: 'var(--ink)' }}
+                >
+                  {copiedText ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
+                  <span>{copiedText ? (isAr ? 'تم النسخ' : 'Copied') : isAr ? 'نسخ كنص' : 'Copy text'}</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => window.print()}

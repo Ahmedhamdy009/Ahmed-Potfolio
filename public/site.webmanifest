@@ -1,0 +1,21 @@
+{
+  "name": "Ahmed Hamdy — WordPress & Frontend Engineer",
+  "short_name": "Ahmed Hamdy",
+  "description": "WordPress & Frontend Engineer crafting sub-second websites, WooCommerce stores, and modern web products.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f7f5",
+  "theme_color": "#0b0b0d",
+  "icons": [
+    {
+      "src": "/assets/images/favicon-150x150.webp",
+      "sizes": "150x150",
+      "type": "image/webp"
+    },
+    {
+      "src": "/assets/images/favicon-300x300.webp",
+      "sizes": "300x300",
+      "type": "image/webp"
+    }
+  ]
+}

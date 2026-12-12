@@ -15,6 +15,8 @@ export function ContactSection({ locale }: { locale: Locale }) {
   const [name, setName] = useState('');
   const [note, setNote] = useState('');
   const [copied, setCopied] = useState(false);
+  const [copiedBrief, setCopiedBrief] = useState(false);
+  const [feedback, setFeedback] = useState('');
 
   useEffect(() => {
     try {
@@ -86,11 +88,22 @@ export function ContactSection({ locale }: { locale: Locale }) {
 
   const openWhatsApp = () => {
     window.open(`${SITE.whatsappBase}?text=${encodeURIComponent(buildMsg())}`, '_blank', 'noopener,noreferrer');
+    setFeedback(isAr ? 'تم فتح واتساب برسالتك الجاهزة.' : 'Opening WhatsApp with your prepared message.');
   };
 
   const openEmail = () => {
     const subj = isAr ? `${subChoice} — أحمد حمدي` : `${subChoice} — Ahmed Hamdy`;
     window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(buildMsg())}`;
+    setFeedback(isAr ? 'تم تجهيز البريد الإلكتروني بالملخص الكامل.' : 'Opening your email app with the full summary.');
+  };
+
+  const copyBrief = async () => {
+    try {
+      await navigator.clipboard.writeText(buildMsg());
+      setCopiedBrief(true);
+      setFeedback(isAr ? 'تم نسخ ملخص الرسالة — الصقه في أي مكان.' : 'Copied your formatted brief to clipboard.');
+      setTimeout(() => setCopiedBrief(false), 2200);
+    } catch {}
   };
 
   const copyEmail = async () => {
@@ -309,7 +322,22 @@ export function ContactSection({ locale }: { locale: Locale }) {
                 >
                   {isAr ? 'أو إرسال بالبريد الإلكتروني' : 'or send via email'}
                 </button>
+
+                <button
+                  type="button"
+                  onClick={copyBrief}
+                  className="inline-flex cursor-pointer items-center gap-1.5 text-[13.5px] font-medium transition-colors hover:text-[var(--ink)]"
+                  style={{ color: 'var(--muted-2)' }}
+                >
+                  {copiedBrief ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
+                  <span>{copiedBrief ? (isAr ? 'نُسخت الرسالة' : 'Brief copied') : isAr ? 'نسخ الرسالة' : 'Copy message'}</span>
+                </button>
               </div>
+              {feedback && (
+                <p className="pt-1 text-[13px] font-medium text-emerald-600" aria-live="polite">
+                  {feedback}
+                </p>
+              )}
             </div>
           </FadeUp>
         </div>

@@ -33,11 +33,13 @@ function GalleryCard({
   locale,
   onOpenSandbox,
   delay = 0,
+  priority = false,
 }: {
   project: Project;
   locale: Locale;
   onOpenSandbox: (p: Project) => void;
   delay?: number;
+  priority?: boolean;
 }) {
   const isAr = locale === 'ar';
   const copy = project[locale];
@@ -64,13 +66,16 @@ function GalleryCard({
           <img
             src={project.cover}
             alt={copy.title}
-            loading="lazy"
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
+            fetchPriority={priority ? 'high' : 'auto'}
             className="aspect-[16/10] w-full object-cover transition-all duration-700 ease-out group-hover:scale-[1.03] group-hover:opacity-0"
           />
           <img
             src={hoverScreen}
             alt={`${copy.shortName} preview`}
             loading="lazy"
+            decoding="async"
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-all duration-700 ease-out group-hover:scale-[1.02] group-hover:opacity-100"
           />
@@ -195,6 +200,7 @@ export function PortfolioSection({
                   locale={locale}
                   onOpenSandbox={setSandboxProject}
                   delay={(idx % 2) * 0.06}
+                  priority={idx < 2}
                 />
               ))}
             </div>
@@ -238,6 +244,7 @@ export function PortfolioSection({
                       locale={locale}
                       onOpenSandbox={setSandboxProject}
                       delay={(idx % 2) * 0.08}
+                      priority={idx < 2}
                     />
                   ))}
                 </div>

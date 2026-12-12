@@ -44,6 +44,8 @@ export function CaseStudyGallery({
               key={current.src}
               src={current.src}
               alt={project[locale].title}
+              decoding="async"
+              fetchPriority={activeIndex === 0 ? 'high' : 'auto'}
               initial={{ opacity: 0.25 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0.25 }}
